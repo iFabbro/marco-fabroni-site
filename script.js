@@ -164,10 +164,10 @@ const copy = {
     "contact_text":"Use the form for a business enquiry, quote or appointment request. You will receive an email reply; submitting the form does not constitute acceptance of an engagement."
   }
 };
-let language='it';
+let language=document.documentElement.lang==='en'?'en':'it';
 const langSwitch=document.getElementById('langSwitch');
 function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(copy[next][key])el.innerHTML=copy[next][key]});langSwitch.textContent=next==='it'?'EN':'IT';}
-langSwitch.addEventListener('click',()=>setLanguage(language==='it'?'en':'it'));
+if(langSwitch){langSwitch.addEventListener('click',()=>setLanguage(language==='it'?'en':'it'));}
 document.getElementById('year').textContent=new Date().getFullYear();
 
 const leadForm=document.getElementById('leadForm');
