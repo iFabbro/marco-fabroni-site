@@ -176,11 +176,10 @@ function trackPlausible(name, props) {
 document.addEventListener('click', (event) => {
   const anchor = event.target.closest('a[href]');
   if (!anchor) return;
-  const href = anchor.getAttribute('href') || '';
-  const offer = href.match(/\/(?:offerte|offers)\/([^/?#]+)\.html(?:[?#].*)?$/);
-  if (offer) trackPlausible('Offer Click', { offer: offer[1] });
   let url;
   try { url = new URL(anchor.href, window.location.href); } catch { return; }
+  const offer = url.pathname.match(/\/(?:offerte|offers)\/([^/]+)\.html$/);
+  if (offer) trackPlausible('Offer Click', { offer: offer[1] });
   const host = url.hostname.toLowerCase();
   if (host === 'amazon.it' || host.endsWith('.amazon.it')) {
     trackPlausible('Outbound Click', { platform: 'amazon', product: url.pathname.split('/').filter(Boolean).pop() || 'unknown' });
