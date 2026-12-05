@@ -1,5 +1,5 @@
 MARCO FABRONI — PERSONAL WEBSITE
-Version: 2.3 · Italian / English · Commercial starter
+Version: 2.4 · Italian / English · Commercial starter
 
 CONTENTS
 - index.html: bilingual website, offer catalogue and enquiry form
@@ -40,7 +40,6 @@ PUBLICATION LINKS (updated 5 December 2026)
 - Gumroad complete guide: https://marcofabbro8.gumroad.com/l/xzrufh (verified public page; €39).
 - Gumroad Python investor starter kit: https://marcofabbro8.gumroad.com/l/banitl (verified public page; €59).
 - Amazon Kindle titles and ASINs confirmed by the owner: AI Operativa per il Lavoro (B0HLXYQSD7); Trader Professionista: Sistemi, Metodi e Gestione del Rischio (B0HK8W6RMF); Architettura del Denaro: Strategie per la Libertà Finanziaria (B0HK8Y1K78). Direct product URLs are inserted. The titles are owner-confirmed; independently verify product availability in a normal browser.
-- AI Operativa also has public Apple Books and IBS listings: https://books.apple.com/it/book/ai-operativa/id6823426810 ; https://www.ibs.it/ai-operativa-workflow-pratici-per-ebook-marco-fabroni/e/9791224739142.
 
 PRIVACY / COOKIES
 The current build does not load analytics, ad pixels or embedded third-party widgets. Google Fonts network requests were removed. A consent banner is not included because no non-essential tracking is installed. If analytics, advertising, embedded media, maps or other non-essential trackers are later added, block them until valid consent and add a consent-management interface. External merchant links apply their own policies once visited.
