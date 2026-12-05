@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <meta name="description" content="Case study of an independent website concept for Caronno Pertusella Volley: multi-page static site, interactive SVG interface, JavaScript, responsive design and GitHub workflow.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://personal-website-6b3f85.netlify.app/en/case-studies/caronno-volley.html">
+  <link rel="alternate" hreflang="it-IT" href="https://personal-website-6b3f85.netlify.app/case-studies/caronno-volley.html">
+  <link rel="alternate" hreflang="en" href="https://personal-website-6b3f85.netlify.app/en/case-studies/caronno-volley.html">
+  <link rel="alternate" hreflang="x-default" href="https://personal-website-6b3f85.netlify.app/case-studies/caronno-volley.html">
+  <link rel="stylesheet" href="../../styles.css">
+  <title>Caronno Pertusella Volley — Web development case study | Marco Fabroni</title>
+</head>
+<body>
+<main class="detail-page">
+  <nav class="detail-nav"><a href="../">← MARCO FABRONI</a><a href="../#projects">All projects</a><a href="../../case-studies/caronno-volley.html" lang="it">IT</a></nav>
+  <section class="detail-hero">
+    <div class="detail-eyebrow">CASE STUDY · WEB DEVELOPMENT · INTERACTIVE FRONT-END</div>
+    <h1>Reimagining a volleyball website in an independent prototype</h1>
+    <p class="detail-lead">A personal redesign and reconstruction experiment inspired by the club where I grew up as a volleyball player. In roughly half a day, I built a multi-page static website and an interactive entry screen, covering structure, visual identity, content, animation and development workflow.</p>
+    <div class="detail-actions"><a class="button button-primary" href="https://www.caronnopertusellavolley.it/" target="_blank" rel="noopener noreferrer">Visit the official website ↗</a><a class="button button-outline" href="../#contact">Discuss a project</a></div>
+  </section>
+  <section class="detail-section detail-gallery-section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Project preview</h2>
+    <p>Three representative screens from the prototype: the interactive entry screen, the homepage and the teams overview.</p>
+    <div class="case-gallery">
+      <figure class="case-gallery-item case-gallery-featured">
+        <a href="../../assets/images/projects/caronno-volley/lamp-intro.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/images/projects/caronno-volley/lamp-intro.png" alt="Caronno Pertusella Volley website entry screen featuring an interactive SVG lamp" loading="lazy" decoding="async"></a>
+        <figcaption><strong>01 / Entry screen</strong><span>The interactive lamp introducing the website</span></figcaption>
+      </figure>
+      <figure class="case-gallery-item">
+        <a href="../../assets/images/projects/caronno-volley/homepage-desktop.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/images/projects/caronno-volley/homepage-desktop.png" alt="Desktop homepage of the Caronno Pertusella Volley prototype" loading="lazy" decoding="async"></a>
+        <figcaption><strong>02 / Homepage</strong><span>The main page and its visual identity</span></figcaption>
+      </figure>
+      <figure class="case-gallery-item">
+        <a href="../../assets/images/projects/caronno-volley/teams-desktop.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/images/projects/caronno-volley/teams-desktop.png" alt="Teams page of the Caronno Pertusella Volley prototype" loading="lazy" decoding="async"></a>
+        <figcaption><strong>03 / Teams</strong><span>The section dedicated to the club’s teams</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="detail-section">
+    <h2>Context and objective</h2>
+    <p>This started as a personal experiment: review the official Caronno Pertusella Volley website and try to reconstruct the experience with a new content structure and an independent visual direction. My personal connection to the club — where I grew up as an athlete — provided the context, but the work was neither commissioned nor approved by the club.</p>
+    <p>The goal was not to publish an official replacement, but to demonstrate front-end analysis, design and implementation within a very limited timeframe.</p>
+  </section>
+  <section class="detail-section">
+    <h2>What was built</h2>
+    <ul class="detail-list">
+      <li>Multi-page static website with 11 HTML pages and shared navigation.</li>
+      <li>Central CSS stylesheet and vanilla JavaScript, with no application framework.</li>
+      <li>Sections covering the club, teams, rosters, sponsors, venues and visitor information.</li>
+      <li>New entry screen featuring an interactive SVG lamp and transition to the homepage.</li>
+      <li>Source documentation, distinguishing verified information from unconfirmed data.</li>
+    </ul>
+  </section>
+  <section class="detail-section detail-columns">
+    <div><h2>Architecture and stack</h2>
+      <p>The implementation favours a lightweight static structure: HTML5 for content, shared CSS3 for layout and responsive design, dependency-free JavaScript for interactions, SVG for the lamp and a Python script to validate local references and navigation.</p>
+      <ul class="detail-list"><li>Semantic HTML5 and independent pages.</li><li>CSS Grid, Flexbox, variables and media queries.</li><li>Vanilla JavaScript and Pointer Events.</li><li>Inline SVG for the lamp scene.</li><li>Python for automated local-reference validation.</li><li>GitHub Actions to run checks on Pull Requests.</li></ul>
+    </div>
+    <div><h2>The interactive lamp</h2>
+      <p>The entry screen uses a rope simulation built from 36 particles with Verlet integration, distance constraints and correction iterations. Mouse and touch are handled through Pointer Events; activating the lamp reveals the brand and transitions to the homepage.</p>
+      <p>This is an interactive visual simulation, not a certified physical or photometric model. Reduced transitions are also supported when the system requests <code>prefers-reduced-motion</code>.</p>
+    </div>
+  </section>
+  <section class="detail-section">
+    <h2>Quality checks and limitations</h2>
+    <p>The project validator passed checks covering 11 HTML pages, local references, CSS URLs and shared navigation. GitHub Actions completed successfully before changes were integrated through Pull Requests.</p>
+    <p>This remains a demonstration prototype, not a production-ready replacement for the official website. The technical review identified opportunities to improve image weight, keyboard accessibility, CSS maintainability, SEO and browser-test coverage. It also found a documentation inconsistency in the source attribution for the women's roster — a practical example of why published content needs verification beyond technical functionality.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Development workflow</h2>
+    <p>Work was managed with Git and GitHub: development on dedicated branches, changes submitted through Pull Requests, automated checks and merges after CI passed. The source repository is private; this page documents the work without exposing the code.</p>
+    <div class="detail-callout"><strong>Disclosure:</strong> independent concept created for demonstration purposes. It is not the official website, was not commissioned by Caronno Pertusella Volley and does not imply affiliation or endorsement. Third-party names, marks and content remain the property of their respective owners.</div>
+  </section>
+  <footer class="detail-footer">MARCO FABRONI · iFABBRODEV · WEB DEVELOPMENT · SOFTWARE</footer>
+</main>
+</body>
+</html>
