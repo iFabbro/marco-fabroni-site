@@ -170,7 +170,25 @@ function setLanguage(next){language=next;document.documentElement.lang=next;docu
 if(langSwitch){langSwitch.addEventListener('click',()=>setLanguage(language==='it'?'en':'it'));}
 document.getElementById('year').textContent=new Date().getFullYear();
 
+function trackPlausible(name, props) {
+  if (typeof window.plausible === 'function') window.plausible(name, props ? { props } : undefined);
+}
+document.addEventListener('click', (event) => {
+  const anchor = event.target.closest('a[href]');
+  if (!anchor) return;
+  const href = anchor.getAttribute('href') || '';
+  const offer = href.match(/\/(?:offerte|offers)\/([^/?#]+)\.html(?:[?#].*)?$/);
+  if (offer) trackPlausible('Offer Click', { offer: offer[1] });
+  let url;
+  try { url = new URL(anchor.href, window.location.href); } catch { return; }
+  const host = url.hostname.toLowerCase();
+  if (host === 'amazon.it' || host.endsWith('.amazon.it')) {
+    trackPlausible('Outbound Click', { platform: 'amazon', product: url.pathname.split('/').filter(Boolean).pop() || 'unknown' });
+  } else if (host === 'gumroad.com' || host.endsWith('.gumroad.com')) {
+    trackPlausible('Outbound Click', { platform: 'gumroad', product: url.pathname.split('/').filter(Boolean).pop() || 'unknown' });
+  }
+});
 const leadForm=document.getElementById('leadForm');
-if(leadForm){leadForm.addEventListener('submit',async(event)=>{event.preventDefault();const status=document.getElementById('formStatus');const button=leadForm.querySelector('button[type="submit"]');button.disabled=true;status.textContent=language==='it'?'Invio in corso…':'Sending…';try{const payload=Object.fromEntries(new FormData(leadForm).entries());const response=await fetch('/.netlify/functions/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Request failed');status.textContent=language==='it'?'Richiesta inviata. Ti risponderò via email.':'Request sent. I will reply by email.';leadForm.reset();}catch(error){status.textContent=language==='it'?'Invio non riuscito. Scrivi a fabronimarco@gmail.com.':'Could not send. Please email fabronimarco@gmail.com.';}finally{button.disabled=false;}});}
+if(leadForm){leadForm.addEventListener('submit',async(event)=>{event.preventDefault();const status=document.getElementById('formStatus');const button=leadForm.querySelector('button[type="submit"]');button.disabled=true;status.textContent=language==='it'?'Invio in corso…':'Sending…';try{const payload=Object.fromEntries(new FormData(leadForm).entries());const response=await fetch('/.netlify/functions/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Request failed');if(result.accepted===true)trackPlausible('Contact Submit',{request_type:String(payload.requestType||'unspecified').slice(0,50),language});status.textContent=language==='it'?'Richiesta inviata. Ti risponderò via email.':'Request sent. I will reply by email.';leadForm.reset();}catch(error){status.textContent=language==='it'?'Invio non riuscito. Scrivi a fabronimarco@gmail.com.':'Could not send. Please email fabronimarco@gmail.com.';}finally{button.disabled=false;}});}
 
 // Checkout UI is intentionally absent until payments, tax and legal requirements are approved.
