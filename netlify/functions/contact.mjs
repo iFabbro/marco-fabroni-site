@@ -7,7 +7,7 @@ export default async (req) => {
   if (origin && allowedHosts.length && !allowedHosts.includes(new URL(origin).host)) return json({ error: "Origin not allowed" }, 403);
   let data;
   try { data = await req.json(); } catch { return json({ error: "Invalid request" }, 400); }
-  if (data.website) return json({ ok: true }); // honeypot
+  if (data.website) return json({ ok: true, accepted: false }); // honeypot
   const name = String(data.name || "").trim().slice(0, 100);
   const email = String(data.email || "").trim().slice(0, 200);
   const company = String(data.company || "").trim().slice(0, 120);
@@ -20,5 +20,5 @@ export default async (req) => {
   const body = [`Name: ${safe(name)}`, `Email: ${safe(email)}`, `Business: ${safe(company)}`, `Request: ${safe(type)}`, "", safe(message)].join("\n");
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [to], reply_to: email, subject: `Website enquiry: ${safe(type)}`, text: body }) });
   if (!r.ok) return json({ error: "Email provider rejected the request" }, 502);
-  return json({ ok: true });
+  return json({ ok: true, accepted: true });
 };
