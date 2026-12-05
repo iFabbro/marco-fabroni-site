@@ -75,6 +75,8 @@ const copy = {
     "faq_q7":"Quali informazioni devo inviare?",
     "faq_a7":"Descrivi il contesto, l'attività da migliorare, gli strumenti coinvolti e il risultato atteso. Non inviare password, credenziali, dati sanitari, documenti riservati o dati personali di terzi.",
     "form_intro":"Compila i campi essenziali. Una descrizione concreta aiuta a valutare meglio la richiesta.",
+    "form_consent":"Dichiaro di aver letto",
+    "form_privacy_link":"l'informativa privacy",
     "form_message_hint":"Almeno 20 caratteri. Non includere dati riservati.",
     "contact_title":"Descrivi il problema. Definiamo il prossimo passo.",
     "contact_text":"Usa il modulo per una richiesta commerciale, un preventivo o una richiesta di appuntamento. Riceverai una risposta via email; l’invio non costituisce accettazione dell’incarico."
@@ -105,6 +107,8 @@ const copy = {
     faq_q7:'What information should I provide?',
     faq_a7:'Describe the context, the task you want to improve, the tools involved and the expected outcome. Do not send passwords, credentials, health data, confidential documents or third-party personal data.',
     form_intro:'Complete the essential fields. A concrete description helps me assess your enquiry.',
+    form_consent:'I confirm that I have read',
+    form_privacy_link:'the privacy notice',
     form_message_hint:'At least 20 characters. Do not include confidential information.',
     contact_kicker:'CONTACT',contact_title:'Have a problem to solve or an idea to develop?',contact_text:'Briefly explain what you want to improve, how you work today and what outcome you need. I will review your enquiry and reply with a possible approach, any missing information and a practical next step.',contact_cta:'Send me an email',availability:'AVAILABILITY',remote:'Remote · Italy / international',back_top:'BACK TO TOP ↑',"nav_offers":"Packages","pay_session":"Pay online (activation required)","pay_assessment":"Pay online (activation required)",
     "offers_kicker":"STARTING OFFERS",
