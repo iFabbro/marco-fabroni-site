@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Portfolio Aegis: a local Python application for FIFO reconstruction, portfolio monitoring, risk analysis and AI integrations.">
+  <link rel="stylesheet" href="../../styles.css">
+  <title>Portfolio Aegis — Software and portfolio intelligence case study | Marco Fabroni</title>
+  <link rel="canonical" href="https://marcofabroni.com/en/case-studies/portfolio-aegis.html">
+  <link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/portfolio-aegis.html">
+  <link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/portfolio-aegis.html">
+  <link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/portfolio-aegis.html">
+</head>
+<body>
+<main class="detail-page">
+  <nav class="detail-nav"><a href="../">← MARCO FABRONI</a><a href="../#projects">Projects</a><a href="../../case-studies/portfolio-aegis.html" lang="it">IT</a></nav>
+  <section class="detail-hero">
+    <div class="detail-eyebrow">CASE STUDY · PYTHON SOFTWARE · FINANCIAL DATA</div>
+    <h1>Portfolio Aegis: turning transaction history into a verifiable portfolio view</h1>
+    <p class="detail-lead">A local desktop application that turns financial statements and transactions into a structured portfolio view. Its core is FIFO transaction reconciliation, supported by SQLite persistence, multi-provider pricing, risk analytics and an interactive terminal dashboard.</p>
+    <div class="detail-actions"><a class="button button-primary" href="https://github.com/iFabbro/portfolio-aegis" target="_blank" rel="noopener noreferrer">Explore the repository ↗</a><a class="button button-outline" href="../#contact">Discuss a project</a></div>
+  </section>
+
+  <section class="detail-section">
+    <h2>The problem</h2>
+    <p>A personal portfolio can span many transactions, purchases, sales, fees, dividends and price sources. A simple quantity summary is not enough: a consistent reconstruction of positions, traceable historical cost and a clear distinction between realised and unrealised results are needed.</p>
+    <p>Portfolio Aegis was built to centralise this information in a local tool, keeping data import, calculations, persistence and presentation as separate responsibilities.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>What was built</h2>
+    <ul class="detail-list">
+      <li><strong>Import and normalisation:</strong> CSV/XLSX exports, movement recognition and normalisation of dates, quantities, amounts and order references.</li>
+      <li><strong>FIFO engine:</strong> lot reconstruction, purchase/sale matching, fee handling and realised-result calculation.</li>
+      <li><strong>Transaction ledger:</strong> persistence of imported movements and portfolio reconciliation with transactional updates.</li>
+      <li><strong>Local database:</strong> SQLite as the persistent source of portfolio state, with typed models and additive migrations.</li>
+      <li><strong>Multi-provider prices:</strong> price retrieval through external providers, fallback handling and manual overrides.</li>
+      <li><strong>Terminal dashboard:</strong> interactive access to positions, performance, alerts, news and analysis tools.</li>
+      <li><strong>Manual ETF entry:</strong> selection from an initial catalogue, quantity and optional average cost. When historical cost is unknown, the position is marked incomplete and Aegis avoids calculating unsupported P&amp;L.</li>
+    </ul>
+  </section>
+
+  <section class="detail-section detail-columns">
+    <div>
+      <h2>Architecture</h2>
+      <ul class="detail-list">
+        <li><strong>Interface:</strong> Textual/Rich dashboard and dedicated operation screens.</li>
+        <li><strong>Domain:</strong> Pydantic schemas for assets, portfolio state and metrics.</li>
+        <li><strong>Processing:</strong> transaction parser, deterministic ledger and FIFO reconstruction.</li>
+        <li><strong>Persistence:</strong> SQLModel/SQLAlchemy on SQLite, with a dedicated repository and WAL mode.</li>
+        <li><strong>Integrations:</strong> price providers, optional AI tools and an MCP server exposing portfolio functions to compatible assistants.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Stack and technologies</h2>
+      <p>Python 3.11+, pandas, openpyxl, Pydantic, SQLModel, SQLAlchemy, SQLite, Textual, Rich, pytest, yfinance, requests, LangChain, LangGraph and MCP.</p>
+      <p>AI integrations are optional and require the relevant credentials. The portfolio core and persistence are local; requests to price providers and AI services do send the data required by those external services.</p>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <h2>Reconciliation workflow</h2>
+    <p>The main path makes each step from raw data to portfolio state explicit:</p>
+    <ul class="detail-list">
+      <li><strong>1. Import:</strong> load the CSV/XLSX file and identify transaction rows.</li>
+      <li><strong>2. Validation:</strong> check required fields and reject missing, non-numeric or non-finite values.</li>
+      <li><strong>3. Ledger:</strong> normalise and aggregate movements belonging to the same order.</li>
+      <li><strong>4. FIFO:</strong> match lots chronologically and calculate residual costs and realised results.</li>
+      <li><strong>5. Persistence:</strong> update the ledger and portfolio state consistently in the database.</li>
+    </ul>
+    <p>The system is intentionally conservative: ambiguous transactions, unsupported operations or oversells must not produce a portfolio reconstruction that only appears valid.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Technical verification</h2>
+    <p>The repository includes tests for FIFO processing, fee handling, invalid inputs, opening positions with known or unknown cost, and persistence. It also contains an end-to-end test covering CSV → ledger → FIFO → SQLite with synthetic data and an isolated database, avoiding changes to the operational database.</p>
+    <p>These checks demonstrate coverage of specific software behaviours; they are not an accounting or tax certification and do not replace verification of the investor's original records.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>My contribution</h2>
+    <p>I directed product development around real personal-portfolio use cases: requirements, functional priorities, architecture review, defect analysis and result verification. The work included defining expected FIFO behaviour, requesting tests with anonymised and synthetic data, and reviewing changes through GitHub and pull requests.</p>
+    <p>Development used iterative support from AI assistants. I do not claim to have manually written every component: the documented contribution is product direction, defining correctness criteria and reviewing evidence before accepting changes.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Status and limitations</h2>
+    <p>Portfolio Aegis is a local tool for analysing and monitoring a personal portfolio. It is not an order-execution platform, does not manage third-party capital and does not provide personalised financial advice. Result accuracy depends on the quality and completeness of imported transactions and the reliability of price providers.</p>
+    <div class="detail-callout"><strong>Repository:</strong> <a href="https://github.com/iFabbro/portfolio-aegis" target="_blank" rel="noopener noreferrer">github.com/iFabbro/portfolio-aegis ↗</a></div>
+  </section>
+  <footer class="detail-footer">MARCO FABRONI · PYTHON · DATA ENGINEERING · PORTFOLIO ANALYTICS</footer>
+</main>
+</body>
+</html>
