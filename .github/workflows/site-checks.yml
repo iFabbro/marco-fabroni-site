@@ -1,0 +1,58 @@
+name: Static site checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify Plausible tracker installation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          files = [
+              "index.html",
+              "en/index.html",
+              "privacy.html",
+              "cookie.html",
+              "case-studies/stmaa.html",
+              "en/case-studies/stmaa.html",
+          ]
+          new_id = "pa-gfYfB_VkvRexUf7joPp3I"
+          old_id = "pa-2qgLRvnDR0j6JsS_yFYfY"
+          errors = []
+
+          for name in files:
+              path = Path(name)
+              if not path.is_file():
+                  errors.append(f"{name}: file missing")
+                  continue
+
+              content = path.read_text(encoding="utf-8")
+              checks = {
+                  "new tracker ID exactly once": content.count(new_id) == 1,
+                  "old tracker ID absent": old_id not in content,
+                  "Plausible initialization exactly once": content.count("plausible.init()") == 1,
+                  "Plausible script URL present": f"https://plausible.io/js/{new_id}.js" in content,
+              }
+              for label, passed in checks.items():
+                  if not passed:
+                      errors.append(f"{name}: {label} failed")
+
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+
+          print(f"PASS: Plausible tracker checks on all {len(files)} pages")
+          PY
