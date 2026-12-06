@@ -48,4 +48,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/stmaa.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/stmaa.html"/>
   </url>
+  <url>
+    <loc>https://marcofabroni.com/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/cookie.html</loc>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/terms.html</loc>
+  </url>
 </urlset>
