@@ -54,6 +54,7 @@ Le verifiche statiche precedenti avevano registrato 18 pagine HTML senza link lo
 
 Criteri di uscita:
 - Nessun riferimento operativo al servizio di hosting precedente, al modulo o al backend contatti nel repository.
+- L'integrazione esterna che continua a pubblicare un deploy-preview deve essere scollegata separatamente dalle impostazioni del servizio e da GitHub; il suo status non equivale a CI GitHub Actions.
 - Il contatto IT/EN è un collegamento email diretto e coerente.
 - Nessun link interno rotto o asset mancante nel perimetro verificato.
 - Sitemap, canonical e hreflang coerenti.
@@ -107,7 +108,8 @@ Fuori scope:
 
 - PR #14: branch `fix/post-launch-integrity`, aperta in Draft.
 - Il branch `feature/visual-redesign` resta separato e non deve essere integrato automaticamente.
-- Dopo le modifiche, eseguire controlli statici mirati sul nuovo head e verificare lo stato CI.
+- Dopo le modifiche, eseguire controlli statici mirati sul nuovo head e verificare i controlli CI disponibili.
+- Scollegare l'integrazione esterna che continua a generare deploy-preview; non considerare il relativo status come CI del sito.
 - La produzione resta su `main` fino a un merge esplicitamente approvato.
 
 ---
