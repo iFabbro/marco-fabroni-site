@@ -7,7 +7,7 @@ const copy = {
     projects_kicker:'PROGETTI SELEZIONATI',projects_title:'Dal codice a <em>strumenti reali.</em>',projects_intro:'STMAA è il progetto tecnico che presento pubblicamente: un ambiente di ricerca e validazione per strategie sistematiche. La pagina GitHub permette di esaminare codice, documentazione e stato del lavoro; non è un servizio d’investimento né una promessa di rendimento.',p1_desc:'Ambiente di ricerca e validazione per strategie sistematiche, con attenzione a metodologia, controlli, gestione del rischio e riproducibilità. Progetto in evoluzione; non è un servizio di investimento e non costituisce una promessa di rendimento.',github_note:'Unico progetto GitHub presentato pubblicamente:',
     amazon_group_title:'Pubblicazioni Kindle',amazon_group_desc:'Selezione di pubblicazioni e lavori editoriali.',gumroad_group_title:'Guide e progetti digitali',gumroad_group_desc:'Guide e strumenti sviluppati come progetti editoriali e tecnici.',pub_kicker:'PUBBLICAZIONI & PROGETTI EDITORIALI',pub_title:'Condividere metodi, <em>non solo risultati.</em>',pub_intro:'Pubblico guide e strumenti digitali che traducono competenze tecniche in risorse utilizzabili: AI applicata al lavoro, sviluppo software e Python. Le pagine dei prodotti riportano dettagli, formato e condizioni aggiornate.',pub_status:'Pubblicazioni e prodotti digitali',pub_note:'Le pubblicazioni e i materiali elencati sono presentati esclusivamente come lavori editoriali e progetti realizzati. Non sono presenti collegamenti di acquisto.',
     profile_kicker:'PROFILO',profile_title:'Competenze tecniche.<br><em>Esperienza sul campo.</em>',profile_lead:'Progetto e sviluppo strumenti software, workflow e automazioni per trasformare esigenze operative in soluzioni utilizzabili. Integro l’AI quando porta un vantaggio concreto, mantenendo attenzione a requisiti, verifiche e qualità.',profile_body:'Dal 2023 lavoro come sviluppatore indipendente e quantitative developer, con Python, API, database, test e documentazione tecnica. Il mio percorso comprende anche una formazione in consulenza finanziaria indipendente e 25 anni di pallavolo professionistica tra Serie A1, A2 e A3: esperienze che hanno consolidato metodo, responsabilità e lavoro per obiettivi.',cv_button:'Visualizza il CV',skills_title:'STACK & COMPETENZE',experience_title:'ESPERIENZA',role1:'Sviluppatore indipendente & Quantitative Developer',role2:'Pallavolista professionista · Palleggiatore',volley_detail:'Quattro campionati di Serie A2, un campionato di Serie A3 e Coppa Italia di Serie A2 (2016–17, Emma Villas Siena). Stagioni in A1 con Perugia, Top Volley Latina e Modena Volley; esperienze in A2 con Cagliari, Sora, Siena e Catania. Convocato nelle nazionali giovanili italiane (2000–01), ha giocato in oltre 15 club e città diverse.',education_title:'FORMAZIONE & LINGUE',education1:'Master in Consulenza Finanziaria Indipendente',education2:'Diploma di scuola alberghiera',native:'Madrelingua',intermediate:'Intermedio',
-    contact_kicker:'CONTATTI',contact_title:'Hai un problema da risolvere o un’idea da sviluppare?',contact_text:'For enquiries or collaboration proposals, contact me directly by email.',contact_cta:'Scrivimi un’email',availability:'DISPONIBILITÀ',remote:'Da remoto · Italia / internazionale',back_top:'TORNA SU ↑',"nav_offers":"Ambiti","pay_session":"Richiedi informazioni","pay_assessment":"Richiedi informazioni",
+    contact_kicker:'CONTATTI',contact_title:'Parliamo del tuo progetto.',contact_text:'Per informazioni o proposte di collaborazione, scrivimi direttamente via email.',contact_cta:'Scrivimi un’email',availability:'DISPONIBILITÀ',remote:'Da remoto · Italia / internazionale',back_top:'TORNA SU ↑',"nav_offers":"Ambiti","pay_session":"Richiedi informazioni","pay_assessment":"Richiedi informazioni",
     "offers_kicker":"AMBITI DI COLLABORAZIONE",
     "offers_title":"Competenze applicate.<br><em>Problemi concreti.</em>",
     "offers_intro":"Tre punti di partenza, con impegno e risultato atteso diversi: una sessione per fare chiarezza, un assessment per definire priorità, uno sprint per realizzare un workflow circoscritto. Se il progetto è più ampio, il perimetro viene valutato prima del preventivo.",
@@ -54,8 +54,8 @@ const copy = {
     "faq_a3":"No. Il sito è attualmente un portfolio professionale e non presenta offerte commerciali attive, non accetta ordini e non processa pagamenti.",
     "faq_q4":"Come si svolge il lavoro?",
     "faq_a4":"Da remoto. Si parte da una richiesta, si chiariscono obiettivi e vincoli, poi si concordano deliverable, tempi e condizioni prima di iniziare. Per gli incarichi di sviluppo possono essere previste verifiche intermedie.",
-    "contact_title":"Descrivi il problema. Definiamo il prossimo passo.",
-    "contact_text":"Usa il modulo per una richiesta commerciale, un preventivo o una richiesta di appuntamento. Riceverai una risposta via email; l’invio non costituisce accettazione dell’incarico."
+    "contact_title":"Parliamo del tuo progetto.",
+    "contact_text":"Per informazioni o proposte di collaborazione, scrivimi direttamente via email."
   },
   en: {
     nav_approach:'Approach',nav_services:'Services',nav_projects:'Projects',nav_profile:'Profile',nav_contact:'Get in touch',
@@ -76,7 +76,7 @@ const copy = {
     faq_a3:'No. The website is currently a professional portfolio. It does not display active commercial offers, accept orders or process payments.',
     faq_q4:'How does the work take place?',
     faq_a4:'Remotely. We start with an enquiry, clarify goals and constraints, then agree on deliverables, timing and terms before work begins. Development projects may include intermediate reviews.',
-    contact_kicker:'CONTACT',contact_title:'Have a problem to solve or an idea to develop?',contact_text:'For enquiries or collaboration proposals, contact me directly by email.',contact_cta:'Send me an email',availability:'AVAILABILITY',remote:'Remote · Italy / international',back_top:'BACK TO TOP ↑',"nav_offers":"Packages","pay_session":"Pay online (activation required)","pay_assessment":"Pay online (activation required)",
+    contact_kicker:'CONTACT',contact_title:'Have a problem to solve or an idea to develop?',contact_text:'Per informazioni o proposte di collaborazione, scrivimi direttamente via email.',contact_cta:'Send me an email',availability:'AVAILABILITY',remote:'Remote · Italy / international',back_top:'BACK TO TOP ↑',"nav_offers":"Packages","pay_session":"Pay online (activation required)","pay_assessment":"Pay online (activation required)",
     "offers_kicker":"STARTING OFFERS",
     "offers_title":"Clear services.<br><em>Defined scope.</em>",
     "offers_intro":"Three starting points with different levels of effort and outcomes: a session to clarify a challenge, an assessment to set priorities, and a sprint to implement one focused workflow. Larger projects are scoped before a quote is prepared.",
@@ -112,8 +112,8 @@ const copy = {
     "privacy_link":"Privacy",
     "cookie_link":"Cookies",
     "terms_link":"Terms",
-    "contact_title":"Describe the problem. Define the next step.",
-    "contact_text":"Use the form for a business enquiry, quote or appointment request. You will receive an email reply; submitting the form does not constitute acceptance of an engagement."
+    "contact_title":"Let’s discuss your project.",
+    "contact_text":"For enquiries or collaboration proposals, contact me directly by email."
   }
 };
 let language=document.documentElement.lang==='en'?'en':'it';
