@@ -40,7 +40,7 @@ Le PR #1–#13 risultano integrate secondo lo storico GitHub disponibile.
 ## 3. PR #14 — Integrità post-lancio e semplificazione contatti
 
 **Priorità:** alta  
-**Stato:** aperta in Draft; modifiche in corso.
+**Stato:** aperta in Draft; implementazione completata, controlli statici mirati 12/12 PASS; verifica live post-pubblicazione pendente.
 
 Interventi inclusi:
 - Rimozione del modulo contatti da homepage italiana e inglese.
