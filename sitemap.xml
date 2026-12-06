@@ -1,7 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://personal-website-6b3f85.netlify.app/</loc><xhtml:link rel="alternate" hreflang="it-IT" href="https://personal-website-6b3f85.netlify.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://personal-website-6b3f85.netlify.app/en/"/></url>
-  <url><loc>https://personal-website-6b3f85.netlify.app/en/</loc><xhtml:link rel="alternate" hreflang="it-IT" href="https://personal-website-6b3f85.netlify.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://personal-website-6b3f85.netlify.app/en/"/></url>
-  <url><loc>https://personal-website-6b3f85.netlify.app/case-studies/stmaa.html</loc><xhtml:link rel="alternate" hreflang="it-IT" href="https://personal-website-6b3f85.netlify.app/case-studies/stmaa.html"/><xhtml:link rel="alternate" hreflang="en" href="https://personal-website-6b3f85.netlify.app/en/case-studies/stmaa.html"/></url>
-  <url><loc>https://personal-website-6b3f85.netlify.app/en/case-studies/stmaa.html</loc><xhtml:link rel="alternate" hreflang="it-IT" href="https://personal-website-6b3f85.netlify.app/case-studies/stmaa.html"/><xhtml:link rel="alternate" hreflang="en" href="https://personal-website-6b3f85.netlify.app/en/case-studies/stmaa.html"/></url>
+  <url>
+    <loc>https://marcofabroni.com/</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/case-studies/personal-website.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/personal-website.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/personal-website.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/personal-website.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/en/case-studies/personal-website.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/personal-website.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/personal-website.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/personal-website.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/case-studies/caronno-volley.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/caronno-volley.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/caronno-volley.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/caronno-volley.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/en/case-studies/caronno-volley.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/caronno-volley.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/caronno-volley.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/caronno-volley.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/case-studies/stmaa.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/stmaa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/stmaa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/stmaa.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/en/case-studies/stmaa.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/stmaa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/stmaa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/stmaa.html"/>
+  </url>
 </urlset>
