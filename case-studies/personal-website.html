@@ -52,6 +52,19 @@
     <div><h2>Pubblicazione e manutenzione</h2><p>Il codice sorgente è versionato su GitHub e il sito è pubblicato tramite GitHub Pages. La struttura statica rende il progetto semplice da distribuire e aggiornare. Le pagine legali, i metadati SEO e le risorse di navigazione fanno parte della repository.</p></div>
   </section>
   <section class="detail-section">
+    <h2>SEO, indicizzazione e metadati</h2>
+    <p>Le pagine principali e i case study includono URL canonici e collegamenti linguistici <code>hreflang</code> per le versioni italiana e inglese. La repository mantiene inoltre <code>sitemap.xml</code> con le URL pubbliche e le relative alternative linguistiche, oltre a <code>robots.txt</code> che dichiara il percorso della sitemap. La homepage utilizza metadati Open Graph e dati strutturati Schema.org di tipo <code>Person</code>.</p>
+    <p>Per le statistiche di visita è integrato Plausible Analytics. Il codice di tracciamento viene caricato dalle pagine del sito senza introdurre un framework analytics lato client più complesso.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Responsive design e accessibilità</h2>
+    <p>Il CSS adatta griglie, navigazione e sezioni con breakpoint dedicati a tablet e smartphone. La navigazione mobile usa una barra orizzontale scorrevole; sono presenti un collegamento per saltare direttamente al contenuto principale, indicatori <code>:focus-visible</code> e una regola <code>prefers-reduced-motion</code> per rispettare la preferenza di movimento ridotto del sistema.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Controlli automatici</h2>
+    <p>GitHub Actions esegue un workflow di controllo statico su pull request e aggiornamenti di <code>main</code>. Il controllo attualmente implementato verifica la configurazione di Plausible su sei pagine: presenza del nuovo identificativo una sola volta, assenza del vecchio identificativo, inizializzazione singola e URL dello script corretto. È un controllo mirato sull'analytics, non una suite completa di test funzionali, accessibilità o link checking.</p>
+  </section>
+  <section class="detail-section">
     <h2>Risultato e perimetro</h2>
     <p>Il risultato è un sito professionale pubblicato, consultabile in due lingue, che riunisce presentazione, portfolio e canali di contatto. La versione online è il riferimento per valutare l'esperienza effettiva.</p>
     <p>Il progetto documenta la realizzazione tecnica e la strategia di presentazione. Non vengono dichiarati tassi di conversione, clienti acquisiti o risultati economici: tali metriche non sono state misurate e non sono quindi utilizzate come prova di efficacia commerciale.</p>

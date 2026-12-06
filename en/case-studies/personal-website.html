@@ -52,6 +52,19 @@
     <div><h2>Deployment and maintenance</h2><p>The source code is versioned on GitHub and the website is published through GitHub Pages. Its static structure keeps deployment and updates straightforward. Legal pages, SEO metadata and navigation resources are maintained in the repository.</p></div>
   </section>
   <section class="detail-section">
+    <h2>SEO, indexing and metadata</h2>
+    <p>The main pages and case studies include canonical URLs and <code>hreflang</code> links for the Italian and English versions. The repository also maintains a <code>sitemap.xml</code> listing public URLs and their language alternatives, plus a <code>robots.txt</code> file pointing to the sitemap. The homepage uses Open Graph metadata and Schema.org structured data with the <code>Person</code> type.</p>
+    <p>Plausible Analytics is integrated for visitor statistics. Its tracking script is loaded by the website without introducing a more complex client-side analytics framework.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Responsive design and accessibility</h2>
+    <p>CSS breakpoints adapt grids, navigation and content sections to tablet and mobile screens. Mobile navigation uses a horizontally scrollable bar; the site also includes a skip-to-main-content link, <code>:focus-visible</code> indicators and a <code>prefers-reduced-motion</code> rule to respect the operating system's reduced-motion preference.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Automated checks</h2>
+    <p>GitHub Actions runs a static-check workflow on pull requests and updates to <code>main</code>. The current check targets Plausible configuration across six pages: the new tracking ID must appear exactly once, the old ID must be absent, initialization must occur once, and the script URL must match. This is a focused analytics check, not a full functional, accessibility or link-checking test suite.</p>
+  </section>
+  <section class="detail-section">
     <h2>Outcome and scope</h2>
     <p>The outcome is a published professional website available in two languages, bringing together profile, portfolio and contact channels. The live version is the reference for assessing the actual user experience.</p>
     <p>This case study documents the technical implementation and presentation strategy. It does not claim conversion rates, acquired clients or financial results: those metrics have not been measured and are therefore not presented as evidence of commercial effectiveness.</p>
