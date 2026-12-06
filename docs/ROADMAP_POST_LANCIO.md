@@ -2,8 +2,8 @@
 
 **Repository:** `iFabbro/marco-fabroni-site`  
 **Aggiornata:** 6 dicembre 2026  
-**Baseline:** branch `main`, dopo PR #12  
-**Stato:** piano operativo proposto; le attività future non sono automaticamente autorizzate.
+**Baseline:** branch `main`, dopo PR #13 (`f815e51b3d36fd7709dbb13f1e10185f08d60ca7`)  
+**Stato:** piano operativo proposto; PR #13 merged; PR #14 in corso e in attesa delle verifiche live.
 
 ## 1. Obiettivo e regole
 
@@ -46,7 +46,13 @@ I numeri sono identificativi pianificati, non PR già aperte. L'ordine può camb
 ### PR #14 — Affidabilità post-lancio e integrità dei collegamenti
 
 **Priorità:** alta  
-**Stato:** prossima attività proposta.
+**Stato:** in corso — PR #14 aperta in Draft. I controlli statici sul repository sono completati; la verifica live è bloccata dall'indisponibilità DNS dell'ambiente di audit.
+
+Esito preliminare (dettagli in `docs/POST_LAUNCH_INTEGRITY_AUDIT_2026-12-06.md`):
+- 18 pagine HTML esaminate; zero riferimenti locali mancanti e zero anchor non risolti.
+- Homepage IT/EN, sei case study IT/EN, asset locali, canonical/hreflang, sitemap, robots e redirect coerenti a livello sorgente.
+- Simulazioni offline del preflight CORS e del POST con provider email mock superate; nessuna email reale inviata.
+- HTTP live, redirect Netlify distribuiti, link esterni e OPTIONS in produzione ancora da verificare. Nessuna correzione di codice applicata perché non è emerso un difetto riproducibile.
 
 Perimetro:
 - Verificare le URL pubbliche IT/EN e i tre case study, inclusi i percorsi profondi.
@@ -91,7 +97,7 @@ Criteri di uscita:
 ### PR #16 — Accessibilità e prestazioni: correzioni mirate
 
 **Priorità:** media  
-**Stato:** pianificata, dopo la PR #13.
+**Stato:** pianificata, dopo il completamento della PR #14.
 
 Perimetro:
 - Rilevare problemi concreti di navigazione da tastiera, focus, contrasto, struttura dei titoli, alternative testuali e comportamento responsive.
@@ -153,9 +159,10 @@ Fuori scope:
 ## 5. Stato operativo e prossima azione
 
 - Baseline di lavoro: `main` dopo PR #12.
-- PR aperta: #13 — documentazione della roadmap post-lancio (questa PR); non modifica il sito né la configurazione di produzione.
+- PR #13 — documentazione della roadmap: ancora aperta; PR #14 è basata sul suo head e include la roadmap fino al merge della #13.
+- PR #14 — audit integrità: aperta in Draft; controlli statici superati, verifiche live ancora pendenti per indisponibilità DNS dell'ambiente.
 - Il branch `feature/visual-redesign` esiste ma resta separato, non è parte del lavoro attivo e non deve essere integrato automaticamente.
-- Prossimo passo dopo il merge della PR #13: avviare la PR #14, partendo dalla verifica delle pagine e dei collegamenti pubblici; creare modifiche correttive solo se emergono difetti concreti.
+- Dopo il merge della PR #13, ripetere i controlli live della PR #14 da una rete raggiungibile; correggere solo eventuali difetti riproducibili.
 - La produzione resta sul branch `main` fino a un merge esplicitamente approvato.
 
 ---
