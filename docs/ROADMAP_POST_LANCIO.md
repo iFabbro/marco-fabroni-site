@@ -43,7 +43,7 @@ Le PR #1–#12 risultano **merged** su GitHub al 6 dicembre 2026. Questa tabella
 
 I numeri sono identificativi pianificati, non PR già aperte. L'ordine può cambiare solo se emerge un blocker concreto.
 
-### PR #13 — Affidabilità post-lancio e integrità dei collegamenti
+### PR #14 — Affidabilità post-lancio e integrità dei collegamenti
 
 **Priorità:** alta  
 **Stato:** prossima attività proposta.
@@ -66,7 +66,7 @@ Criteri di uscita:
 - Redirect, sitemap e versione inglese coerenti.
 - Eventuali limiti dei controlli esterni e del test email documentati.
 
-### PR #14 — Completamento informativa privacy e trasparenza dei trattamenti
+### PR #15 — Completamento informativa privacy e trasparenza dei trattamenti
 
 **Priorità:** alta  
 **Stato:** bloccata dai dati e dalle verifiche fattuali mancanti; non iniziare a inventare o compilare valori.
@@ -88,7 +88,7 @@ Criteri di uscita:
 - Le versioni italiana e inglese sono coerenti.
 - Le questioni non risolte sono esplicitamente indicate e sottoposte a revisione competente.
 
-### PR #15 — Accessibilità e prestazioni: correzioni mirate
+### PR #16 — Accessibilità e prestazioni: correzioni mirate
 
 **Priorità:** media  
 **Stato:** pianificata, dopo la PR #13.
@@ -103,7 +103,7 @@ Criteri di uscita:
 - Test mirati ripetuti sulle sole aree modificate.
 - Nessun cambiamento grafico generalizzato.
 
-### PR #16 — Qualità editoriale e prove dei case study
+### PR #17 — Qualità editoriale e prove dei case study
 
 **Priorità:** media  
 **Stato:** backlog, da attivare quando esistono contenuti o prove nuove.
@@ -119,7 +119,7 @@ Criteri di uscita:
 - Collegamenti e immagini funzionanti.
 - Contenuti IT/EN equivalenti e accurati.
 
-### PR #17 — Documentazione e manutenzione
+### PR #18 — Documentazione e manutenzione
 
 **Priorità:** bassa  
 **Stato:** backlog, subordinato alla verifica della documentazione già presente.
@@ -153,9 +153,9 @@ Fuori scope:
 ## 5. Stato operativo e prossima azione
 
 - Baseline di lavoro: `main` dopo PR #12.
-- PR aperte rilevate nella ricerca GitHub del 6 dicembre 2026: nessuna.
+- PR aperta: #13 — documentazione della roadmap post-lancio (questa PR); non modifica il sito né la configurazione di produzione.
 - Il branch `feature/visual-redesign` esiste ma resta separato, non è parte del lavoro attivo e non deve essere integrato automaticamente.
-- Prossimo passo: avviare il perimetro ristretto della PR #13, partendo dalla verifica delle pagine e dei collegamenti pubblici; creare una PR di correzione solo se emergono difetti concreti.
+- Prossimo passo dopo il merge della PR #13: avviare la PR #14, partendo dalla verifica delle pagine e dei collegamenti pubblici; creare modifiche correttive solo se emergono difetti concreti.
 - La produzione resta sul branch `main` fino a un merge esplicitamente approvato.
 
 ---
