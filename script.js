@@ -76,7 +76,7 @@ const copy = {
     faq_a3:'No. The website is currently a professional portfolio. It does not display active commercial offers, accept orders or process payments.',
     faq_q4:'How does the work take place?',
     faq_a4:'Remotely. We start with an enquiry, clarify goals and constraints, then agree on deliverables, timing and terms before work begins. Development projects may include intermediate reviews.',
-    contact_kicker:'CONTACT',contact_title:'Have a problem to solve or an idea to develop?',contact_text:'Per informazioni o proposte di collaborazione, scrivimi direttamente via email.',contact_cta:'Send me an email',availability:'AVAILABILITY',remote:'Remote · Italy / international',back_top:'BACK TO TOP ↑',"nav_offers":"Packages","pay_session":"Pay online (activation required)","pay_assessment":"Pay online (activation required)",
+    contact_kicker:'CONTACT',contact_title:'Have a problem to solve or an idea to develop?',contact_text:'For enquiries or collaboration proposals, contact me directly by email.',contact_cta:'Send me an email',availability:'AVAILABILITY',remote:'Remote · Italy / international',back_top:'BACK TO TOP ↑',"nav_offers":"Packages","pay_session":"Pay online (activation required)","pay_assessment":"Pay online (activation required)",
     "offers_kicker":"STARTING OFFERS",
     "offers_title":"Clear services.<br><em>Defined scope.</em>",
     "offers_intro":"Three starting points with different levels of effort and outcomes: a session to clarify a challenge, an assessment to set priorities, and a sprint to implement one focused workflow. Larger projects are scoped before a quote is prepared.",
