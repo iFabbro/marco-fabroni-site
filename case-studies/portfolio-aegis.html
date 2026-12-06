@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Portfolio Aegis: applicazione Python locale per ricostruzione FIFO, monitoraggio di portafoglio, analisi del rischio e integrazioni AI.">
+  <link rel="stylesheet" href="../styles.css">
+  <title>Portfolio Aegis — Caso studio software e portfolio intelligence | Marco Fabroni</title>
+  <link rel="canonical" href="https://marcofabroni.com/case-studies/portfolio-aegis.html">
+  <link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/portfolio-aegis.html">
+  <link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/portfolio-aegis.html">
+  <link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/portfolio-aegis.html">
+</head>
+<body>
+<main class="detail-page">
+  <nav class="detail-nav"><a href="../index.html">← MARCO FABRONI</a><a href="../index.html#progetti">Progetti</a><a href="../en/case-studies/portfolio-aegis.html" lang="en">EN</a></nav>
+  <section class="detail-hero">
+    <div class="detail-eyebrow">CASE STUDY · PYTHON SOFTWARE · FINANCIAL DATA</div>
+    <h1>Portfolio Aegis: ricostruire e monitorare un portafoglio, dai movimenti ai dati verificabili</h1>
+    <p class="detail-lead">Un'applicazione desktop locale che trasforma estratti conto e movimenti finanziari in una vista strutturata del portafoglio. Il nucleo del progetto è la riconciliazione delle transazioni con metodo FIFO, affiancata da persistenza SQLite, prezzi multi-provider, analisi del rischio e una dashboard interattiva da terminale.</p>
+    <div class="detail-actions"><a class="button button-primary" href="https://github.com/iFabbro/portfolio-aegis" target="_blank" rel="noopener noreferrer">Esamina il repository ↗</a><a class="button button-outline" href="../index.html#contatti">Parliamo di un progetto</a></div>
+  </section>
+
+  <section class="detail-section">
+    <h2>Il problema da risolvere</h2>
+    <p>Un portafoglio personale può essere distribuito tra numerosi movimenti, acquisti, vendite, commissioni, dividendi e fonti di prezzo. Un semplice riepilogo delle quantità non basta: per leggere correttamente il risultato servono una ricostruzione coerente delle posizioni, un costo storico tracciabile e la distinzione tra profitti realizzati e non realizzati.</p>
+    <p>Portfolio Aegis nasce per centralizzare queste informazioni in uno strumento locale, mantenendo separati l'importazione dei dati, il calcolo, la persistenza e la presentazione.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Cosa è stato realizzato</h2>
+    <ul class="detail-list">
+      <li><strong>Importazione e normalizzazione:</strong> lettura di esportazioni CSV/XLSX, riconoscimento dei movimenti e normalizzazione di date, quantità, importi e riferimenti agli ordini.</li>
+      <li><strong>Motore FIFO:</strong> ricostruzione dei lotti, abbinamento di acquisti e vendite, gestione delle commissioni e calcolo del risultato realizzato.</li>
+      <li><strong>Registro delle transazioni:</strong> conservazione dei movimenti importati e riconciliazione del portafoglio con persistenza transazionale.</li>
+      <li><strong>Database locale:</strong> SQLite come fonte persistente dello stato, con modelli tipizzati e migrazioni additive.</li>
+      <li><strong>Prezzi multi-provider:</strong> acquisizione dei prezzi tramite provider esterni, fallback e possibilità di override manuale.</li>
+      <li><strong>Dashboard terminale:</strong> interfaccia interattiva per consultare posizioni, andamento, alert, notizie e strumenti di analisi.</li>
+      <li><strong>Inserimento manuale ETF:</strong> selezione da un catalogo iniziale, quantità e costo medio facoltativo. Se il costo storico non è noto, la posizione viene marcata come incompleta e Aegis evita di calcolare un P&amp;L non supportato dai dati.</li>
+    </ul>
+  </section>
+
+  <section class="detail-section detail-columns">
+    <div>
+      <h2>Architettura</h2>
+      <ul class="detail-list">
+        <li><strong>Interfaccia:</strong> dashboard Textual/Rich e schermate dedicate alle operazioni.</li>
+        <li><strong>Dominio:</strong> schemi Pydantic per rappresentare asset, portafoglio e metriche.</li>
+        <li><strong>Elaborazione:</strong> parser delle transazioni, ledger deterministico e ricostruzione FIFO.</li>
+        <li><strong>Persistenza:</strong> SQLModel/SQLAlchemy su SQLite, con repository dedicato e modalità WAL.</li>
+        <li><strong>Integrazioni:</strong> provider di prezzo, strumenti AI opzionali e server MCP per esporre funzioni del portafoglio ad assistenti compatibili.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Stack e tecnologie</h2>
+      <p>Python 3.11+, pandas, openpyxl, Pydantic, SQLModel, SQLAlchemy, SQLite, Textual, Rich, pytest, yfinance, requests, LangChain, LangGraph e MCP.</p>
+      <p>Le integrazioni AI sono opzionali e richiedono le relative credenziali. Il nucleo del portafoglio e la persistenza sono locali; le richieste a provider di prezzo e servizi AI comportano invece l'invio dei dati necessari a quei servizi esterni.</p>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <h2>Il flusso di riconciliazione</h2>
+    <p>Il percorso principale è progettato per rendere esplicito il passaggio dai dati grezzi allo stato del portafoglio:</p>
+    <ul class="detail-list">
+      <li><strong>1. Import:</strong> acquisizione del file CSV/XLSX e identificazione delle righe di movimento.</li>
+      <li><strong>2. Validation:</strong> controllo dei campi richiesti e rifiuto di valori mancanti, non numerici o non finiti.</li>
+      <li><strong>3. Ledger:</strong> normalizzazione e aggregazione dei movimenti appartenenti allo stesso ordine.</li>
+      <li><strong>4. FIFO:</strong> abbinamento cronologico dei lotti e calcolo dei costi residui e dei risultati realizzati.</li>
+      <li><strong>5. Persistence:</strong> aggiornamento coerente del registro e dello stato del portafoglio nel database.</li>
+    </ul>
+    <p>Il comportamento è intenzionalmente prudente: transazioni ambigue, operazioni non supportate o vendite eccedenti le quantità disponibili non devono produrre una ricostruzione apparentemente valida.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Verifiche tecniche</h2>
+    <p>Il repository include test per il motore FIFO, la gestione delle commissioni, i casi di input non valido, le posizioni iniziali con costo noto o sconosciuto e la persistenza. È presente anche un test end-to-end che percorre il flusso CSV → ledger → FIFO → SQLite usando dati sintetici e un database isolato, così da non intervenire sul database operativo.</p>
+    <p>Queste verifiche dimostrano la copertura di specifici comportamenti software; non costituiscono una certificazione contabile o fiscale e non sostituiscono il controllo dei dati originali dell'investitore.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Il mio contributo</h2>
+    <p>Ho guidato l'evoluzione del prodotto a partire dai casi d'uso del portafoglio personale: definizione dei requisiti, priorità funzionali, revisione dell'architettura, analisi dei malfunzionamenti e verifica dei risultati. Il lavoro ha incluso la definizione dei comportamenti attesi del motore FIFO, la richiesta di test su dati anonimizzati e sintetici, e la revisione delle modifiche tramite GitHub e pull request.</p>
+    <p>Lo sviluppo è stato svolto con supporto iterativo di assistenti AI. Il mio ruolo non viene presentato come scrittura manuale di ogni componente: il contributo documentato è la direzione del prodotto, la definizione dei criteri di correttezza e il controllo delle evidenze prima di accettare una modifica.</p>
+  </section>
+
+  <section class="detail-section">
+    <h2>Stato e limiti</h2>
+    <p>Portfolio Aegis è uno strumento locale per analisi e monitoraggio di un portafoglio personale. Non è una piattaforma di esecuzione ordini, non gestisce capitali di terzi e non fornisce consulenza finanziaria personalizzata. L'accuratezza dei risultati dipende dalla qualità e completezza dei movimenti importati e dall'affidabilità dei provider di prezzo.</p>
+    <div class="detail-callout"><strong>Repository:</strong> <a href="https://github.com/iFabbro/portfolio-aegis" target="_blank" rel="noopener noreferrer">github.com/iFabbro/portfolio-aegis ↗</a></div>
+  </section>
+  <footer class="detail-footer">MARCO FABRONI · PYTHON · DATA ENGINEERING · PORTFOLIO ANALYTICS</footer>
+</main>
+</body>
+</html>
