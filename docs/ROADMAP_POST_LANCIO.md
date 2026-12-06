@@ -2,162 +2,116 @@
 
 **Repository:** `iFabbro/marco-fabroni-site`  
 **Aggiornata:** 6 dicembre 2026  
-**Baseline:** branch `main`, dopo PR #12  
-**Stato:** piano operativo proposto; le attività future non sono automaticamente autorizzate.
+**Baseline di riferimento:** `main` dopo PR #13  
+**Stato:** PR #14 in corso sulla branch `fix/post-launch-integrity`.
 
 ## 1. Obiettivo e regole
 
-Il sito è online e deve evolvere senza introdurre cambiamenti non necessari. La priorità è mantenere affidabilità, chiarezza dei contenuti e correttezza delle informazioni.
+Mantenere il sito come portfolio statico bilingue, con contenuti accurati e collegamenti funzionanti.
 
-Regole operative:
-
-- Conservare l'attuale identità grafica e l'architettura statica HTML/CSS/JavaScript.
-- Il redesign grafico è in pausa. Il branch `feature/visual-redesign` è separato e non fa parte di questa roadmap.
-- Nessuna modifica diretta a `main`: ogni intervento passa da branch dedicato e Pull Request.
-- Una PR deve risolvere un problema verificato o consegnare un miglioramento già approvato; evitare PR speculative.
+- Conservare l'identità grafica e l'architettura HTML/CSS/JavaScript.
+- Il redesign grafico resta in pausa; `feature/visual-redesign` è separato.
+- Nessuna modifica diretta a `main`: ogni intervento passa da branch e Pull Request.
 - Non riattivare pagamenti, checkout, prenotazioni o offerte commerciali.
-- Non dichiarare verificato l'invio email reale finché non è stato testato sul servizio distribuito.
-- Non inventare dati personali, basi giuridiche, tempi di conservazione, risultati di progetto o dichiarazioni di conformità.
-- Ogni PR deve avere scope limitato, controlli proporzionati e verifica del deploy preview prima del merge.
+- Il contatto del sito è esclusivamente un collegamento diretto `mailto:fabronimarco@gmail.com`. Non esistono modulo, API di contatto o invio email server-side.
+- Non inventare dati personali, basi giuridiche, tempi di conservazione, risultati o dichiarazioni di conformità.
+- Ogni PR deve avere scope limitato e verifiche proporzionate.
 
-## 2. Cronologia delle PR già integrate
+## 2. Cronologia delle PR integrate
 
-Le PR #1–#12 risultano **merged** su GitHub al 6 dicembre 2026. Questa tabella evita di riproporre attività già implementate.
+Le PR #1–#13 risultano integrate secondo lo storico GitHub disponibile.
 
-| PR | Intervento integrato | Conseguenza per la roadmap |
+| PR | Intervento | Stato/nota |
 |---|---|---|
-| #1 | Miglioramenti ai testi introduttivi IT/EN (v2.5). | Non riproporre come attività nuova; rispettare la successiva decisione di mantenere rimossi gli intro di sezione non desiderati. |
-| #2 | v2.6: pagine commerciali iniziali, SEO e case study STMAA; heading dei Servizi senza ripristinare i paragrafi introduttivi. | Le pagine commerciali sono state successivamente dismesse dalla PR #6. |
-| #3 | FAQ bilingue e miglioramenti UX/accessibilità del form: minimo descrizione, helper, stato accessibile, focus e link privacy. | Non ricreare FAQ o validazione già presenti; verificare solo eventuali regressioni concrete. |
-| #4 | URL inglesi dedicati, alternanze hreflang, canonical e sitemap localizzata. | Non riproporre la creazione della versione inglese o la prima configurazione hreflang. |
-| #5 | Plausible Analytics e tracciamento eventi, con evento contatto solo dopo conferma backend e senza dati personali del modulo. | Analytics è già integrato; non aggiungere un secondo sistema o duplicare eventi. |
-| #6 | Modalità portfolio-only: rimozione prezzi/checkout/link commerciali, disattivazione pagamenti, redirect delle vecchie offerte e aggiornamento delle informative. | Il sito resta portfolio; pagamenti e prenotazioni non rientrano nel piano. |
-| #7 | Case study Caronno Pertusella Volley IT/EN, galleria e schermate. | Non ricreare la scheda o la galleria. |
-| #8 | Case study iFabbroDEV Personal Website IT/EN, immagini e collegamento al sito. | Non ricreare la scheda o le immagini già integrate. |
-| #9 | Riscrittura del case study STMAA con ruolo, processo, prove e limiti espliciti; allineamento delle schede progetto. | La narrazione STMAA è già stata aggiornata; ulteriori modifiche richiedono nuove evidenze. |
-| #10 | Quattro screenshot della dashboard STMAA aggiunti al case study IT/EN. | Le immagini della dashboard sono già presenti; il rendering browser non risultava verificato nella descrizione della PR. |
-| #11 | SEO per `marcofabroni.com`: canonical, hreflang, Open Graph, Person JSON-LD, robots e sitemap con 8 URL. | Non riproporre una migrazione SEO o la creazione della sitemap. Correggere solo difetti riscontrati. |
-| #12 | Hosting diviso: frontend GitHub Pages, funzione contatti Netlify, CORS/preflight e redirect statici delle vecchie pagine commerciali. | Non riprogettare l'hosting né duplicare il routing del form. L'invio email reale resta non testato secondo la descrizione della PR. |
+| #1 | Miglioramenti ai testi introduttivi IT/EN. | Integrata; non riproporre contenuti già rimossi per scelta editoriale. |
+| #2 | Pagine commerciali iniziali, SEO e case study STMAA. | Le pagine commerciali sono state successivamente dismesse. |
+| #3 | FAQ bilingue e miglioramenti UX/accessibilità del precedente modulo contatti. | Il modulo è stato rimosso nella PR #14. |
+| #4 | URL inglesi, hreflang, canonical e sitemap localizzata. | Integrata. |
+| #5 | Plausible Analytics e tracciamento eventi. | Analytics resta da descrivere in base alla configurazione effettiva. |
+| #6 | Modalità portfolio-only: rimozione prezzi, checkout e collegamenti commerciali. | Il sito resta portfolio; niente pagamenti o prenotazioni. |
+| #7 | Case study Caronno Pertusella Volley IT/EN, galleria e schermate. | Integrata. |
+| #8 | Case study iFabbroDEV IT/EN, immagini e collegamento al sito. | Integrata; descrizione hosting aggiornata nella PR #14. |
+| #9 | Riscrittura del case study STMAA con ruolo, processo, prove e limiti. | Integrata. |
+| #10 | Screenshot dashboard STMAA nel case study IT/EN. | Integrata. |
+| #11 | SEO per `marcofabroni.com`: canonical, hreflang, Open Graph, Person JSON-LD, robots e sitemap. | Integrata. |
+| #12 | Configurazione storica con frontend statico, funzione contatti e routing legacy. | Componenti server-side e configurazione precedente rimossi nella PR #14. |
+| #13 | Aggiornamenti documentali precedenti. | Integrata secondo lo stato PR registrato. |
 
-## 3. Roadmap delle prossime PR
-
-I numeri sono identificativi pianificati, non PR già aperte. L'ordine può cambiare solo se emerge un blocker concreto.
-
-### PR #14 — Affidabilità post-lancio e integrità dei collegamenti
+## 3. PR #14 — Integrità post-lancio e semplificazione contatti
 
 **Priorità:** alta  
-**Stato:** prossima attività proposta.
+**Stato:** aperta in Draft; implementazione completata, controlli statici mirati 12/12 PASS; verifica live post-pubblicazione pendente.
 
-Perimetro:
-- Verificare le URL pubbliche IT/EN e i tre case study, inclusi i percorsi profondi.
-- Controllare link interni, anchor, immagini/asset, redirect legacy, canonical, sitemap e robots rispetto alle pagine realmente pubblicate.
-- Controllare i collegamenti esterni essenziali e registrare separatamente i link non verificabili automaticamente.
-- Verificare il comportamento frontend del modulo, la configurazione dell'endpoint e il preflight CORS senza inviare email reali.
-- Correggere esclusivamente problemi riproducibili emersi dai controlli.
+Interventi inclusi:
+- Rimozione del modulo contatti da homepage italiana e inglese.
+- Sostituzione con il solo collegamento `mailto:fabronimarco@gmail.com`.
+- Rimozione del codice JavaScript di invio, dell'endpoint e delle funzioni server-side non più utilizzate.
+- Rimozione dei file di configurazione specifici della piattaforma di hosting precedente.
+- Aggiornamento di README, audit e case study affinché descrivano il sito statico pubblicato tramite GitHub Pages.
+- Verifica di link interni, anchor, asset, canonical, hreflang, sitemap e robots.
 
-Esclusioni:
-- Nessun redesign o refactor generale.
-- Nessun invio di messaggi reali a scopo di test senza autorizzazione esplicita.
-- Nessuna modifica a DNS, segreti o variabili di produzione.
+Le verifiche statiche precedenti avevano registrato 18 pagine HTML senza link locali mancanti o anchor non risolti. Sono evidenze storiche: devono essere riconfermate sul nuovo head dopo le modifiche.
 
 Criteri di uscita:
-- Tutte le pagine pubbliche previste rispondono correttamente.
+- Nessun riferimento operativo al servizio di hosting precedente, al modulo o al backend contatti nel repository.
+- L'integrazione esterna che continua a pubblicare un deploy-preview deve essere scollegata separatamente dalle impostazioni del servizio e da GitHub; il suo status non equivale a CI GitHub Actions.
+- Il contatto IT/EN è un collegamento email diretto e coerente.
 - Nessun link interno rotto o asset mancante nel perimetro verificato.
-- Redirect, sitemap e versione inglese coerenti.
-- Eventuali limiti dei controlli esterni e del test email documentati.
+- Sitemap, canonical e hreflang coerenti.
+- Limiti dei redirect legacy e delle verifiche live dichiarati senza supposizioni.
 
-### PR #15 — Completamento informativa privacy e trasparenza dei trattamenti
+## 4. PR #15 — Informativa privacy e trasparenza
 
 **Priorità:** alta  
-**Stato:** bloccata dai dati e dalle verifiche fattuali mancanti; non iniziare a inventare o compilare valori.
+**Stato:** da pianificare dopo la PR #14; non inventare valori o dichiarazioni.
 
 Prima di implementare servono:
-- Dati identificativi del titolare e recapiti professionali da pubblicare; partita IVA solo se applicabile.
-- Decisione documentata sulla base giuridica dei trattamenti del modulo e di Plausible.
-- Tempi effettivi di conservazione delle richieste e dei log, distinti per sistema.
-- Verifica dei ruoli dei fornitori coinvolti (hosting/GitHub Pages, Netlify, Resend, Plausible), delle localizzazioni e degli eventuali trasferimenti.
-- Verifica delle impostazioni effettive di Netlify e Resend, inclusi log e retention.
-
-Perimetro:
-- Aggiornare le informative IT/EN in modo coerente con i servizi effettivamente utilizzati.
-- Allineare informativa privacy, cookie/tracking e descrizione del modulo.
-- Non dichiarare conformità legale sulla sola base della modifica dei testi.
+- Dati identificativi del titolare e recapiti da pubblicare; partita IVA solo se applicabile.
+- Verifica dei trattamenti effettivamente svolti dal sito statico e da Plausible.
+- Descrizione corretta del collegamento mailto: il sito apre il client email dell'utente e non raccoglie né trasmette richieste tramite un modulo.
+- Verifica dei fornitori effettivamente utilizzati, delle localizzazioni e degli eventuali trasferimenti.
+- Tempi di conservazione solo per sistemi che trattano realmente dati.
 
 Criteri di uscita:
 - Ogni informazione pubblicata è supportata da dati del titolare o documentazione del fornitore.
 - Le versioni italiana e inglese sono coerenti.
 - Le questioni non risolte sono esplicitamente indicate e sottoposte a revisione competente.
 
-### PR #16 — Accessibilità e prestazioni: correzioni mirate
+## 5. PR successive
 
-**Priorità:** media  
-**Stato:** pianificata, dopo la PR #13.
-
-Perimetro:
-- Rilevare problemi concreti di navigazione da tastiera, focus, contrasto, struttura dei titoli, alternative testuali e comportamento responsive.
-- Rilevare regressioni prestazionali misurabili sulle pagine principali e sui case study.
-- Correggere solo problemi confermati, mantenendo l'attuale design e senza introdurre dipendenze non necessarie.
-
-Criteri di uscita:
-- Problemi rilevati, pagine e impatto documentati.
-- Test mirati ripetuti sulle sole aree modificate.
-- Nessun cambiamento grafico generalizzato.
+### PR #16 — Accessibilità e prestazioni
+**Priorità:** media; dopo la PR #14.  
+Rilevare problemi concreti di tastiera, focus, contrasto, struttura dei titoli, alternative testuali, responsive e prestazioni. Correggere solo problemi confermati.
 
 ### PR #17 — Qualità editoriale e prove dei case study
-
-**Priorità:** media  
-**Stato:** backlog, da attivare quando esistono contenuti o prove nuove.
-
-Perimetro:
-- Migliorare progressivamente i case study STMAA, Caronno Volley e iFabbroDEV.
-- Rendere più chiari problema, contributo personale, decisioni tecniche, strumenti, verifiche e limiti.
-- Aggiungere risultati, metriche, screenshot o link solo quando disponibili e verificabili.
-- Mantenere coerenza tra italiano e inglese.
-
-Criteri di uscita:
-- Nessun risultato o ruolo attribuito senza evidenza.
-- Collegamenti e immagini funzionanti.
-- Contenuti IT/EN equivalenti e accurati.
+**Priorità:** media; backlog.  
+Migliorare le schede STMAA, Caronno Volley e iFabbroDEV solo quando esistono contenuti o prove nuove. Nessun risultato o ruolo senza evidenza.
 
 ### PR #18 — Documentazione e manutenzione
+**Priorità:** bassa; backlog.  
+Documentare il sito statico pubblicato tramite GitHub Pages, la procedura di aggiornamento e i limiti dei redirect statici. Non documentare servizi o funzioni non più utilizzati.
 
-**Priorità:** bassa  
-**Stato:** backlog, subordinato alla verifica della documentazione già presente.
+## 6. Attività fuori piano
 
-Perimetro:
-- Verificare che le istruzioni documentino correttamente il modello GitHub Pages + Netlify.
-- Documentare le variabili Netlify richieste usando i soli nomi, mai i valori segreti.
-- Documentare deploy, preview, redirect e controlli minimi di manutenzione.
-- Aggiornare o correggere la documentazione esistente senza duplicarla.
-
-Criteri di uscita:
-- Istruzioni coerenti con la configurazione effettiva.
-- Nessun segreto o dato operativo sensibile nel repository.
-- Procedura di aggiornamento comprensibile e ripetibile.
-
-## 4. Attività già completate o fuori piano
-
-Non riaprire come nuove PR, salvo regressione dimostrata:
-- SEO di base, canonical, hreflang, Open Graph, JSON-LD, sitemap e robots (#4, #11).
-- FAQ, validazione di base e UX del form (#3).
-- Analytics Plausible e evento di invio contatto (#5, successiva riduzione degli eventi in #6).
-- Hosting split, CORS e routing contatti (#12).
-- Case study e gallerie già integrate (#7–#10).
+Non riaprire senza regressione dimostrata:
+- SEO di base, canonical, hreflang, Open Graph, JSON-LD, sitemap e robots.
+- Case study e gallerie già integrate.
+- Analytics già configurato, salvo difetti o nuove esigenze documentate.
 
 Fuori scope:
-- Nuova veste grafica, migrazione framework o redesign del layout.
-- Riattivazione di Stripe, checkout, pagamenti, offerte o prenotazioni.
+- Nuova veste grafica, migrazione framework o redesign.
+- Riattivazione di pagamenti, checkout, offerte o prenotazioni.
+- Reintroduzione di un modulo contatti o di un backend di invio email.
 - Nuovi servizi commerciali non richiesti.
-- Modifiche speculative a privacy, backend o hosting senza dati o difetti verificati.
 
-## 5. Stato operativo e prossima azione
+## 7. Stato operativo e prossima azione
 
-- Baseline di lavoro: `main` dopo PR #12.
-- PR aperta: #13 — documentazione della roadmap post-lancio (questa PR); non modifica il sito né la configurazione di produzione.
-- Il branch `feature/visual-redesign` esiste ma resta separato, non è parte del lavoro attivo e non deve essere integrato automaticamente.
-- Prossimo passo dopo il merge della PR #13: avviare la PR #14, partendo dalla verifica delle pagine e dei collegamenti pubblici; creare modifiche correttive solo se emergono difetti concreti.
-- La produzione resta sul branch `main` fino a un merge esplicitamente approvato.
+- PR #14: branch `fix/post-launch-integrity`, aperta in Draft.
+- Il branch `feature/visual-redesign` resta separato e non deve essere integrato automaticamente.
+- Dopo le modifiche, eseguire controlli statici mirati sul nuovo head e verificare i controlli CI disponibili.
+- Scollegare l'integrazione esterna che continua a generare deploy-preview; non considerare il relativo status come CI del sito.
+- La produzione resta su `main` fino a un merge esplicitamente approvato.
 
 ---
 
-**Regola di aggiornamento:** dopo ogni PR merged, aggiornare questa roadmap con numero, titolo, commit, contenuto effettivo, verifiche e residui. Non segnare una voce come completata sulla base di una PR aperta o di un deploy preview soltanto.
+**Regola di aggiornamento:** dopo ogni PR merged, aggiornare questa roadmap con numero, titolo, commit, contenuto effettivo, verifiche e rischi residui. Non segnare un'attività come completata sulla base di una PR aperta o di una preview soltanto.
