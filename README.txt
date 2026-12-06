@@ -2,7 +2,7 @@ MARCO FABRONI — PERSONAL WEBSITE
 Version: 2.4 · Italian / English · Commercial starter
 
 CONTENTS
-- index.html: bilingual website, offer catalogue and enquiry form
+- index.html: bilingual portfolio and enquiry form
 - styles.css / script.js: responsive design and language switching
 - netlify/functions/contact.mjs: server-side contact email delivery via Resend
 - netlify/functions/checkout.mjs: server-side Stripe Checkout for fixed-scope session and assessment
@@ -18,19 +18,17 @@ COMMERCIAL OFFERS (launch fees)
 - Custom software, extended data work, multi-system automation and team training: quote after technical review.
 Prices are professional fees. VAT/tax treatment must be stated in the actual quote according to the provider's tax regime. Confirm consumer pricing obligations before enabling public checkout.
 
-DEPLOYMENT — NETLIFY
-1. Deploy this folder as a Netlify site (publish directory is the project root).
-2. Add environment variables in Netlify UI (Functions scope):
+DEPLOYMENT — SPLIT HOSTING
+1. Public frontend: GitHub Pages serves the static bilingual site at https://marcofabroni.com. GitHub Pages does not execute server-side functions and does not apply Netlify redirects from netlify.toml.
+2. Netlify site personal-website-6b3f85 provides the contact function and pull-request deploy previews. The production contact endpoint is https://personal-website-6b3f85.netlify.app/.netlify/functions/contact. Pages served by Netlify previews call the function on the same origin.
+3. Configure these environment variables in the Netlify UI (Functions scope):
    RESEND_API_KEY = Resend API key
    CONTACT_FROM = verified sender, e.g. Marco Fabroni <noreply@your-domain>
    CONTACT_TO = fabronimarco@gmail.com (optional; default is this address)
-   SITE_URL = https://your-production-domain (recommended; exact deployed origin, no trailing slash)
-   STRIPE_SECRET_KEY = Stripe secret key (use test key before live)
-   ENABLE_CHECKOUT = keep unset/false until tax display and legal terms are approved; set true only after test-mode validation
-3. Set the Netlify site URL / custom domain, set SITE_URL to the canonical production origin, and redeploy after changing variables.
-4. Verify the sender domain in Resend and test contact form delivery. Netlify Functions read runtime environment variables.
-5. Test Stripe in test mode. The checkout function currently permits only session (EUR 89) and assessment (EUR 149). Do not enable live payments until legal terms, tax display, cancellation/refund policy and service availability are approved.
-6. Configure Stripe business details, statement descriptor, receipts, tax settings and webhook/fulfilment monitoring in Stripe Dashboard. A successful redirect alone is not proof of payment; reconcile with Stripe Dashboard.
+   SITE_URL = https://marcofabroni.com
+4. Netlify also supplies URL and DEPLOY_PRIME_URL for its own deployments. The function checks the public site origins and handles the OPTIONS preflight required by the browser's JSON request.
+5. After changing environment variables, redeploy the Netlify site. Test delivery from https://marcofabroni.com using the actual contact form.
+6. No DNS change is required for this split setup. Never put Resend or Stripe secret keys in frontend files or commit them to Git.
 
 BOOKING
 The site collects appointment requests by email; it does not reserve a calendar slot automatically. Add a verified Calendly/Cal.com booking URL only after creating and testing the owner's account and defining availability, cancellation and time-zone rules.
