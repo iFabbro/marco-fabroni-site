@@ -229,5 +229,11 @@ Do not restart completed checks without a regression or a material reason. Do no
 - **PR #36:** dedicated bilingual Services & Consulting detail pages and homepage entry links; merged 7 December 2026, commit `088ac884a45272c08c0a14b078a55b7521be45e9`.
 - **PR #37:** merged 7 December 2026, commit `5e90019ad195b9a475aa1e996e4a83fdf1b1fb86`; bilingual technical note on verifying AI-generated code, linked from the existing Publications section.
 - **PR #38:** implementation in progress on `feature/pr-38-credibility-seo-conversion`; improving professional links, SEO/social metadata, sitemap coverage and explicit Plausible conversion events.
+  - Added visible LinkedIn/GitHub profile links alongside the existing CV link in both languages.
+  - Standardised title/description/robots/canonical/hreflang and Open Graph/Twitter metadata across the 12 public bilingual content pages; added a branded 1200×630 SVG social-preview asset.
+  - Corrected Services hreflang URLs and added both Services and technical-note language pairs to the sitemap (15 URLs total).
+  - Added Plausible events for CV, GitHub and contact-email clicks; updated the bilingual privacy notice and enabled the existing analytics snippet on both Services pages.
+  - Static checks: metadata tags present on all 12 pages; language alternates resolve to the paired canonical URLs; sitemap URL blocks balanced; social asset exists; event names and privacy wording match.
+  - Not verified: Search Console ownership/indexing, live Plausible goal configuration, third-party social crawler rendering, browser/responsive visual review. The existing Actions workflow is limited to PRs targeting `main`, so no CI pass is claimed for this PR targeting `v2-development`.
 
 **Production safeguard:** all PRs #33 onward target the V2 development line. Do not merge V2 into `main` until PR #39 acceptance is complete and the user explicitly authorizes the final promotion.
