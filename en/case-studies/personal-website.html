@@ -54,15 +54,15 @@
   <section class="detail-section">
     <h2>SEO, indexing and metadata</h2>
     <p>The main pages and case studies include canonical URLs and <code>hreflang</code> links for the Italian and English versions. The repository also maintains a <code>sitemap.xml</code> listing public URLs and their language alternatives, plus a <code>robots.txt</code> file pointing to the sitemap. The homepage uses Open Graph metadata and Schema.org structured data with the <code>Person</code> type.</p>
-    <p>Plausible Analytics is integrated for visitor statistics. Its tracking script is loaded by the website without introducing a more complex client-side analytics framework.</p>
+    <p>Plausible Analytics is integrated for visitor statistics on the six pages covered by the automated check: both homepages, the privacy and cookie pages, and the Italian and English STMAA case studies. The tracking script is loaded directly by these pages without introducing a more complex client-side analytics framework.</p>
   </section>
   <section class="detail-section">
     <h2>Responsive design and accessibility</h2>
-    <p>CSS breakpoints adapt grids, navigation and content sections to tablet and mobile screens. Mobile navigation uses a horizontally scrollable bar; the site also includes a skip-to-main-content link, <code>:focus-visible</code> indicators and a <code>prefers-reduced-motion</code> rule to respect the operating system's reduced-motion preference.</p>
+    <p>The shared CSS adapts grids, navigation and content sections through media queries for smaller screens. On the homepage, mobile navigation uses a horizontally scrollable bar and a skip-to-main-content link is provided. The stylesheet also defines <code>:focus-visible</code> indicators and <code>prefers-reduced-motion</code> rules to respect the operating system's reduced-motion preference.</p>
   </section>
   <section class="detail-section">
     <h2>Automated checks</h2>
-    <p>GitHub Actions runs a static-check workflow on pull requests and updates to <code>main</code>. The current check targets Plausible configuration across six pages: the new tracking ID must appear exactly once, the old ID must be absent, initialization must occur once, and the script URL must match. This is a focused analytics check, not a full functional, accessibility or link-checking test suite.</p>
+    <p>GitHub Actions runs a static-check workflow on pull requests targeting <code>main</code> and pushes to <code>main</code>. The current check verifies Plausible configuration on six specific pages: the Italian and English homepages, the privacy and cookie pages, and the Italian and English STMAA case studies. It does not check this page or the Caronno case study. The checks cover the unique presence of the new tracking ID, absence of the previous ID, single initialisation and the correct script URL. This is a focused analytics check, not a full functional, accessibility or link-checking test suite.</p>
   </section>
   <section class="detail-section">
     <h2>Outcome and scope</h2>
