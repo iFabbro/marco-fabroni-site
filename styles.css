@@ -239,3 +239,15 @@
 .service-detail-cta p{color:var(--muted);line-height:1.8;margin:0}
 @media(max-width:850px){.service-detail-list{grid-template-columns:1fr}.service-detail-intro{grid-template-columns:1fr;gap:15px}.service-detail-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.service-detail-hero{padding-top:110px}.service-detail-card{padding:22px}.service-detail-cta{padding:24px}}
+
+/* PR #37 — technical editorial pages */
+.editorial-page{max-width:900px}.editorial-meta{margin-top:24px;color:var(--dim);font:9px var(--mono);letter-spacing:.1em}
+.editorial-body{padding-top:28px}.editorial-body p,.editorial-body li{color:var(--muted);font-size:14px;line-height:1.95}
+.editorial-body p{margin:0 0 18px}.editorial-body h2{margin:48px 0 15px;font-size:clamp(23px,3vw,30px);line-height:1.25;letter-spacing:-.04em}
+.editorial-body ul,.editorial-body ol{padding-left:24px;margin:12px 0 22px}.editorial-body li{padding-left:5px;margin:7px 0}
+.editorial-body a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(199,239,118,.4);text-underline-offset:3px}
+.editorial-conclusion{margin-top:34px!important;padding:22px 24px;border:1px solid var(--line);background:var(--panel);color:var(--text)!important}
+.pub-technical-note{margin-top:32px;padding:24px 26px;border:1px solid var(--line);background:linear-gradient(130deg,rgba(199,239,118,.055),transparent 65%)}
+.pub-technical-note h3{margin:14px 0 8px;font-size:20px;letter-spacing:-.03em}.pub-technical-note p{max-width:650px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.pub-technical-note .pub-link{display:inline-block;margin-top:14px;color:var(--accent);font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:650px){.editorial-body{padding-top:18px}.editorial-body h2{margin-top:36px}.editorial-body p,.editorial-body li{font-size:13px}.pub-technical-note{padding:20px}}
