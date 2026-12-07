@@ -11,7 +11,7 @@ CONTENTS
 
 HOSTING AND CONTACT
 - The public website is a static site published through GitHub Pages.
-- The contact section contains a direct mailto link to fabronimarco@gmail.com.
+- The contact section contains a direct mailto link to fabronimarco@gmail.com. Plausible records CV Download, GitHub Link Click and Contact Email Click interactions; it does not collect email message contents. The corresponding goals may need to be enabled in the Plausible dashboard to appear in reports.
 - There is no contact form, contact API, server-side email function or online checkout.
 - Clicking the email link opens the visitor's configured email application. Message delivery and any subsequent handling depend on the visitor's email provider and the recipient's mailbox.
 - No backend secrets or email-provider API keys are required by the website.
@@ -36,13 +36,14 @@ SECURITY / LIMITATIONS
 
 V2 DEVELOPMENT STATUS
 - Development branch: v2-development
-- Current V2 baseline: PR #36 merged on 7 December 2026 (merge commit 088ac884).
+- Current V2 baseline: PR #37 merged on 7 December 2026 (merge commit 5e90019).
 - PR #33 — positioning and information architecture: merged into v2-development (merge commit 1bbbb642).
 - PR #34 — homepage and primary navigation: merged into the PR #33 feature chain and included in v2-development.
 - PR #35 — bilingual engineering case-study details: merged into v2-development (merge commit 7eb9281).
 - PR #36 — Services & Consulting: merged into v2-development (merge commit 088ac884).
-- PR #37 — Technical authority and editorial content: implementation in progress on feature/pr-37-technical-authority. Adds a bilingual technical note on verifying AI-generated code.
-- Planned next: PR #38 credibility, SEO and conversion; PR #39 final V2 verification and production-promotion candidate.
+- PR #37 — Technical authority and editorial content: merged into v2-development (merge commit 5e90019). Adds a bilingual technical note on verifying AI-generated code.
+- PR #38 — Credibility, SEO and conversion: in progress on feature/pr-38-credibility-seo-conversion.
+- Planned next: PR #39 final V2 verification and production-promotion candidate.
 - Production branch main remains separate. No V2 promotion or production publishing change is authorized by this development work.
 - Portfolio Aegis must not be presented as FIFO-validated until controlled verification is complete.
 

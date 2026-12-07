@@ -64,3 +64,17 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 // Contact is handled through a direct mailto link; no form backend is used.
 // Checkout UI is intentionally absent until payments, tax and legal requirements are approved.
+
+// Track only explicit, meaningful conversion interactions via Plausible.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || typeof window.plausible !== 'function') return;
+  const href = link.getAttribute('href') || '';
+  if (href.endsWith('/CV-Marco-Fabroni.pdf') || href === 'assets/CV-Marco-Fabroni.pdf') {
+    window.plausible('CV Download');
+  } else if (href.startsWith('mailto:')) {
+    window.plausible('Contact Email Click');
+  } else if (/^https:\/\/github\.com\//i.test(link.href)) {
+    window.plausible('GitHub Link Click');
+  }
+});
