@@ -99,3 +99,30 @@
   .mobile-nav{display:flex;order:3;flex:0 0 100%;min-width:0;margin:0 -20px;padding:8px 20px 10px;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;border-top:1px solid var(--line)}
   .mobile-nav a{display:flex;flex:0 0 auto;align-items:center;min-height:36px;white-space:nowrap;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 }
+
+/* STMAA flagship case study and project hierarchy */
+.project-featured{padding:42px 28px;background:linear-gradient(115deg,rgba(199,239,118,.075),rgba(255,255,255,.012) 62%);border:1px solid rgba(199,239,118,.32);margin:0 0 14px;grid-template-columns:100px 1fr 35px}
+.project-featured .project-main h3{font-size:clamp(28px,3vw,36px);margin:12px 0}
+.project-featured .project-main p{max-width:850px;font-size:14px}
+.project-featured-label{display:inline-block;margin-top:8px;color:var(--accent);font:8px var(--mono);letter-spacing:.1em}
+.project-facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font:9px var(--mono);letter-spacing:.04em}
+.project-facts strong{color:var(--accent);font-size:17px;font-weight:500;margin-right:5px}
+.project-footnote{display:block;color:var(--dim);font-size:10px;margin-top:12px}
+.stmaa-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:26px 0 10px;background:var(--line);border:1px solid var(--line)}
+.stmaa-metrics>div{display:flex;flex-direction:column;gap:7px;padding:22px;background:var(--panel)}
+.stmaa-metrics strong{font:clamp(25px,3vw,36px) var(--mono);letter-spacing:-.06em;color:var(--accent)}
+.stmaa-metrics span{font-size:10px;line-height:1.55;color:var(--muted)}
+.architecture-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0}
+.architecture-node{position:relative;min-width:0;padding:19px;border:1px solid var(--line);background:var(--panel)}
+.architecture-node span,.stmaa-method-grid article>span,.status-label{display:block;color:var(--accent);font:9px var(--mono);letter-spacing:.1em}
+.architecture-node strong{display:block;font-size:16px;margin:13px 0 7px}
+.architecture-node small{display:block;color:var(--muted);font-size:11px;line-height:1.65}
+.architecture-note{font-size:11px;color:var(--dim)!important}
+.stmaa-control-grid h3{font-size:17px;margin:0 0 10px}
+.stmaa-method-grid,.stmaa-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.stmaa-method-grid article,.stmaa-status-grid article{padding:20px;border:1px solid var(--line);background:var(--panel)}
+.stmaa-method-grid h3,.stmaa-status-grid h3{font-size:17px;margin:15px 0 8px}
+.stmaa-method-grid p,.stmaa-status-grid p{font-size:11px;line-height:1.75;margin:0}
+.stmaa-status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.stmaa-method-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.project-featured{grid-template-columns:1fr 24px;padding:24px 16px;gap:10px}.project-featured .project-index{grid-column:1/-1}.project-featured .project-main{grid-column:1}.project-featured .project-arrow{grid-column:2;grid-row:2}.project-facts{gap:12px 18px}.stmaa-metrics{grid-template-columns:repeat(2,1fr)}.stmaa-metrics>div{padding:16px}.architecture-flow{grid-template-columns:1fr 1fr}.architecture-node{padding:14px}.stmaa-method-grid,.stmaa-status-grid{grid-template-columns:1fr 1fr}}
