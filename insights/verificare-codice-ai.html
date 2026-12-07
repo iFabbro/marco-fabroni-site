@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Metodo pratico per verificare codice generato dall'AI: requisiti, diff, test, CI ed evidenze.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="canonical" href="https://marcofabroni.com/insights/verificare-codice-ai.html">
+<link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/insights/verificare-codice-ai.html"><link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/insights/verifying-ai-generated-code.html"><link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/insights/verificare-codice-ai.html">
+<link rel="stylesheet" href="../styles.css"><title>Come verificare il codice generato dall'AI | Marco Fabroni</title>
+</head><body><main class="detail-page editorial-page">
+<nav class="detail-nav"><a href="../index.html">← MARCO FABRONI</a><a href="../index.html#pubblicazioni">Pubblicazioni</a><a href="../en/insights/verifying-ai-generated-code.html" lang="en">EN</a></nav>
+<header class="detail-hero"><div class="detail-eyebrow">NOTE TECNICHE · AI-ASSISTED ENGINEERING</div><h1>Il codice generato dall'AI non si approva: si verifica.</h1><p class="detail-lead">Un flusso di lavoro basato su requisiti, modifiche ispezionabili, test mirati e prove ripetibili. L'obiettivo non è dimostrare che l'AI abbia ragione, ma stabilire se il software soddisfa ciò che gli è stato chiesto.</p><p class="editorial-meta">METODO · QUALITÀ SOFTWARE · CONTROLLO DEL RISCHIO</p></header>
+<article class="editorial-body">
+<p>Gli assistenti AI possono produrre codice plausibile in pochi secondi. La plausibilità, però, non è una proprietà di correttezza. Una funzione può sembrare pulita e compilare, ma interpretare male un requisito, ignorare un caso limite o introdurre una regressione.</p>
+<p>Considero quindi il codice generato dall'AI come una proposta di modifica, non come un risultato già verificato. La domanda centrale è: <strong>quali evidenze dimostrano che questa modifica è corretta entro il perimetro dichiarato?</strong></p>
+<h2>1. Prima del codice: rendere verificabile il requisito</h2>
+<p>Prima di delegare un'attività, traduco l'obiettivo in condizioni osservabili:</p>
+<ul><li>comportamento atteso e comportamento da evitare;</li><li>input validi, input non validi e casi limite rilevanti;</li><li>componenti e file che possono essere modificati;</li><li>vincoli da preservare: formati, API, configurazioni e compatibilità;</li><li>test o controlli che determineranno l'accettabilità del risultato.</li></ul>
+<p>Questo riduce l'ambiguità e impedisce di confondere una risposta convincente con il completamento del lavoro.</p>
+<h2>2. Limitare il perimetro e ispezionare il diff</h2>
+<p>Una modifica piccola è più facile da comprendere, testare e correggere. Chiedo all'assistente di intervenire su un obiettivo circoscritto, lasciando fuori le ottimizzazioni non richieste. Poi leggo il diff come artefatto tecnico indipendente dalla spiegazione dell'AI.</p>
+<ul><li>file modificati senza una ragione legata al requisito;</li><li>gestione incompleta di errori, valori nulli e input inattesi;</li><li>modifiche a configurazioni o comportamenti da preservare;</li><li>duplicazioni, dipendenze o complessità introdotte senza necessità;</li><li>test che verificano l'implementazione invece del comportamento richiesto.</li></ul>
+<p>Il riepilogo dell'assistente aiuta a orientarsi, ma non sostituisce la lettura delle modifiche effettive.</p>
+<h2>3. Test mirati, poi regressioni proporzionate</h2>
+<p>Il primo controllo deve essere vicino al cambiamento: test del componente, verifica di uno specifico percorso o controllo statico sui file toccati. Se passa, aggiungo il controllo di regressione più piccolo che protegge le interazioni interessate.</p>
+<p>Una suite verde dimostra soltanto che i controlli eseguiti sono passati. Non dimostra che i requisiti siano completi, che i test coprano tutti i casi importanti o che il comportamento sia corretto in produzione. Confronto quindi i risultati con il requisito iniziale e con il diff.</p>
+<h2>4. CI e riproducibilità</h2>
+<p>La Continuous Integration rende ripetibili controlli che altrimenti dipenderebbero dall'ambiente locale. L'esito va letto nel suo contesto: quali workflow sono partiti, su quale branch, con quale commit e quali controlli sono stati effettivamente eseguiti?</p>
+<p>Un workflow non attivato non è un workflow superato. Un badge verde riferito a un commit precedente non certifica una modifica successiva. La prova utile è associata allo stesso commit che si sta valutando.</p>
+<h2>5. Separare fatti, ipotesi e limiti residui</h2>
+<p>Alla fine della revisione distinguo:</p>
+<ul><li><strong>Verificato:</strong> comportamento osservato o controllo completato, con riferimento all'evidenza.</li><li><strong>Non verificato:</strong> aspetti non coperti dai test o non osservati nell'ambiente disponibile.</li><li><strong>Rischio residuo:</strong> ciò che rimane possibile, come dipendenze esterne, dati non rappresentati o condizioni operative non simulate.</li></ul>
+<p>Questa distinzione evita di trasformare un controllo parziale in una dichiarazione assoluta di affidabilità.</p>
+<h2>Un esempio concreto: un sistema articolato</h2>
+<p>Nel lavoro su <a href="../case-studies/stmaa.html">STMAA</a>, il valore del processo consiste nel coordinare requisiti, architettura, modifiche circoscritte, pull request, test e revisione delle evidenze. Il progetto rimane sperimentale: i controlli software descritti non dimostrano redditività né idoneità alla produzione.</p>
+<p>Lo stesso principio vale per un sito statico o per un piccolo strumento Python: definire il risultato atteso, controllare cosa è cambiato, eseguire verifiche pertinenti e dichiarare ciò che resta fuori dalla verifica.</p>
+<h2>Checklist essenziale</h2>
+<ol><li>Il requisito è espresso in condizioni osservabili?</li><li>Il perimetro della modifica è chiaro e limitato?</li><li>Il diff è stato letto, non soltanto riassunto?</li><li>I test coprono il comportamento richiesto e i casi limite rilevanti?</li><li>La CI si riferisce al commit esaminato?</li><li>Risultati e limiti residui sono documentati senza sovrastimare le prove?</li></ol>
+<p class="editorial-conclusion">L'AI accelera la produzione di codice. La responsabilità della verifica resta nel processo: requisiti chiari, controlli indipendenti e affermazioni proporzionate alle evidenze.</p>
+</article><footer class="detail-footer">MARCO FABRONI · APPLIED AI · SOFTWARE · AUTOMATION</footer></main><script src="../script.js" defer></script></body></html>
