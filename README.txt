@@ -11,7 +11,7 @@ CONTENTS
 
 HOSTING AND CONTACT
 - The public website is a static site published through GitHub Pages.
-- The contact section contains a direct mailto link to fabronimarco@gmail.com. Plausible records CV Download, GitHub Link Click and Contact Email Click interactions; it does not collect email message contents.
+- The contact section contains a direct mailto link to fabronimarco@gmail.com. Plausible records CV Download, GitHub Link Click and Contact Email Click interactions; it does not collect email message contents. The corresponding goals may need to be enabled in the Plausible dashboard to appear in reports.
 - There is no contact form, contact API, server-side email function or online checkout.
 - Clicking the email link opens the visitor's configured email application. Message delivery and any subsequent handling depend on the visitor's email provider and the recipient's mailbox.
 - No backend secrets or email-provider API keys are required by the website.
