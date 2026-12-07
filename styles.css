@@ -161,3 +161,99 @@
 .pub-volume .pub-link span{margin-left:5px}
 .pub-footnote{max-width:760px}
 @media(max-width:650px){.pub-collection>summary{padding:20px 38px 20px 0}.pub-volume{grid-template-columns:56px 1fr;gap:10px}.pub-volume h3{font-size:14px}}
+
+
+/* V2 homepage: one identity and two clear audience paths */
+.v2-hero{
+  min-height:620px;
+  padding-top:100px;
+  padding-bottom:85px;
+  grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);
+  gap:clamp(36px,6vw,82px);
+}
+.v2-hero .hero-copy{padding-bottom:0}
+.v2-hero h1{max-width:680px;font-size:clamp(46px,5.4vw,70px)}
+.v2-hero .hero-lead{max-width:590px}
+.v2-hero .hero-meta{margin-top:42px;flex-wrap:wrap}
+.audience-paths{display:grid;gap:14px;align-content:center}
+.audience-card{
+  display:grid;
+  gap:13px;
+  min-height:190px;
+  padding:25px 27px;
+  border:1px solid rgba(199,239,118,.35);
+  background:linear-gradient(115deg,rgba(199,239,118,.075),rgba(255,255,255,.012) 72%);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.audience-card:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(199,239,118,.09)}
+.audience-card-secondary{border-color:var(--line);background:rgba(255,255,255,.018)}
+.audience-index,.audience-action{font:9px var(--mono);letter-spacing:.12em;color:var(--accent)}
+.audience-title{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:clamp(21px,2.2vw,28px);font-weight:600;letter-spacing:-.04em}
+.audience-title span{color:var(--accent);font-size:20px}
+.audience-description{max-width:430px;color:var(--muted);font-size:13px;line-height:1.75}
+.audience-action{margin-top:3px;color:var(--text)}
+.audience-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:900px){
+  .v2-hero{grid-template-columns:1fr .9fr;gap:30px}
+  .v2-hero h1{font-size:clamp(42px,5.2vw,60px)}
+  .audience-card{padding:21px;min-height:180px}
+}
+@media(max-width:760px){
+  .topbar{height:auto;min-height:70px;padding:10px 20px 0;flex-wrap:wrap;gap:0 12px}
+  .v2-hero{display:grid;grid-template-columns:1fr;gap:34px;min-height:auto;padding-top:78px;padding-bottom:72px}
+  .v2-hero h1{max-width:620px;font-size:clamp(44px,9vw,64px)}
+  .v2-hero .hero-meta{margin-top:30px}
+  .audience-paths{grid-template-columns:1fr 1fr}
+  .audience-card{min-height:190px;padding:19px}
+  .audience-title{font-size:21px}
+}
+@media(max-width:520px){
+  .audience-paths{grid-template-columns:1fr}
+  .audience-card{min-height:0;padding:22px}
+  .audience-description{font-size:12px}
+}
+
+
+/* PR #36 — dedicated Services & Consulting pages */
+.service-more{margin:12px 0 0!important;min-height:0!important;font:9px/1.6 var(--mono)!important;letter-spacing:.04em}
+.service-more a{color:var(--accent)}
+.service-more a:hover{text-decoration:underline}
+.service-detail-hero{padding-top:150px;padding-bottom:70px;max-width:900px}
+.service-detail-hero h1{font-size:clamp(42px,6vw,76px);line-height:1.08;letter-spacing:-.06em;font-weight:500;margin:24px 0}
+.service-detail-hero .lead{max-width:720px;color:var(--muted);font-size:17px;line-height:1.85}
+.service-detail-intro{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:end;margin-top:35px}
+.service-detail-intro p{color:var(--muted);line-height:1.85}
+.service-detail-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 100px}
+.service-detail-card{border:1px solid var(--line);padding:30px;background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 70%);scroll-margin-top:35px}
+.service-detail-card .service-top{margin-bottom:26px}
+.service-detail-card h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.045em;line-height:1.2;font-weight:550;margin:0 0 15px}
+.service-detail-card .service-summary{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 25px}
+.service-detail-card h3{font:10px var(--mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin:24px 0 10px}
+.service-detail-card ul{padding-left:18px;margin:0;color:var(--muted);font-size:13px;line-height:1.85}
+.service-detail-card li+li{margin-top:5px}
+.service-detail-card .service-case-link{display:flex;flex-wrap:wrap;gap:10px 18px;margin:24px 0 0;font:10px var(--mono);}
+.service-detail-card .service-case-link a{color:var(--accent)}
+.service-boundary{border-left:2px solid var(--line);padding-left:14px}
+.service-detail-cta{margin:0 0 110px;padding:35px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:30px}
+.service-detail-cta h2{font-size:clamp(25px,3vw,38px);font-weight:500;letter-spacing:-.04em;margin:0 0 10px}
+.service-detail-cta p{color:var(--muted);line-height:1.8;margin:0}
+@media(max-width:850px){.service-detail-list{grid-template-columns:1fr}.service-detail-intro{grid-template-columns:1fr;gap:15px}.service-detail-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.service-detail-hero{padding-top:110px}.service-detail-card{padding:22px}.service-detail-cta{padding:24px}}
+
+/* PR #37 — technical editorial pages */
+.editorial-page{max-width:900px}.editorial-meta{margin-top:24px;color:var(--dim);font:9px var(--mono);letter-spacing:.1em}
+.editorial-body{padding-top:28px}.editorial-body p,.editorial-body li{color:var(--muted);font-size:14px;line-height:1.95}
+.editorial-body p{margin:0 0 18px}.editorial-body h2{margin:48px 0 15px;font-size:clamp(23px,3vw,30px);line-height:1.25;letter-spacing:-.04em}
+.editorial-body ul,.editorial-body ol{padding-left:24px;margin:12px 0 22px}.editorial-body li{padding-left:5px;margin:7px 0}
+.editorial-body a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(199,239,118,.4);text-underline-offset:3px}
+.editorial-conclusion{margin-top:34px!important;padding:22px 24px;border:1px solid var(--line);background:var(--panel);color:var(--text)!important}
+.pub-technical-note{margin-top:32px;padding:24px 26px;border:1px solid var(--line);background:linear-gradient(130deg,rgba(199,239,118,.055),transparent 65%)}
+.pub-technical-note h3{margin:14px 0 8px;font-size:20px;letter-spacing:-.03em}.pub-technical-note p{max-width:650px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.pub-technical-note .pub-link{display:inline-block;margin-top:14px;color:var(--accent);font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:650px){.editorial-body{padding-top:18px}.editorial-body h2{margin-top:36px}.editorial-body p,.editorial-body li{font-size:13px}.pub-technical-note{padding:20px}}
+
+/* PR #38 — visible professional profile links */
+.profile-links{margin:16px 0 0;font:10px/1.7 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.profile-links a{color:var(--accent);text-decoration:none}
+.profile-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.profile-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}

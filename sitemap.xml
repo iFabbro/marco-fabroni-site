@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/"/>
   </url>
   <url>
+    <loc>https://marcofabroni.com/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/en/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/services.html"/>
+  </url>
+  <url>
     <loc>https://marcofabroni.com/case-studies/personal-website.html</loc>
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/personal-website.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/personal-website.html"/>
@@ -47,6 +59,18 @@
     <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/stmaa.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/stmaa.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/stmaa.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/insights/verificare-codice-ai.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/insights/verificare-codice-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/insights/verifying-ai-generated-code.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/insights/verificare-codice-ai.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/en/insights/verifying-ai-generated-code.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/insights/verificare-codice-ai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/insights/verifying-ai-generated-code.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/insights/verificare-codice-ai.html"/>
   </url>
   <url>
     <loc>https://marcofabroni.com/privacy.html</loc>
