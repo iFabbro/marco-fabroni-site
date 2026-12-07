@@ -27,8 +27,9 @@
     if (!thumbnail) return;
 
     event.preventDefault();
-    image.src = link.href;
+    image.removeAttribute('hidden');
     image.alt = thumbnail.alt;
+    image.src = thumbnail.currentSrc || link.href;
     caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent.trim() || thumbnail.alt;
     dialog.showModal();
     requestAnimationFrame(() => dialog.classList.add('is-visible'));
