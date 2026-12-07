@@ -128,14 +128,14 @@
 
 
 /* In-page screenshot lightbox */
-.gallery-lightbox{position:fixed;inset:0;width:min(92vw,1200px);max-width:none;max-height:90vh;margin:auto;padding:54px 24px 22px;border:1px solid rgba(255,255,255,.16);background:#101416;color:var(--text);opacity:0;transform:scale(.97) translateY(8px);transition:opacity .22s ease,transform .22s ease;overflow:auto}
+.gallery-lightbox{position:fixed;inset:0;width:min(92vw,1200px);height:90vh;max-width:none;max-height:90vh;margin:auto;padding:54px 24px 22px;border:1px solid rgba(255,255,255,.16);background:#101416;color:var(--text);opacity:0;transform:scale(.97) translateY(8px);transition:opacity .22s ease,transform .22s ease;overflow:auto}
 .gallery-lightbox[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .gallery-lightbox.is-visible{opacity:1;transform:scale(1) translateY(0)}
 .gallery-lightbox::backdrop{background:rgba(4,8,9,0);backdrop-filter:blur(0);transition:background .22s ease,backdrop-filter .22s ease}
 .gallery-lightbox.is-visible::backdrop{background:rgba(4,8,9,.88);backdrop-filter:blur(7px)}
-.gallery-lightbox-image{display:block;max-width:100%;max-height:calc(90vh - 125px);width:auto;height:auto;object-fit:contain}
+.gallery-lightbox-image{display:block;flex:0 1 auto;min-width:0;max-width:100%;max-height:calc(90vh - 125px);width:auto;height:auto;object-fit:contain;visibility:visible;opacity:1}
 .gallery-lightbox-caption{margin:0;color:var(--muted);font-size:12px;line-height:1.5;text-align:center}
 .gallery-lightbox-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:25px;line-height:1;cursor:pointer}
 .detail-gallery-grid a,.case-gallery-item a{cursor:zoom-in}
-@media(max-width:650px){.gallery-lightbox{width:96vw;max-height:92vh;padding:48px 12px 16px}.gallery-lightbox-image{max-height:calc(92vh - 110px)}}
+@media(max-width:650px){.gallery-lightbox{width:96vw;height:92vh;max-height:92vh;padding:48px 12px 16px}.gallery-lightbox-image{max-height:calc(92vh - 110px)}}
 @media(prefers-reduced-motion:reduce){.gallery-lightbox,.gallery-lightbox::backdrop{transition:none}}
