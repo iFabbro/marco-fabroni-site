@@ -62,7 +62,7 @@
   </section>
   <section class="detail-section">
     <h2>Controlli automatici</h2>
-    <p>GitHub Actions esegue un workflow di controllo statico su pull request e aggiornamenti di <code>main</code>. Il controllo attualmente implementato verifica la configurazione di Plausible su sei pagine: presenza del nuovo identificativo una sola volta, assenza del vecchio identificativo, inizializzazione singola e URL dello script corretto. È un controllo mirato sull'analytics, non una suite completa di test funzionali, accessibilità o link checking.</p>
+    <p>GitHub Actions esegue un workflow di controllo statico sulle pull request dirette a <code>main</code> e sui push su <code>main</code>. Il controllo attualmente implementato verifica la configurazione di Plausible su sei pagine specifiche: homepage italiana e inglese, privacy, cookie e case study STMAA nelle due lingue. Non verifica questa pagina né il case study Caronno. I controlli riguardano la presenza univoca del nuovo identificativo, l'assenza del precedente, l'inizializzazione singola e l'URL corretto dello script. È un controllo mirato sull'analytics, non una suite completa di test funzionali, accessibilità o link checking.</p>
   </section>
   <section class="detail-section">
     <h2>Risultato e perimetro</h2>
