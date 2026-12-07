@@ -251,3 +251,9 @@
 .pub-technical-note h3{margin:14px 0 8px;font-size:20px;letter-spacing:-.03em}.pub-technical-note p{max-width:650px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
 .pub-technical-note .pub-link{display:inline-block;margin-top:14px;color:var(--accent);font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:650px){.editorial-body{padding-top:18px}.editorial-body h2{margin-top:36px}.editorial-body p,.editorial-body li{font-size:13px}.pub-technical-note{padding:20px}}
+
+/* PR #38 — visible professional profile links */
+.profile-links{margin:16px 0 0;font:10px/1.7 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.profile-links a{color:var(--accent);text-decoration:none}
+.profile-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.profile-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
