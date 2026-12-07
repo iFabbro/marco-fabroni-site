@@ -232,8 +232,8 @@ Do not restart completed checks without a regression or a material reason. Do no
   - Added visible LinkedIn/GitHub profile links alongside the existing CV link in both languages.
   - Standardised title/description/robots/canonical/hreflang and Open Graph/Twitter metadata across the 12 public bilingual content pages; added a branded 1200×630 PNG social-preview asset.
   - Corrected Services hreflang URLs and added both Services and technical-note language pairs to the sitemap (15 URLs total).
-  - Added Plausible events for CV, GitHub and contact-email clicks; updated the bilingual privacy notice and enabled the existing analytics snippet on both Services pages.
-  - Static checks: metadata tags present on all 12 pages; language alternates resolve to the paired canonical URLs; sitemap URL blocks balanced; social asset exists; event names and privacy wording match.
+  - Added Plausible events for CV, GitHub and contact-email clicks; updated the Italian privacy notice and enabled the existing analytics snippet on both Services pages.
+  - Static checks: metadata tags present on all 12 pages; language alternates resolve to the paired canonical URLs; sitemap URL blocks balanced; social asset exists; event categories are disclosed in the Italian privacy notice.
   - Not verified: Search Console ownership/indexing, live Plausible goal configuration, third-party social crawler rendering, browser/responsive visual review. The existing Actions workflow is limited to PRs targeting `main`, so no CI pass is claimed for this PR targeting `v2-development`.
 
 **Production safeguard:** all PRs #33 onward target the V2 development line. Do not merge V2 into `main` until PR #39 acceptance is complete and the user explicitly authorizes the final promotion.
