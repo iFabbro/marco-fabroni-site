@@ -230,7 +230,7 @@ Do not restart completed checks without a regression or a material reason. Do no
 - **PR #37:** merged 7 December 2026, commit `5e90019ad195b9a475aa1e996e4a83fdf1b1fb86`; bilingual technical note on verifying AI-generated code, linked from the existing Publications section.
 - **PR #38:** implementation in progress on `feature/pr-38-credibility-seo-conversion`; improving professional links, SEO/social metadata, sitemap coverage and explicit Plausible conversion events.
   - Added visible LinkedIn/GitHub profile links alongside the existing CV link in both languages.
-  - Standardised title/description/robots/canonical/hreflang and Open Graph/Twitter metadata across the 12 public bilingual content pages; added a branded 1200×630 SVG social-preview asset.
+  - Standardised title/description/robots/canonical/hreflang and Open Graph/Twitter metadata across the 12 public bilingual content pages; added a branded 1200×630 PNG social-preview asset.
   - Corrected Services hreflang URLs and added both Services and technical-note language pairs to the sitemap (15 URLs total).
   - Added Plausible events for CV, GitHub and contact-email clicks; updated the bilingual privacy notice and enabled the existing analytics snippet on both Services pages.
   - Static checks: metadata tags present on all 12 pages; language alternates resolve to the paired canonical URLs; sitemap URL blocks balanced; social asset exists; event names and privacy wording match.
