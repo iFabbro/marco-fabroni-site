@@ -3,12 +3,11 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'gallery-lightbox';
   dialog.setAttribute('aria-label', 'Image preview');
-  dialog.innerHTML = '<button class="gallery-lightbox-close" type="button" aria-label="Close image preview">×</button><img class="gallery-lightbox-image" alt=""><p class="gallery-lightbox-caption"></p>';
+  dialog.innerHTML = '<img class="gallery-lightbox-image" alt=""><p class="gallery-lightbox-caption"></p>';
   document.body.append(dialog);
 
   const image = dialog.querySelector('.gallery-lightbox-image');
   const caption = dialog.querySelector('.gallery-lightbox-caption');
-  const closeButton = dialog.querySelector('.gallery-lightbox-close');
 
   function closeLightbox() {
     if (!dialog.open || dialog.dataset.closing === 'true') return;
@@ -17,7 +16,7 @@
     window.setTimeout(() => {
       if (dialog.open) dialog.close();
       delete dialog.dataset.closing;
-    }, 220);
+    }, 320);
   }
 
   document.addEventListener('click', event => {
@@ -35,7 +34,7 @@
     requestAnimationFrame(() => dialog.classList.add('is-visible'));
   });
 
-  closeButton.addEventListener('click', closeLightbox);
+  image.addEventListener('click', closeLightbox);
   dialog.addEventListener('click', event => {
     if (event.target === dialog) closeLightbox();
   });
