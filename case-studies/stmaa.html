@@ -39,6 +39,12 @@
       <figure><a href="../assets/images/projects/stmaa/system.png" target="_blank" rel="noopener noreferrer"><img src="../assets/images/projects/stmaa/system.png" alt="Dashboard STMAA — vista System" loading="lazy"></a><figcaption>System — informazioni sullo stato del sistema</figcaption></figure>
     </div>
   </section>
+  <section class="stmaa-metrics" aria-label="STMAA project snapshot">
+    <div><strong>276</strong><span>file tracciati · 5 dic 2026</span></div>
+    <div><strong>76</strong><span>file Python applicativi</span></div>
+    <div><strong>139</strong><span>file Python di test</span></div>
+    <div><strong>111</strong><span>osservazioni shadow e inferenze PPO</span></div>
+  </section>
 
   <section class="detail-section">
     <h2>Contesto e sfida</h2>
@@ -80,6 +86,38 @@
     </div>
   </section>
 
+
+  <section class="detail-section stmaa-architecture">
+    <h2>Flusso architetturale: dalla barra di mercato allo stato osservabile</h2>
+    <p>La separazione dei componenti serve a evitare che il modello diventi responsabile anche di dati, accounting o regole di esecuzione. Ogni passaggio ha un contratto e controlli dedicati.</p>
+    <div class="architecture-flow" aria-label="Flusso architetturale STMAA">
+      <div class="architecture-node"><span>01 · DATA</span><strong>Market data</strong><small>OHLCV, feed, timestamp, provenienza</small></div>
+      <div class="architecture-node"><span>02 · QUALITY</span><strong>Validation</strong><small>Schema, freschezza, coerenza, fail-closed</small></div>
+      <div class="architecture-node"><span>03 · RESEARCH</span><strong>PPO policy</strong><small>Osservazioni e pesi target di portafoglio</small></div>
+      <div class="architecture-node"><span>04 · RISK</span><strong>Risk controls</strong><small>Limiti di posizione, esposizione e drawdown</small></div>
+      <div class="architecture-node"><span>05 · EXECUTION</span><strong>Paper boundary</strong><small>Preflight, intent, ordini e riconciliazione</small></div>
+      <div class="architecture-node"><span>06 · STATE</span><strong>Ledger &amp; monitoring</strong><small>SQLite, eventi, lifecycle e dashboard read-only</small></div>
+    </div>
+    <p class="architecture-note">Il diagramma rappresenta i confini logici del framework, non una promessa che ogni percorso sia attualmente abilitato. La dashboard resta read-only e il percorso Paper è soggetto a gate e autorizzazioni distinte.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Controlli operativi e gestione dei guasti</h2>
+    <div class="detail-columns stmaa-control-grid">
+      <div><h3>Integrità e stato</h3><ul class="detail-list"><li>Validazione esplicita di dati, timestamp e stato prima di usare un valore operativo.</li><li>Stati mancanti o incoerenti non vengono trasformati in valori favorevoli: restano UNKNOWN o bloccano il percorso.</li><li>Persistenza e riconciliazione degli intent evitano di interpretare una risposta ambigua come ordine accettato o rifiutato.</li></ul></div>
+      <div><h3>Confini e recovery</h3><ul class="detail-list"><li>Separazione tra ricerca quantitativa, runtime, dashboard e integrazione broker.</li><li>Procedure documentate di backup/restore isolato, update/rollback, recovery e incident handling.</li><li>Paper e broker operations sono soggetti a autorizzazioni specifiche; nessuna operatività Live è prevista.</li></ul></div>
+    </div>
+  </section>
+  <section class="detail-section">
+    <h2>Il workflow AI-assisted come processo ingegneristico</h2>
+    <p>Il lavoro non consiste nel chiedere all’AI di generare grandi quantità di codice e accettarne il risultato. Il processo usa assistenti AI in modo iterativo, con contesto persistente e confini verificabili:</p>
+    <div class="stmaa-method-grid">
+      <article><span>01 / SPECIFY</span><h3>Definire</h3><p>Obiettivo, vincoli, fonti di verità, scope e criteri di accettazione prima dell’implementazione.</p></article>
+      <article><span>02 / DELEGATE</span><h3>Coordinare</h3><p>Assegnare task circoscritti agli assistenti, mantenere la continuità e separare i workstream.</p></article>
+      <article><span>03 / REVIEW</span><h3>Verificare</h3><p>Branch e PR dedicati, test mirati, CI e review delle differenze rispetto al comportamento atteso.</p></article>
+      <article><span>04 / RECORD</span><h3>Consolidare</h3><p>Registrare evidenze, decisioni, limiti e rischi residui; non promuovere un merge a prova di correttezza.</p></article>
+    </div>
+  </section>
+
   <section class="detail-section">
     <h2>Metodo di sviluppo e controllo</h2>
     <p>Il processo è stato organizzato in cicli brevi e verificabili:</p>
@@ -105,10 +143,32 @@
     </ul>
   </section>
 
+
+  <section class="detail-section">
+    <h2>Evoluzione: PPO attuale e PPO NextGen</h2>
+    <p>La linea PPO originale resta congelata e separata. Il lavoro più recente è concentrato sulle fondamenta dati di una nuova linea sperimentale, PPO NextGen, senza sostituire il modello esistente e senza avviare training o tuning.</p>
+    <div class="stmaa-status-grid">
+      <article><span class="status-label">LEGACY PPO</span><h3>Baseline preservata</h3><p>Artefatti, protocollo e risultati storici restano il riferimento. Nessuna modifica o promozione automatica al runtime.</p></article>
+      <article><span class="status-label">PPO NEXTGEN · N1</span><h3>Fondamenta dati in sviluppo</h3><p>Contratti OHLCV provider-neutral, corporate actions causali, calendario NYSE, allineamento multi-asset e provenienza degli snapshot.</p></article>
+      <article><span class="status-label">N2–N8</span><h3>Non ancora avviati / bloccati</h3><p>Feature e pattern, stato portafoglio, action space, simulatore, reward, training PPO e valutazione OOS dipendono dai gate precedenti.</p></article>
+    </div>
+    <p>Le PR #456 e #457 hanno aggiunto contratti e fondazioni di validazione/provenienza per N1. Restano non verificati l’integrazione con un provider concreto e la copertura storica point-in-time, inclusi delisting e corporate actions. La roadmap registra ancora la verifica sul latest head come pending: N1 non viene quindi dichiarato completato.</p>
+    <p><a href="https://github.com/iFabbro/STMAA/pull/456" target="_blank" rel="noopener noreferrer">PR #456 — provider-neutral market data contract ↗</a> · <a href="https://github.com/iFabbro/STMAA/pull/457" target="_blank" rel="noopener noreferrer">PR #457 — N1 alignment and provenance ↗</a></p>
+  </section>
+  <section class="detail-section">
+    <h2>Stato operativo: cosa è stato provato e cosa resta bloccato</h2>
+    <ul class="detail-list">
+      <li><strong>P4.1 — Shadow Pilot:</strong> sessione di due ore autorizzata in sola lettura; 111 heartbeat, 111 osservazioni shadow e 111 inferenze PPO, senza eventi STOP/ERROR e senza ordini o esposizioni generati dal pilot.</li>
+      <li><strong>P4.2 — Paper execution:</strong> ancora BLOCKED. Il tentativo precedente è stato fermato dai controlli prima che la submission fosse confermata; la successiva PR #459 ha reso esplicito il blocco fail-closed delle quote IEX fuori dalla sessione regolare NYSE.</li>
+      <li><strong>Autorizzazioni:</strong> la correzione tecnica non autorizza un nuovo tentativo Paper. Non sono stati effettuati retry, ordini, cancellazioni o altre mutazioni broker nell'ambito di questa evoluzione.</li>
+    </ul>
+    <p><a href="https://github.com/iFabbro/STMAA/pull/459" target="_blank" rel="noopener noreferrer">PR #459 — outside-regular-session guard ↗</a> · <a href="https://github.com/iFabbro/STMAA/blob/main/research/ppo-nextgen/ROADMAP.md" target="_blank" rel="noopener noreferrer">PPO NextGen roadmap ↗</a></p>
+  </section>
+
   <section class="detail-section">
     <h2>Risultati quantitativi e cosa non dimostrano</h2>
     <p>La validazione quantitativa documentata ha incluso 11 fold e tre seed PPO (42, 7 e 21), per 33 esecuzioni. I risultati hanno mostrato sensibilità al seed e non hanno dimostrato un vantaggio robusto e generalizzabile della strategia rispetto ai benchmark. Le medie riportate sono descrittive per fold e non rendimenti concatenati o composti.</p>
-    <p>Per questo STMAA non viene presentato come trading system profittevole. La fase di validazione Paper controllata è ancora aperta: P4.1 ha superato il pilot shadow, mentre P4.2 risulta bloccata dopo che un controllo fail-closed ha fermato un tentativo prima della conferma di submission per dati di prezzo non validi. La ricerca PPO successiva è rinviata e congelata.</p>
+    <p>Per questo STMAA non viene presentato come trading system profittevole. La validazione Paper controllata non è conclusa: P4.1 ha superato il pilot shadow, mentre P4.2 resta bloccata. La correzione di classificazione delle quote fuori sessione non equivale a un nuovo test operativo né a un'autorizzazione. La ricerca PPO NextGen procede separatamente sulle fondamenta N1; training e tuning restano esclusi.</p>
   </section>
 
   <section class="detail-section">
