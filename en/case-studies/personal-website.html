@@ -62,7 +62,7 @@
   </section>
   <section class="detail-section">
     <h2>Automated checks</h2>
-    <p>GitHub Actions runs a static-check workflow on pull requests and updates to <code>main</code>. The current check targets Plausible configuration across six pages: the new tracking ID must appear exactly once, the old ID must be absent, initialization must occur once, and the script URL must match. This is a focused analytics check, not a full functional, accessibility or link-checking test suite.</p>
+    <p>GitHub Actions runs a static-check workflow on pull requests targeting <code>main</code> and pushes to <code>main</code>. The current check verifies Plausible configuration on six specific pages: the Italian and English homepages, the privacy and cookie pages, and the Italian and English STMAA case studies. It does not check this page or the Caronno case study. The checks cover the unique presence of the new tracking ID, absence of the previous ID, single initialisation and the correct script URL. This is a focused analytics check, not a full functional, accessibility or link-checking test suite.</p>
   </section>
   <section class="detail-section">
     <h2>Outcome and scope</h2>
