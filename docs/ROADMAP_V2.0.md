@@ -4,7 +4,7 @@
 **Development branch:** `v2-development`  
 **Production branch:** `main`  
 **Baseline:** `3bcdf0f29c0d08235c25fdf90ebcc9ad755f1ff9` (PR #32 merged, 7 December 2026)  
-**Status:** planning approved; implementation not yet started  
+**Status:** PR #33 specification prepared; awaiting review and CI  
 **Production:** GitHub Pages at `marcofabroni.com`
 
 ## 1. Purpose
@@ -212,9 +212,9 @@ Do not restart completed checks without a regression or a material reason. Do no
 | Production baseline | `main` at `3bcdf0f` (PR #32) |
 | V2 development branch | Created from the production baseline |
 | V2 roadmap | This document |
-| PR #33 positioning / information architecture | Next planned task |
+| PR #33 positioning / information architecture | Specification added: `docs/V2_POSITIONING_INFORMATION_ARCHITECTURE.md`; PR open for review |
 | V2 implementation | Not started |
 | Production changes | None |
 | Final promotion to `main` | Not authorized; requires explicit approval |
 
-**Immediate next action:** prepare the detailed positioning and information-architecture specification for PR #33. Do not modify the live site.
+**PR #33 deliverable:** `docs/V2_POSITIONING_INFORMATION_ARCHITECTURE.md`. Review the specification and required CI before merging into `v2-development`. No production files or settings are changed.
