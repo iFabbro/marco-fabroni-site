@@ -209,12 +209,23 @@ Do not restart completed checks without a regression or a material reason. Do no
 
 | Item | Status |
 |---|---|
-| Production baseline | `main` at `3bcdf0f` (PR #32) |
-| V2 development branch | Created from the production baseline |
-| V2 roadmap | This document |
-| PR #33 positioning / information architecture | Specification added: `docs/V2_POSITIONING_INFORMATION_ARCHITECTURE.md`; PR open for review |
-| V2 implementation | Not started |
-| Production changes | None |
-| Final promotion to `main` | Not authorized; requires explicit approval |
+| Production baseline | `main` remains the production branch; V2 changes are isolated |
+| V2 development branch | Active; current baseline includes PR #35 |
+| PR #33 — positioning / information architecture | MERGED into `v2-development`; merge commit `1bbbb642` |
+| PR #34 — homepage / primary navigation | MERGED into the PR #33 feature chain and included in the V2 baseline |
+| PR #35 — engineering portfolio / bilingual case studies | MERGED into `v2-development`; merge commit `7eb9281` |
+| PR #36 — Services & Consulting | IN PROGRESS on `feature/pr-36-services-consulting`; not yet merged |
+| PR #37 — technical authority / editorial content | PLANNED |
+| PR #38 — credibility, SEO and conversion | PLANNED |
+| PR #39 — final V2 verification / production-promotion candidate | PLANNED |
+| Production changes | None authorized by V2 development |
+| Final promotion to `main` | Not authorized; requires final acceptance and explicit user approval |
 
-**PR #33 deliverable:** `docs/V2_POSITIONING_INFORMATION_ARCHITECTURE.md`. Review the specification and required CI before merging into `v2-development`. No production files or settings are changed.
+### Execution record
+
+- **PR #33:** positioning and information architecture documented; merged 7 December 2026.
+- **PR #34:** homepage and primary navigation implementation; merged into the PR #33 feature branch and therefore included in the V2 development history.
+- **PR #35:** bilingual engineering case-study details finalized; merged 7 December 2026, commit `7eb9281a304cc2b8504ea55e0f3d19fd1dac9a2d`.
+- **PR #36:** dedicated bilingual Services & Consulting detail pages, homepage entry links, and README/roadmap status update. Implementation branch created; review and CI pending.
+
+**Production safeguard:** all PRs #33 onward target the V2 development line. Do not merge V2 into `main` until PR #39 acceptance is complete and the user explicitly authorizes the final promotion.

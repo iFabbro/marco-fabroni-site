@@ -212,3 +212,30 @@
   .audience-card{min-height:0;padding:22px}
   .audience-description{font-size:12px}
 }
+
+
+/* PR #36 — dedicated Services & Consulting pages */
+.service-more{margin:12px 0 0!important;min-height:0!important;font:9px/1.6 var(--mono)!important;letter-spacing:.04em}
+.service-more a{color:var(--accent)}
+.service-more a:hover{text-decoration:underline}
+.service-detail-hero{padding-top:150px;padding-bottom:70px;max-width:900px}
+.service-detail-hero h1{font-size:clamp(42px,6vw,76px);line-height:1.08;letter-spacing:-.06em;font-weight:500;margin:24px 0}
+.service-detail-hero .lead{max-width:720px;color:var(--muted);font-size:17px;line-height:1.85}
+.service-detail-intro{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:end;margin-top:35px}
+.service-detail-intro p{color:var(--muted);line-height:1.85}
+.service-detail-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 100px}
+.service-detail-card{border:1px solid var(--line);padding:30px;background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 70%);scroll-margin-top:35px}
+.service-detail-card .service-top{margin-bottom:26px}
+.service-detail-card h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.045em;line-height:1.2;font-weight:550;margin:0 0 15px}
+.service-detail-card .service-summary{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 25px}
+.service-detail-card h3{font:10px var(--mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin:24px 0 10px}
+.service-detail-card ul{padding-left:18px;margin:0;color:var(--muted);font-size:13px;line-height:1.85}
+.service-detail-card li+li{margin-top:5px}
+.service-detail-card .service-case-link{display:flex;flex-wrap:wrap;gap:10px 18px;margin:24px 0 0;font:10px var(--mono);}
+.service-detail-card .service-case-link a{color:var(--accent)}
+.service-boundary{border-left:2px solid var(--line);padding-left:14px}
+.service-detail-cta{margin:0 0 110px;padding:35px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:30px}
+.service-detail-cta h2{font-size:clamp(25px,3vw,38px);font-weight:500;letter-spacing:-.04em;margin:0 0 10px}
+.service-detail-cta p{color:var(--muted);line-height:1.8;margin:0}
+@media(max-width:850px){.service-detail-list{grid-template-columns:1fr}.service-detail-intro{grid-template-columns:1fr;gap:15px}.service-detail-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.service-detail-hero{padding-top:110px}.service-detail-card{padding:22px}.service-detail-cta{padding:24px}}
