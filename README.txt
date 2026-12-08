@@ -1,50 +1,62 @@
 MARCO FABRONI — PERSONAL WEBSITE
 Italian / English · Static portfolio
 
-CONTENTS
+PROJECT
+- Repository: iFabbro/marco-fabroni-site
+- Public website: https://marcofabroni.com
+- The existing published visual design is retained. No visual redesign is currently planned.
+- The active work is maintenance and measured optimization of the website already online.
+
+SITE STRUCTURE
 - index.html and en/index.html: bilingual portfolio and direct email contact
-- styles.css / script.js: responsive layout and language switching
+- styles.css / script.js: shared responsive styling and vanilla JavaScript
 - case-studies/: bilingual project case studies
 - privacy.html, cookie.html, terms.html: legal information pages
 - assets/: CV and project screenshots
 - robots.txt and sitemap.xml: search engine discovery
 
 HOSTING AND CONTACT
-- The public website is a static site published through GitHub Pages.
-- The contact section contains a direct mailto link to fabronimarco@gmail.com. Plausible records CV Download, GitHub Link Click and Contact Email Click interactions; it does not collect email message contents. The corresponding goals may need to be enabled in the Plausible dashboard to appear in reports.
-- There is no contact form, contact API, server-side email function or online checkout.
-- Clicking the email link opens the visitor's configured email application. Message delivery and any subsequent handling depend on the visitor's email provider and the recipient's mailbox.
+- Static website published through GitHub Pages.
+- Contact is a direct mailto link to fabronimarco@gmail.com.
+- Plausible records CV Download, GitHub Link Click and Contact Email Click interactions; it does not collect email message contents. Goals may need to be enabled in the Plausible dashboard.
+- There is no contact form, contact API, server-side email function, account system, booking flow or online checkout.
+- Clicking the email link opens the visitor's configured email application. Delivery depends on the visitor's email provider and the recipient's mailbox.
 - No backend secrets or email-provider API keys are required by the website.
 
-LEGACY ROUTES
-- The portfolio does not offer bookings, checkout or online payments.
-- GitHub Pages does not interpret platform-specific redirect configuration files. Legacy offer URLs may return 404 unless corresponding static redirect pages are added.
-- payment-success.html is a static legacy page; it is not evidence of a payment or transaction.
-
-PRIVACY / COOKIES
-- Review privacy.html and cookie.html against the services actually enabled on the published site.
-- Do not claim that a message is sent through the website: the site only opens a mailto link.
-- Analytics or other third-party services must be described according to their actual configuration and applicable requirements.
-- Legal pages require owner review; this README is not legal advice.
+TECHNICAL BASELINE
+- Static multipage site using HTML, shared CSS and vanilla JavaScript.
+- No application framework, package manager, bundler or build step is required.
+- Preserve the current GitHub Pages deployment, custom domain, DNS, analytics, legal pages, SEO metadata and email-only contact behavior.
+- Do not introduce frameworks, animation libraries or new dependencies for speculative improvements.
 
 LOCAL PREVIEW
   python3 -m http.server 8000
 
+PRIVACY / LEGAL
+- Review privacy.html and cookie.html against the services actually enabled on the published site.
+- Do not claim that a message is sent through the website: the site only opens a mailto link.
+- Describe analytics and third-party services according to their actual configuration.
+- Legal pages require owner review; this README is not legal advice.
+
 SECURITY / LIMITATIONS
 - Do not add secrets, credentials or API keys to frontend files or commit them to Git.
 - The static website does not process payments, create bookings or send email server-side.
+- Do not restore retired payment, checkout, booking, offer, form or backend functionality.
 
 PROJECT CHECKPOINT — 8 DECEMBER 2026
-- Current source baseline: main at PR #40 merge commit 21295a94242a433e2a035e030c1099d4eaf712c1.
-- PRs #33–#40 are complete. The V2 implementation/release roadmap is closed; the active redesign plan is docs/ROADMAP_VISUAL_REDESIGN.md.
-- The former v2-development branch and old feature/visual-redesign branch are stale and are not approved implementation bases. Start all new work from the latest main.
-- The redesign must deliver all three interaction pillars: (1) cinematic hero animation with progressive typography, entrance motion and dynamic backgrounds; (2) scroll storytelling with transforming sections, overlapping project narratives and parallax; (3) interactive effects including particles, 3D elements, mouse-responsive visuals and interactive system visualisations.
-- These three pillars are mandatory capabilities of the resulting website. They are not three alternative directions: every visual proposal must explain how all three are integrated coherently.
-- The design workflow is code-first and assistant-led. No Penpot, Figma or other design-tool operation is required from the user. The three alternatives will be implemented as separate, runnable HTML/CSS/JavaScript preview pages, not static mockups or importable design files.
-- Work sequence: inspect the current site and architecture; research visual references; define three distinct visual directions; build three functional previews; obtain the user's direction choice; implement the selected direction in the repository; verify browser rendering, responsive behavior, accessibility, performance and animation behavior.
-- Keep the existing bilingual content and information architecture as the baseline unless a specific approved design decision requires a change.
-- Preserve the static GitHub Pages deployment, email-only contact, privacy/legal behavior, analytics, domain/DNS and publishing configuration. No backend, checkout, booking or contact-form work is authorized.
-- Keep the existing HTML/CSS/JavaScript architecture unless a demonstrated requirement justifies a narrowly scoped technical change. Additional animation/3D libraries may be evaluated only when needed; document their performance, accessibility, maintenance and bundle-size trade-offs before adoption.
-- All work starts from a dedicated branch based on current main and is delivered through PR. Do not edit main directly.
-- The previous SVG proposal files were rejected and are not design references or approved implementation material.
-- This checkpoint records the approved workflow and requirements; it does not claim that research, previews, animations or production implementation have been completed.
+- Current source baseline: main after PR #42, merge commit 376af15422b9cca6524f4346c3dd8cebd511f3f3.
+- PR #42 records the technical baseline in docs/BASELINE_TECNICA_SITO_2026-12-08.md.
+- The user has decided to retain the visual design already published at marcofabroni.com and stop the visual-redesign workstream.
+- docs/ROADMAP_POST_LANCIO.md is the active plan for measured maintenance and optimization.
+- docs/ROADMAP_VISUAL_REDESIGN.md is archived/cancelled and must not be treated as an active specification.
+- The three standalone visual previews, including Engineering Lab, are exploratory artifacts only; none is approved for production implementation.
+- Priority is to improve the existing site only where a reproducible defect, accessibility issue, performance measurement, content correction or external search/indexing evidence justifies the work.
+- Preserve the current bilingual information architecture and visual identity. Do not create further design directions, motion prototypes or graphic redesign tasks.
+- All changes start from the latest main on a dedicated branch and are delivered through a focused PR. Never edit main directly.
+- Do not change production publishing settings, domain/DNS, secrets, analytics configuration, legal behavior or contact architecture without separate explicit approval.
+- A PR is not permission to publish: obtain explicit user authorization before merging production changes.
+
+NEXT APPROVED WORK
+1. Perform the pending manual accessibility and responsive checks listed in docs/ROADMAP_POST_LANCIO.md. Record concrete findings; do not change code before a reproducible issue is established.
+2. Recheck Google Search Console after Google's next sitemap fetch. Do not modify sitemap or robots.txt without a reproducible error.
+3. Make later performance, content, SEO or maintenance changes only when supported by measurements or new evidence.
