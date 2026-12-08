@@ -44,8 +44,10 @@ SECURITY / LIMITATIONS
 - Do not restore retired payment, checkout, booking, offer, form or backend functionality.
 
 PROJECT CHECKPOINT — 8 DECEMBER 2026
-- Current source baseline: main after PR #42, merge commit 376af15422b9cca6524f4346c3dd8cebd511f3f3.
-- PR #42 records the technical baseline in docs/BASELINE_TECNICA_SITO_2026-12-08.md.
+- Current source baseline: main after PR #44, merge commit ee3fef79de0372b312bdaac62621141718c0cd07.
+- PR #42 added the technical snapshot in docs/BASELINE_TECNICA_SITO_2026-12-08.md; that document remains a dated baseline, not a description of changes made by later PRs.
+- PR #44 fixed all six legacy offer redirects: Italian routes now target /#servizi and English routes target /en/#services.
+- PR #44 CI passed and the GitHub Pages deployment completed successfully. The six public legacy URLs were then manually checked by the owner and all six worked (6/6).
 - The user has decided to retain the visual design already published at marcofabroni.com and stop the visual-redesign workstream.
 - docs/ROADMAP_POST_LANCIO.md is the active plan for measured maintenance and optimization.
 - docs/ROADMAP_VISUAL_REDESIGN.md is archived/cancelled and must not be treated as an active specification.
