@@ -2,122 +2,166 @@
 
 **Repository:** iFabbro/marco-fabroni-site  
 **Aggiornata:** 8 dicembre 2026  
-**Baseline:** main dopo PR #20  
-**Stato:** portfolio statico bilingue pubblicato tramite GitHub Pages; contatto esclusivamente email.
+**Baseline:** `main` dopo PR #42 — `376af15422b9cca6524f4346c3dd8cebd511f3f3`  
+**Stato:** sito statico bilingue pubblicato tramite GitHub Pages; grafica attuale confermata e mantenuta.
 
-## 1. Obiettivo e regole
+## 1. Decisione e obiettivo
 
-Mantenere il sito accurato, accessibile, veloce e facile da manutenere, senza introdurre modifiche non necessarie.
+La decisione corrente è mantenere il sito già pubblicato su **marcofabroni.com**, senza avviare un redesign grafico.
 
-- La manutenzione ordinaria resta limitata a difetti riproducibili, accessibilità, contenuti e verifiche esterne.
-- Il precedente redesign `feature/visual-redesign` è superato e non va ripreso: è 70 commit indietro rispetto a `main`.
-- Il nuovo redesign è gestito esclusivamente da `docs/ROADMAP_VISUAL_REDESIGN.md`; questa roadmap post-lancio non ne duplica le fasi.
-- Nessuna modifica diretta a main: ogni intervento passa da branch dedicato e Pull Request.
-- Non riattivare pagamenti, checkout, prenotazioni, offerte commerciali, moduli o backend di invio email.
-- Il contatto del sito è un collegamento mailto diretto a fabronimarco@gmail.com.
+L'obiettivo è migliorare progressivamente il sito esistente in termini di:
+- correttezza e qualità dei contenuti;
+- accessibilità e usabilità da tastiera, mobile e screen reader;
+- prestazioni misurate e stabilità;
+- SEO tecnico e indicizzazione, solo in presenza di evidenze;
+- manutenzione, affidabilità dei link e coerenza della documentazione.
+
+La grafica, la struttura generale e l'identità visiva pubblicate restano il riferimento. Non sono approvati nuovi concept, prototipi grafici, animazioni cinematiche, scroll storytelling, effetti 3D o sostituzioni della UI.
+
+### Regole permanenti
+
+- Nessuna modifica diretta a `main`: ogni intervento passa da branch dedicato e PR.
+- Una PR deve correggere un problema dimostrato o implementare un miglioramento già approvato, con scope minimo e criteri di uscita espliciti.
+- Nessuna PR viene integrata senza autorizzazione esplicita dell'utente.
+- Non modificare DNS, dominio, configurazione GitHub Pages, segreti, analytics, pagine legali o comportamento del contatto senza autorizzazione separata.
+- Non reintrodurre pagamenti, checkout, prenotazioni, offerte, moduli, account o backend email.
+- Il contatto resta un collegamento `mailto:` diretto a fabronimarco@gmail.com.
 - Non inventare dati personali, basi giuridiche, tempi di conservazione, risultati, metriche o dichiarazioni di conformità.
-- Ogni PR deve avere scope limitato, verifiche proporzionate e criteri di uscita espliciti.
+- Non introdurre framework, librerie di animazione, dipendenze o refactor generali senza una necessità dimostrata.
 
-## 2. Cronologia delle PR integrate
+## 2. Baseline e cronologia
 
-Le PR #1–#20 risultano integrate su GitHub.
+### Baseline tecnica corrente
 
-| PR | Intervento | Stato e note |
-|---|---|---|
-| #1–#13 | Evoluzione iniziale del portfolio, case study, versione inglese, analytics, SEO, hosting e documentazione. | Integrate; non riproporre funzionalità successivamente rimosse o attività già completate. |
-| #14 | Rimozione del modulo contatti e passaggio al collegamento email diretto; semplificazione dell'architettura statica. | Merge commit 4b3e42d; nessun invio email server-side nel sito. |
-| #15 | Aggiornamento Plausible e informativa privacy con dati del titolare e descrizione dei trattamenti. | Integrata; tracker configurato per marcofabroni.com secondo conferma dell'utente. |
-| #16 | Canonical e sitemap aggiornati per il dominio personalizzato. | Integrata; sitemap con 11 URL e robots.txt pubblicato. |
-| #17 | File di verifica Google Search Console. | Integrata; file verificato e proprietà accettata da Search Console secondo conferma dell'utente. |
-| #18 | Favicon SVG brandizzata sulle pagine HTML. | Integrata; CI PASS. |
-| #19 | Correzione del contrasto del testo secondario e dei nomi accessibili dei link in homepage. | Integrata; CI PASS. Lighthouse post-deploy: mobile Performance 98, Accessibility 100, Best Practices 100, SEO 100; desktop 100 in tutte le categorie. |
-| #20 | Dichiarazione lang="en" sulle sezioni inglesi di privacy, cookie e terms. | Integrata; merge commit c89f224; CI Static site checks PASS. |
+La PR #42 ha aggiunto `docs/BASELINE_TECNICA_SITO_2026-12-08.md`, riferita al commit `376af15422b9cca6524f4346c3dd8cebd511f3f3`.
 
-I punteggi Lighthouse sono risultati di test automatici eseguiti il 6 dicembre 2026 sull'homepage pubblicata. Non costituiscono certificazione WCAG né prova di accessibilità manuale completa.
+La baseline documenta:
+- sito statico multipagina italiano/inglese;
+- HTML, CSS condiviso e JavaScript vanilla; nessun framework o processo di build;
+- homepage, case study bilingui, servizi, pubblicazioni, pagine legali, CV e pagine legacy;
+- hosting GitHub Pages, Plausible e contatto esclusivamente mailto;
+- breakpoint CSS esistenti, landmark semantici, skip link, focus visibile e supporto `prefers-reduced-motion`;
+- limiti della CI attuale: controllo del tracker Plausible, senza test browser, HTML, accessibilità o budget prestazionali dedicati.
 
-## 3. Stato verificato e questioni aperte
+La baseline è un'ispezione del repository: non equivale a una verifica completa del rendering live, WCAG o prestazioni su tutti i dispositivi.
 
-### Architettura e contatto
-- Il sito è un portfolio statico bilingue.
-- Il contatto è esclusivamente mailto; il sito non raccoglie né invia richieste tramite form.
-- Non sono autorizzate modifiche a DNS, segreti o configurazioni di produzione nell'ambito delle attività editoriali.
+### Interventi storici documentati
 
-### Accessibilità e prestazioni
-- PR #19 ha corretto i due problemi Lighthouse rilevati: contrasto del testo secondario e mismatch tra nome accessibile e testo visibile dei link.
-- PR #20 ha marcato programmaticamente le sezioni inglesi delle tre pagine legali.
-- Lighthouse homepage: mobile 98/100 performance e 100/100 nelle altre categorie; desktop 100/100 in tutte le categorie.
-- Restano da verificare manualmente: navigazione completa da tastiera, visibilità e ordine del focus, comportamento con screen reader, zoom/reflow al 200% e 400%, navigazione su viewport stretti e comportamento responsive dei menu.
-- La precedente ispezione statica aveva sollevato un dubbio sulla navigazione mobile: non è ancora classificato come difetto WCAG confermato. Verificarlo prima di proporre modifiche.
+Le PR #1–#20 sono riepilogate nella cronologia precedente e restano integrate. Tra gli interventi rilevanti:
+- PR #14: rimozione del form e passaggio al contatto mailto;
+- PR #15–#18: privacy/analytics, SEO tecnico e favicon;
+- PR #19: correzioni di contrasto e nomi accessibili dei link;
+- PR #20: dichiarazione della lingua inglese nelle sezioni delle pagine legali.
 
-### Search Console
-- Il file di verifica è stato accettato.
-- La sitemap pubblicata contiene 11 URL e la vista di dettaglio di Search Console mostrava 11 URL rilevati.
-- Era ancora presente uno stato di fetch non conclusivo/errore e Last read vuoto. Attendere il successivo tentativo di Google e ricontrollare; non modificare sitemap o robots senza un errore riproducibile.
+La verifica Lighthouse del 6 dicembre 2026 riportata nella documentazione precedente indicava homepage mobile Performance 98 e 100 nelle altre categorie; desktop 100 in tutte le categorie. Sono risultati storici di test automatici, non certificazione WCAG né garanzia delle prestazioni attuali.
 
-### Case study
-- Le tre schede STMAA, Caronno Pertusella Volley e iFabbroDEV sono disponibili in italiano e inglese.
-- La revisione editoriale del 6 dicembre 2026 non ha individuato correzioni concrete sostenibili senza nuove prove.
-- I dati quantitativi STMAA riportati sono esplicitamente riferiti alla baseline del 5 dicembre 2026; non aggiornarli senza verificare le nuove evidenze nel repository STMAA.
-- Il prototipo Caronno Volley è correttamente presentato come concept indipendente, non commissionato né approvato dal club.
-- La scheda iFabbroDEV non dichiara conversioni, clienti acquisiti o risultati economici non misurati.
-- Aggiungere risultati, metriche, ruoli o nuove affermazioni solo quando supportati da prove verificabili.
+Per il dettaglio delle PR successive alla #20 usare la cronologia GitHub e i rispettivi report; non ricostruire interventi o risultati non documentati. La PR #42 è la baseline documentale corrente.
 
-## 4. Prossime attività
+## 3. Stato e gap aperti
 
-### A. Verifica manuale accessibilità — backlog manutentivo
-**Priorità:** media  
-**Stato:** da eseguire; nessuna modifica al codice autorizzata in assenza di finding.
+### Accessibilità e comportamento responsive
+**Stato: da verificare manualmente; nessun difetto nuovo confermato.**
 
-Verificare sulle pagine principali e sui tre case study:
+La roadmap precedente identificava questi controlli ancora da eseguire:
 - completabilità dei flussi con sola tastiera;
-- ordine logico e indicazione visibile del focus;
+- ordine logico del focus e indicatore visibile;
 - nomi, ruoli, stati e annunci essenziali con screen reader;
-- zoom al 200% e 400% e assenza di perdita di contenuto/funzioni;
-- navigazione e contenuti sui viewport mobili, incluso il menu.
+- zoom/reflow al 200% e 400%;
+- contenuti e navigazione su viewport mobili, incluso il menu.
 
-Registrare pagina, passaggio, risultato atteso, risultato osservato e severità. Aprire una PR solo per difetti riproducibili.
+Un precedente dubbio sulla navigazione mobile non è un finding WCAG confermato. Verificarlo prima di proporre modifiche.
 
-### B. Ricontrollo Google Search Console
-**Priorità:** bassa, in attesa del nuovo fetch Google.  
-Ricontrollare stato, Last read e URL scoperti. Nessuna modifica tecnica se Google ha soltanto bisogno di tempo per ripetere il fetch.
+### Google Search Console
+**Stato: ricontrollo pendente.**
 
-### C. Qualità editoriale e prove dei case study
-**Priorità:** media, backlog condizionato da nuove evidenze.  
-Migliorare le schede solo quando sono disponibili nuovi contenuti o prove. Mantenere equivalenza IT/EN e dichiarare limiti e stato reale dei progetti.
+La documentazione precedente riportava file di verifica accettato e sitemap con 11 URL rilevati, ma anche un fetch non conclusivo/errore e campo Last read vuoto. Ricontrollare dopo il successivo tentativo di Google. Non modificare sitemap o robots.txt se non emerge un errore riproducibile.
 
-### D. Documentazione e manutenzione
-**Priorità:** bassa.  
-Mantenere README e documentazione coerenti con GitHub Pages, contatto mailto, deploy e controlli minimi. Evitare duplicazioni e riferimenti a servizi rimossi.
+### Prestazioni
+**Stato: nessun problema prestazionale bloccante dimostrato dalla baseline.**
 
-## 5. Fuori piano
+La baseline segnala circa 3,9 MB di screenshot PNG nelle gallerie dei case study. Questo dato, da solo, non giustifica una conversione massiva o una modifica. Prima misurare il peso effettivamente scaricato, il comportamento di caricamento e l'impatto percepito; intervenire solo su un collo di bottiglia dimostrato.
 
-Il redesign grafico non è più escluso: è stato separato in `docs/ROADMAP_VISUAL_REDESIGN.md` e deve seguire quella roadmap. Non riprendere il vecchio branch.
+### Contenuti e case study
+**Stato: manutenzione condizionata da nuove prove.**
 
-Non riaprire senza regressione dimostrata:
-- SEO di base, canonical, hreflang, Open Graph, JSON-LD, sitemap e robots;
-- analytics Plausible già configurato;
-- favicon e case study/gallerie già integrate.
+- I case study STMAA, Caronno Pertusella Volley e iFabbroDEV sono disponibili in italiano e inglese.
+- I dati quantitativi STMAA sono riferiti alla baseline del 5 dicembre 2026: non aggiornarli senza verificare nuove evidenze nel repository STMAA.
+- Caronno Volley resta presentato come concept indipendente, non commissionato né approvato dal club.
+- iFabbroDEV non deve dichiarare conversioni, clienti acquisiti o risultati economici non misurati.
+- Aggiungere ruoli, risultati, metriche o affermazioni solo se supportati da prove verificabili.
 
-Fuori scope:
-- migrazione framework o redesign non conforme alla roadmap visuale approvata;
-- pagamenti, checkout, prenotazioni, offerte o nuovi servizi commerciali;
-- reintroduzione di form o backend email;
-- metriche commerciali o risultati non misurati;
-- nuove dipendenze o refactor generali non richiesti.
+## 4. Prossimo lavoro approvato
 
-## 6. Regola di esecuzione
+L'ordine è intenzionalmente ristretto. Non aprire attività parallele.
 
-Per ogni attività:
-1. partire da main aggiornato;
-2. verificare il problema o la nuova evidenza;
-3. creare un branch dedicato e una PR circoscritta;
-4. eseguire il controllo minimo pertinente e attendere CI;
-5. verificare il deploy quando la modifica incide sul sito pubblicato;
-6. aggiornare questa roadmap dopo il merge con numero PR, commit, verifiche e rischi residui.
+### 1 — Verifica manuale accessibilità e responsive
+**Priorità: alta — prossimo task.**  
+**Tipo: verifica, non redesign.**
 
-La produzione resta su main e nessuna PR viene integrata senza autorizzazione esplicita dell'utente.
+Controllare le pagine principali e i tre case study:
+- navigazione completa da tastiera e ordine/visibilità del focus;
+- menu e contenuti sui viewport mobili;
+- zoom/reflow al 200% e 400%;
+- struttura, nomi e stati essenziali con screen reader.
 
+Registrare solo risultati riproducibili: URL/pagina, passaggio, risultato atteso, risultato osservato ed eventuale severità. Non modificare codice durante la verifica. Se emerge un difetto concreto, preparare una PR separata e circoscritta.
 
-## 7. Checkpoint 8 dicembre 2026
+### 2 — Ricontrollo Google Search Console
+**Priorità: media — dopo il prossimo fetch Google.**
 
-La roadmap V2.0 è stata chiusa dopo il merge della PR #39 in `main` (merge commit `baa1c491`). Il successivo cambio di direzione grafica è un nuovo workstream, free-first, documentato in `docs/ROADMAP_VISUAL_REDESIGN.md`. La roadmap post-lancio resta valida per manutenzione e verifiche ordinarie non assorbite dal redesign.
+Controllare stato sitemap, Last read e URL scoperti. Nessuna modifica a sitemap/robots se non è identificato un errore tecnico riproducibile.
+
+### 3 — Ottimizzazione prestazioni basata su misure
+**Priorità: condizionata — non avviare un audit generale.**
+
+Se le misure o l'esperienza d'uso mostrano un problema, intervenire sul singolo collo di bottiglia (ad esempio immagini delle gallerie o caricamento degli asset). Conservare qualità visiva e grafica esistente; evitare ottimizzazioni speculative.
+
+### 4 — Contenuti, SEO e manutenzione
+**Priorità: continua, su evidenza.**
+
+Correggere link rotti, errori editoriali o dati non aggiornati solo quando individuati. Verificare SEO/analytics soltanto in risposta a un problema o a nuovi dati esterni. Mantenere equivalenza italiana/inglese e coerenza delle pagine legali con i servizi effettivamente attivi.
+
+## 5. Workstream grafico annullato
+
+La roadmap `docs/ROADMAP_VISUAL_REDESIGN.md` è archiviata e annullata per decisione dell'utente dell'8 dicembre 2026. Non costituisce più una specifica attiva.
+
+Le tre preview autonome (Cinematic Signal, Editorial Field, Engineering Lab) restano esperimenti locali di confronto. La preferenza temporanea per Engineering Lab non costituisce approvazione a implementarlo. Nessun loro file deve essere copiato nel sito o pubblicato.
+
+Non riprendere:
+- ricerca di ulteriori riferimenti grafici;
+- nuove direzioni o prototipi HTML/CSS/JS;
+- animazioni cinematiche, scroll storytelling, particelle o 3D;
+- migrazioni framework o librerie per finalità estetiche;
+- branch/PR del redesign precedente.
+
+## 6. Fuori scope e protezioni di produzione
+
+Fuori scope salvo nuova autorizzazione esplicita:
+- redesign, rebranding o sostituzione della grafica attuale;
+- migrazione framework, backend o nuove dipendenze;
+- pagamenti, checkout, prenotazioni, offerte, account, form o invio email server-side;
+- modifiche a dominio, DNS, GitHub Pages, segreti, analytics o comportamento legale;
+- affermazioni commerciali o metriche non dimostrate.
+
+Il sito pubblicato resta intatto durante verifiche e sviluppo. Le modifiche avvengono su branch isolato. Il merge e la conseguente pubblicazione richiedono approvazione esplicita.
+
+## 7. Protocollo per ogni intervento
+
+1. Partire dall'ultimo `main` e verificare la baseline.
+2. Identificare un difetto riproducibile o una nuova evidenza.
+3. Definire il cambiamento minimo e i criteri di uscita.
+4. Creare un branch dedicato e una PR circoscritta.
+5. Eseguire il controllo pertinente più piccolo e attendere la CI richiesta.
+6. Verificare il risultato nel browser quando cambia il comportamento del sito.
+7. Ottenere l'autorizzazione prima del merge.
+8. Dopo il merge, registrare PR, commit, test, deploy e rischi residui.
+
+Non ripetere controlli già validi senza modifiche pertinenti, regressioni o nuove evidenze.
+
+## 8. Checkpoint corrente
+
+- PR #42 merged; baseline documentale: `376af15422b9cca6524f4346c3dd8cebd511f3f3`.
+- Grafica del sito pubblicato: **CONFERMATA; nessun redesign in corso**.
+- README e roadmap vengono riallineati a questa decisione tramite PR dedicata.
+- Prossimo task dopo il merge documentale: verifica manuale accessibilità/responsive, senza modifiche al codice durante la verifica.
+- Produzione: invariata; nessun deploy o cambio di configurazione autorizzato da questa roadmap.
