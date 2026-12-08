@@ -66,19 +66,19 @@ Per il dettaglio delle altre PR usare la cronologia GitHub e i rispettivi report
 ## 3. Stato e gap aperti
 
 ### Accessibilità e comportamento responsive
-**Stato: da verificare manualmente; nessun difetto nuovo confermato.**
+**Stato: verifica manuale completata; nessun difetto segnalato.**
 
-La roadmap precedente identificava questi controlli ancora da eseguire:
-- completabilità dei flussi con sola tastiera;
-- ordine logico del focus e indicatore visibile;
-- nomi, ruoli, stati e annunci essenziali con screen reader;
-- zoom/reflow al 200% e 400%;
-- contenuti e navigazione su viewport mobili, incluso il menu.
+Il proprietario ha riferito il superamento di tutte le verifiche manuali:
+- navigazione da tastiera, incluso TAB: PASS; nessun problema segnalato;
+- ordine logico e visibilità del focus: PASS, secondo il controllo riferito;
+- menu e contenuti sui viewport mobili: PASS, secondo il controllo riferito;
+- zoom/reflow al 200% e 400%: PASS, secondo il controllo riferito;
+- struttura, nomi e stati essenziali con screen reader: PASS, secondo il controllo riferito.
 
-Un precedente dubbio sulla navigazione mobile non è un finding WCAG confermato. Verificarlo prima di proporre modifiche.
+Questi esiti sono **riportati dal proprietario** e non costituiscono una verifica indipendente dell'assistente tramite browser o tecnologie assistive. Non sono stati segnalati difetti riproducibili; non è quindi proposta alcuna modifica al codice. Non interpretarli come certificazione formale WCAG.
 
 ### Google Search Console
-**Stato: ricontrollo pendente.**
+**Stato: ricontrollo pendente al successivo fetch Google della sitemap.**
 
 La documentazione precedente riportava file di verifica accettato e sitemap con 11 URL rilevati, ma anche un fetch non conclusivo/errore e campo Last read vuoto. Ricontrollare dopo il successivo tentativo di Google. Non modificare sitemap o robots.txt se non emerge un errore riproducibile.
 
@@ -100,29 +100,22 @@ La baseline segnala circa 3,9 MB di screenshot PNG nelle gallerie dei case study
 
 L'ordine è intenzionalmente ristretto. Non aprire attività parallele.
 
-### 1 — Verifica manuale accessibilità e responsive
-**Priorità: alta — prossimo task.**  
-**Tipo: verifica, non redesign.**
+### 1 — Ricontrollo Google Search Console
+**Priorità: media — prossimo task, al successivo fetch Google della sitemap.**
 
-Controllare le pagine principali e i tre case study:
-- navigazione completa da tastiera e ordine/visibilità del focus;
-- menu e contenuti sui viewport mobili;
-- zoom/reflow al 200% e 400%;
-- struttura, nomi e stati essenziali con screen reader.
+Controllare:
+- stato sitemap;
+- campo Last read;
+- numero e stato degli URL scoperti.
 
-Registrare solo risultati riproducibili: URL/pagina, passaggio, risultato atteso, risultato osservato ed eventuale severità. Non modificare codice durante la verifica. Se emerge un difetto concreto, preparare una PR separata e circoscritta.
+Non modificare sitemap.xml o robots.txt se non è identificato un errore tecnico riproducibile. Registrare data del controllo, stato osservato e ogni eventuale anomalia. Il controllo non è ancora stato eseguito in questo checkpoint.
 
-### 2 — Ricontrollo Google Search Console
-**Priorità: media — dopo il prossimo fetch Google.**
-
-Controllare stato sitemap, Last read e URL scoperti. Nessuna modifica a sitemap/robots se non è identificato un errore tecnico riproducibile.
-
-### 3 — Ottimizzazione prestazioni basata su misure
+### 2 — Ottimizzazione prestazioni basata su misure
 **Priorità: condizionata — non avviare un audit generale.**
 
 Se le misure o l'esperienza d'uso mostrano un problema, intervenire sul singolo collo di bottiglia (ad esempio immagini delle gallerie o caricamento degli asset). Conservare qualità visiva e grafica esistente; evitare ottimizzazioni speculative.
 
-### 4 — Contenuti, SEO e manutenzione
+### 3 — Contenuti, SEO e manutenzione
 **Priorità: continua, su evidenza.**
 
 Correggere link rotti, errori editoriali o dati non aggiornati solo quando individuati. Verificare SEO/analytics soltanto in risposta a un problema o a nuovi dati esterni. Mantenere equivalenza italiana/inglese e coerenza delle pagine legali con i servizi effettivamente attivi.
@@ -167,8 +160,9 @@ Non ripetere controlli già validi senza modifiche pertinenti, regressioni o nuo
 ## 8. Checkpoint corrente
 
 - PR #42 merged; baseline tecnica documentata in `docs/BASELINE_TECNICA_SITO_2026-12-08.md`, riferita al commit `376af15422b9cca6524f4346c3dd8cebd511f3f3`.
-- PR #43 e PR #44 merged; ultimo `main`: `ee3fef79de0372b312bdaac62621141718c0cd07`.
+- PR #43 e PR #44 merged; ultimo `main` prima di questa PR documentale: `ee3fef79de0372b312bdaac62621141718c0cd07`.
 - PR #44: sei redirect legacy corretti; CI e deployment GitHub Pages completati con successo; verifica manuale del proprietario 6/6.
+- Verifiche manuali accessibilità/responsive: PASS secondo quanto riferito dal proprietario; TAB senza problemi. Nessun difetto riproducibile segnalato e nessuna modifica al codice richiesta.
+- Prossimo controllo: Google Search Console al successivo fetch della sitemap; non ancora eseguito.
 - Grafica del sito pubblicato: **CONFERMATA; nessun redesign in corso**.
-- Prossimo task dopo il riallineamento documentale: verifica manuale accessibilità/responsive, senza modifiche al codice durante la verifica.
 - Produzione: invariata da questa attività documentale; nessun deploy o cambio di configurazione richiesto.
