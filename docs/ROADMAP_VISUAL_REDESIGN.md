@@ -1,10 +1,12 @@
 # Visual Redesign Roadmap — marcofabri.com
 
+> **ARCHIVED — 8 December 2026.** The user decided to retain the visual design already published at marcofabroni.com and focus on measured optimization of the existing site. This document is retained only as historical context. Its workflow, mandatory visual pillars, phases and acceptance criteria are cancelled and must not be resumed unless the user explicitly reauthorizes a redesign.
+
 **Updated:** 8 December 2026  
 **Repository:** `iFabbro/marco-fabroni-site`  
 **Base branch:** `main`  
 **Baseline:** `21295a94242a433e2a035e030c1099d4eaf712c1` (PR #40 merged)  
-**Status:** ACTIVE — code-first visual research and interactive prototype workflow approved  
+**Status:** CANCELLED / ARCHIVED — user decision, 8 December 2026  
 **Design-tool requirement:** none; the user is not expected to operate Penpot, Figma or another design application
 
 ## 1. Purpose and approved direction
@@ -243,7 +245,7 @@ For every implementation PR:
 7. Merge only after review, CI PASS and explicit user authorization.
 8. Update this roadmap with PR, commit, evidence, status and residual risks.
 
-## 9. Current checkpoint
+## 9. Historical checkpoint at cancellation
 
 | Item | Status |
 |---|---|
@@ -258,4 +260,4 @@ For every implementation PR:
 | Functional previews | Not started |
 | Production redesign changes | None started or authorized |
 
-**Next action:** complete and merge the documentation PR; then inspect the current website structure and technical constraints before researching references or building previews.
+**Cancellation decision:** stop visual research, new directions, preview development and production redesign. The three previews remain local experiments and are not approved for production. The active plan is now `docs/ROADMAP_POST_LANCIO.md`, whose next task is manual accessibility and responsive verification of the existing published design.
