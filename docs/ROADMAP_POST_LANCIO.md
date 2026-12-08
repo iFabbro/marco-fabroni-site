@@ -2,7 +2,8 @@
 
 **Repository:** iFabbro/marco-fabroni-site  
 **Aggiornata:** 8 dicembre 2026  
-**Baseline:** `main` dopo PR #42 — `376af15422b9cca6524f4346c3dd8cebd511f3f3`  
+**Baseline sorgenti:** `main` dopo PR #44 — `ee3fef79de0372b312bdaac62621141718c0cd07`  
+**Baseline tecnica documentata:** PR #42 — `376af15422b9cca6524f4346c3dd8cebd511f3f3`  
 **Stato:** sito statico bilingue pubblicato tramite GitHub Pages; grafica attuale confermata e mantenuta.
 
 ## 1. Decisione e obiettivo
@@ -31,9 +32,9 @@ La grafica, la struttura generale e l'identità visiva pubblicate restano il rif
 
 ## 2. Baseline e cronologia
 
-### Baseline tecnica corrente
+### Baseline tecnica documentata
 
-La PR #42 ha aggiunto `docs/BASELINE_TECNICA_SITO_2026-12-08.md`, riferita al commit `376af15422b9cca6524f4346c3dd8cebd511f3f3`.
+La PR #42 ha aggiunto `docs/BASELINE_TECNICA_SITO_2026-12-08.md`, riferita al commit `376af15422b9cca6524f4346c3dd8cebd511f3f3`. È una fotografia tecnica datata e resta utile come riferimento; non descrive gli interventi successivi.
 
 La baseline documenta:
 - sito statico multipagina italiano/inglese;
@@ -45,7 +46,12 @@ La baseline documenta:
 
 La baseline è un'ispezione del repository: non equivale a una verifica completa del rendering live, WCAG o prestazioni su tutti i dispositivi.
 
-### Interventi storici documentati
+### Interventi successivi e stato corrente
+
+- PR #43: ha riportato il progetto alla roadmap di manutenzione e ottimizzazione del sito pubblicato, senza proseguire il redesign.
+- PR #44: ha corretto le destinazioni dei sei redirect legacy delle offerte. Le tre route italiane puntano a `/#servizi`; le tre route inglesi a `/en/#services`.
+- PR #44: CI completata con esito positivo; deployment GitHub Pages completato sul commit `ee3fef79de0372b312bdaac62621141718c0cd07`.
+- Verifica manuale del proprietario: tutte e sei le URL pubbliche legacy controllate e funzionanti (6/6).
 
 Le PR #1–#20 sono riepilogate nella cronologia precedente e restano integrate. Tra gli interventi rilevanti:
 - PR #14: rimozione del form e passaggio al contatto mailto;
@@ -55,7 +61,7 @@ Le PR #1–#20 sono riepilogate nella cronologia precedente e restano integrate.
 
 La verifica Lighthouse del 6 dicembre 2026 riportata nella documentazione precedente indicava homepage mobile Performance 98 e 100 nelle altre categorie; desktop 100 in tutte le categorie. Sono risultati storici di test automatici, non certificazione WCAG né garanzia delle prestazioni attuali.
 
-Per il dettaglio delle PR successive alla #20 usare la cronologia GitHub e i rispettivi report; non ricostruire interventi o risultati non documentati. La PR #42 è la baseline documentale corrente.
+Per il dettaglio delle altre PR usare la cronologia GitHub e i rispettivi report; non ricostruire interventi o risultati non documentati. La baseline tecnica della PR #42 non va confusa con l'ultimo commit sorgente, che dopo la PR #44 è `ee3fef79de0372b312bdaac62621141718c0cd07`.
 
 ## 3. Stato e gap aperti
 
@@ -160,8 +166,9 @@ Non ripetere controlli già validi senza modifiche pertinenti, regressioni o nuo
 
 ## 8. Checkpoint corrente
 
-- PR #42 merged; baseline documentale: `376af15422b9cca6524f4346c3dd8cebd511f3f3`.
+- PR #42 merged; baseline tecnica documentata in `docs/BASELINE_TECNICA_SITO_2026-12-08.md`, riferita al commit `376af15422b9cca6524f4346c3dd8cebd511f3f3`.
+- PR #43 e PR #44 merged; ultimo `main`: `ee3fef79de0372b312bdaac62621141718c0cd07`.
+- PR #44: sei redirect legacy corretti; CI e deployment GitHub Pages completati con successo; verifica manuale del proprietario 6/6.
 - Grafica del sito pubblicato: **CONFERMATA; nessun redesign in corso**.
-- README e roadmap vengono riallineati a questa decisione tramite PR dedicata.
-- Prossimo task dopo il merge documentale: verifica manuale accessibilità/responsive, senza modifiche al codice durante la verifica.
-- Produzione: invariata; nessun deploy o cambio di configurazione autorizzato da questa roadmap.
+- Prossimo task dopo il riallineamento documentale: verifica manuale accessibilità/responsive, senza modifiche al codice durante la verifica.
+- Produzione: invariata da questa attività documentale; nessun deploy o cambio di configurazione richiesto.
