@@ -1,10 +1,13 @@
 # Website V2.0 Roadmap
 
+> **ARCHIVED — 8 December 2026.** This implementation roadmap is closed and superseded by [`ROADMAP_VISUAL_REDESIGN.md`](ROADMAP_VISUAL_REDESIGN.md). Historical PR scope and execution evidence below are retained; do not resume this roadmap.
+
+
 **Repository:** `iFabbro/marco-fabroni-site`  
 **Development branch:** `v2-development`  
 **Production branch:** `main`  
 **Baseline:** `9903caf4dc9eac54ee9445f6c3e22ca9c28c1f2e` (PR #38 merged, 7 December 2026)  
-**Status:** PR #38 merged; PR #39 final verification / production-promotion candidate in progress  
+**Status:** CLOSED / SUPERSEDED on 8 December 2026; PR #39 merged into main on 7 December 2026  
 **Production:** GitHub Pages at `marcofabroni.com`
 
 ## 1. Purpose
@@ -210,14 +213,14 @@ Do not restart completed checks without a regression or a material reason. Do no
 | Item | Status |
 |---|---|
 | Production baseline | `main` remains the production branch; V2 changes are isolated |
-| V2 development branch | Active; current baseline includes PR #38 (`9903caf`) |
+| V2 development branch | Retired as active workstream; 5 commits behind main at checkpoint |
 | PR #33 — positioning / information architecture | MERGED into `v2-development`; merge commit `1bbbb642` |
 | PR #34 — homepage / primary navigation | MERGED into the PR #33 feature chain and included in the V2 baseline |
 | PR #35 — engineering portfolio / bilingual case studies | MERGED into `v2-development`; merge commit `7eb9281` |
 | PR #36 — Services & Consulting | MERGED into `v2-development`; merge commit `088ac884` |
 | PR #37 — technical authority / editorial content | MERGED into `v2-development`; merge commit `5e90019` |
 | PR #38 — credibility, SEO and conversion | MERGED into `v2-development`; merge commit `9903caf` |
-| PR #39 — final V2 verification / production-promotion candidate | IN PROGRESS on `release/v2-final-verification`; targets `main`; merge not authorized |
+| PR #39 — final V2 verification / production-promotion candidate | MERGED into `main` on 7 December 2026; merge commit `baa1c491` |
 | Production changes | None authorized by V2 development |
 | Final promotion to `main` | Not authorized; requires final acceptance and explicit user approval |
 
@@ -244,4 +247,4 @@ Do not restart completed checks without a regression or a material reason. Do no
 - Manual preview: owner reports the local server and website display are OK. No claim is made for an exhaustive viewport, assistive-technology, social-crawler or Search Console test.
 - Residual external checks: confirm Plausible goals in its dashboard; validate social preview with external crawlers; review Search Console indexing after publication.
 
-**Production safeguard:** PR #39 is a review candidate only. Do not merge it into `main` until CI and final review pass and the user explicitly authorizes the promotion.
+**Closure note (8 December 2026):** PR #39 was merged into `main` (merge commit `baa1c491ffd4e98cec84113b33f02bb3f79b1208`). This V2 roadmap is retained as historical execution record and is no longer the active plan. The former `v2-development` branch is 5 commits behind `main`; do not use it as the base for new work. The visual redesign is governed by `docs/ROADMAP_VISUAL_REDESIGN.md`.
