@@ -56,3 +56,36 @@ jobs:
 
           print(f"PASS: Plausible tracker checks on all {len(files)} pages")
           PY
+
+      - name: Verify legacy offer redirect destinations
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          checks = {
+              "index.html": 'id="servizi"',
+              "en/index.html": 'id="services"',
+          }
+          routes = {
+              "offerte/ai-digital-clarity.html": ("../#servizi", "https://marcofabroni.com/#servizi"),
+              "offerte/ai-workflow-sprint.html": ("../#servizi", "https://marcofabroni.com/#servizi"),
+              "offerte/workflow-assessment.html": ("../#servizi", "https://marcofabroni.com/#servizi"),
+              "en/offers/ai-digital-clarity.html": ("../../en/#services", "https://marcofabroni.com/en/#services"),
+              "en/offers/ai-workflow-sprint.html": ("../../en/#services", "https://marcofabroni.com/en/#services"),
+              "en/offers/workflow-assessment.html": ("../../en/#services", "https://marcofabroni.com/en/#services"),
+          }
+          errors = []
+          for name, target in checks.items():
+              if target not in Path(name).read_text(encoding="utf-8"):
+                  errors.append(f"{name}: destination section missing")
+          for name, (target, canonical) in routes.items():
+              content = Path(name).read_text(encoding="utf-8")
+              if content.count(target) != 3:
+                  errors.append(f"{name}: redirect, fallback link and refresh must use {target}")
+              if f'href="{canonical}"' not in content:
+                  errors.append(f"{name}: canonical destination must be {canonical}")
+          if errors:
+              print("\\n".join(errors))
+              raise SystemExit(1)
+          print("PASS: all six legacy offer routes target existing service sections")
+          PY
