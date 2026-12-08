@@ -35,13 +35,16 @@ SECURITY / LIMITATIONS
 - The static website does not process payments, create bookings or send email server-side.
 
 PROJECT CHECKPOINT — 8 DECEMBER 2026
-- Current production/source baseline: main at merge commit baa1c491 (PR #39, Final V2 Verification & Production Candidate, merged 7 December 2026).
-- PRs #33–#39 are complete; the V2 implementation/release roadmap is closed and superseded by docs/ROADMAP_VISUAL_REDESIGN.md.
-- The former v2-development branch is not the active base for new work; GitHub comparison shows it is 5 commits behind main.
-- The old feature/visual-redesign branch is stale (70 commits behind main) and is not an approved implementation base. Do not continue or merge it.
-- New visual direction: distinctive, experimental engineering portfolio; strong typography, deliberate contrast, editorial/project storytelling and restrained purposeful motion. The existing V2 content and bilingual information architecture remain the content baseline unless the new roadmap approves a specific change.
-- Free-first design workflow: Penpot Cloud Free for visual design/prototyping and VS Code for production implementation. No paid subscription or framework migration is approved.
+- Current source baseline: main at PR #40 merge commit 21295a94242a433e2a035e030c1099d4eaf712c1.
+- PRs #33–#40 are complete. The V2 implementation/release roadmap is closed; the active redesign plan is docs/ROADMAP_VISUAL_REDESIGN.md.
+- The former v2-development branch and old feature/visual-redesign branch are stale and are not approved implementation bases. Start all new work from the latest main.
+- The redesign must deliver all three interaction pillars: (1) cinematic hero animation with progressive typography, entrance motion and dynamic backgrounds; (2) scroll storytelling with transforming sections, overlapping project narratives and parallax; (3) interactive effects including particles, 3D elements, mouse-responsive visuals and interactive system visualisations.
+- These three pillars are mandatory capabilities of the resulting website. They are not three alternative directions: every visual proposal must explain how all three are integrated coherently.
+- The design workflow is code-first and assistant-led. No Penpot, Figma or other design-tool operation is required from the user. The three alternatives will be implemented as separate, runnable HTML/CSS/JavaScript preview pages, not static mockups or importable design files.
+- Work sequence: inspect the current site and architecture; research visual references; define three distinct visual directions; build three functional previews; obtain the user's direction choice; implement the selected direction in the repository; verify browser rendering, responsive behavior, accessibility, performance and animation behavior.
+- Keep the existing bilingual content and information architecture as the baseline unless a specific approved design decision requires a change.
+- Preserve the static GitHub Pages deployment, email-only contact, privacy/legal behavior, analytics, domain/DNS and publishing configuration. No backend, checkout, booking or contact-form work is authorized.
+- Keep the existing HTML/CSS/JavaScript architecture unless a demonstrated requirement justifies a narrowly scoped technical change. Additional animation/3D libraries may be evaluated only when needed; document their performance, accessibility, maintenance and bundle-size trade-offs before adoption.
 - All work starts from a dedicated branch based on current main and is delivered through PR. Do not edit main directly.
-- Production publishing, domain/DNS, GitHub Pages settings, privacy/legal behavior, analytics and contact architecture remain protected from this redesign unless separately approved.
-- The new roadmap is a planning checkpoint, not evidence that the redesign has been implemented or visually validated.
-
+- The previous SVG proposal files were rejected and are not design references or approved implementation material.
+- This checkpoint records the approved workflow and requirements; it does not claim that research, previews, animations or production implementation have been completed.
