@@ -85,7 +85,7 @@ jobs:
               if f'href="{canonical}"' not in content:
                   errors.append(f"{name}: canonical destination must be {canonical}")
           if errors:
-              print("\\n".join(errors))
+              print(" | ".join(errors))
               raise SystemExit(1)
           print("PASS: all six legacy offer routes target existing service sections")
           PY
