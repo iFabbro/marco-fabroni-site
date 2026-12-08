@@ -34,16 +34,14 @@ SECURITY / LIMITATIONS
 - Do not add secrets, credentials or API keys to frontend files or commit them to Git.
 - The static website does not process payments, create bookings or send email server-side.
 
-V2 DEVELOPMENT STATUS
-- Development branch: v2-development
-- Current V2 baseline: PR #38 merged on 7 December 2026 (merge commit 9903caf).
-- PR #33 — positioning and information architecture: merged into v2-development (merge commit 1bbbb642).
-- PR #34 — homepage and primary navigation: merged into the PR #33 feature chain and included in v2-development.
-- PR #35 — bilingual engineering case-study details: merged into v2-development (merge commit 7eb9281).
-- PR #36 — Services & Consulting: merged into v2-development (merge commit 088ac884).
-- PR #37 — Technical authority and editorial content: merged into v2-development (merge commit 5e90019). Adds a bilingual technical note on verifying AI-generated code.
-- PR #38 — Credibility, SEO and conversion: merged into v2-development (merge commit 9903caf).
-- PR #39 — Final V2 verification and production-promotion candidate: prepared from release/v2-final-verification to main; merge remains unauthorized pending explicit approval.
-- Production branch main remains unchanged until the PR #39 review is complete and the user explicitly authorizes its merge. The local preview was manually reviewed by the owner; detailed viewport coverage is not recorded.
-- Portfolio Aegis must not be presented as FIFO-validated until controlled verification is complete.
+PROJECT CHECKPOINT — 8 DECEMBER 2026
+- Current production/source baseline: main at merge commit baa1c491 (PR #39, Final V2 Verification & Production Candidate, merged 7 December 2026).
+- PRs #33–#39 are complete; the V2 implementation/release roadmap is closed and superseded by docs/ROADMAP_VISUAL_REDESIGN.md.
+- The former v2-development branch is not the active base for new work; GitHub comparison shows it is 5 commits behind main.
+- The old feature/visual-redesign branch is stale (70 commits behind main) and is not an approved implementation base. Do not continue or merge it.
+- New visual direction: distinctive, experimental engineering portfolio; strong typography, deliberate contrast, editorial/project storytelling and restrained purposeful motion. The existing V2 content and bilingual information architecture remain the content baseline unless the new roadmap approves a specific change.
+- Free-first design workflow: Penpot Cloud Free for visual design/prototyping and VS Code for production implementation. No paid subscription or framework migration is approved.
+- All work starts from a dedicated branch based on current main and is delivered through PR. Do not edit main directly.
+- Production publishing, domain/DNS, GitHub Pages settings, privacy/legal behavior, analytics and contact architecture remain protected from this redesign unless separately approved.
+- The new roadmap is a planning checkpoint, not evidence that the redesign has been implemented or visually validated.
 
