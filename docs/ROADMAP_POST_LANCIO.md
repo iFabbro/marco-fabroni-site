@@ -1,7 +1,7 @@
 # Roadmap post-lancio — marcofabroni.com
 
 **Repository:** iFabbro/marco-fabroni-site  
-**Aggiornata:** 6 dicembre 2026  
+**Aggiornata:** 8 dicembre 2026  
 **Baseline:** main dopo PR #20  
 **Stato:** portfolio statico bilingue pubblicato tramite GitHub Pages; contatto esclusivamente email.
 
@@ -9,8 +9,9 @@
 
 Mantenere il sito accurato, accessibile, veloce e facile da manutenere, senza introdurre modifiche non necessarie.
 
-- Conservare l'identità grafica e l'architettura HTML/CSS/JavaScript.
-- Il redesign grafico resta in pausa; feature/visual-redesign è separato e fuori dal lavoro attivo.
+- La manutenzione ordinaria resta limitata a difetti riproducibili, accessibilità, contenuti e verifiche esterne.
+- Il precedente redesign `feature/visual-redesign` è superato e non va ripreso: è 70 commit indietro rispetto a `main`.
+- Il nuovo redesign è gestito esclusivamente da `docs/ROADMAP_VISUAL_REDESIGN.md`; questa roadmap post-lancio non ne duplica le fasi.
 - Nessuna modifica diretta a main: ogni intervento passa da branch dedicato e Pull Request.
 - Non riattivare pagamenti, checkout, prenotazioni, offerte commerciali, moduli o backend di invio email.
 - Il contatto del sito è un collegamento mailto diretto a fabronimarco@gmail.com.
@@ -63,7 +64,7 @@ I punteggi Lighthouse sono risultati di test automatici eseguiti il 6 dicembre 2
 
 ## 4. Prossime attività
 
-### A. Verifica manuale accessibilità — prossima attività
+### A. Verifica manuale accessibilità — backlog manutentivo
 **Priorità:** media  
 **Stato:** da eseguire; nessuna modifica al codice autorizzata in assenza di finding.
 
@@ -90,13 +91,15 @@ Mantenere README e documentazione coerenti con GitHub Pages, contatto mailto, de
 
 ## 5. Fuori piano
 
+Il redesign grafico non è più escluso: è stato separato in `docs/ROADMAP_VISUAL_REDESIGN.md` e deve seguire quella roadmap. Non riprendere il vecchio branch.
+
 Non riaprire senza regressione dimostrata:
 - SEO di base, canonical, hreflang, Open Graph, JSON-LD, sitemap e robots;
 - analytics Plausible già configurato;
 - favicon e case study/gallerie già integrate.
 
 Fuori scope:
-- redesign, nuova veste grafica o migrazione framework;
+- migrazione framework o redesign non conforme alla roadmap visuale approvata;
 - pagamenti, checkout, prenotazioni, offerte o nuovi servizi commerciali;
 - reintroduzione di form o backend email;
 - metriche commerciali o risultati non misurati;
@@ -113,3 +116,8 @@ Per ogni attività:
 6. aggiornare questa roadmap dopo il merge con numero PR, commit, verifiche e rischi residui.
 
 La produzione resta su main e nessuna PR viene integrata senza autorizzazione esplicita dell'utente.
+
+
+## 7. Checkpoint 8 dicembre 2026
+
+La roadmap V2.0 è stata chiusa dopo il merge della PR #39 in `main` (merge commit `baa1c491`). Il successivo cambio di direzione grafica è un nuovo workstream, free-first, documentato in `docs/ROADMAP_VISUAL_REDESIGN.md`. La roadmap post-lancio resta valida per manutenzione e verifiche ordinarie non assorbite dal redesign.
