@@ -58,7 +58,12 @@ PROJECT CHECKPOINT — 8 DECEMBER 2026
 - Do not change production publishing settings, domain/DNS, secrets, analytics configuration, legal behavior or contact architecture without separate explicit approval.
 - A PR is not permission to publish: obtain explicit user authorization before merging production changes.
 
+ACCESSIBILITY / RESPONSIVE CHECKPOINT — 8 DECEMBER 2026
+- Manual checks were performed by the site owner and reported as passed; this is owner-reported evidence, not an independent browser or assistive-technology test by the assistant.
+- Keyboard navigation with TAB: PASS; no issues reported.
+- Focus order/visibility, mobile navigation/content, 200%/400% zoom and essential screen-reader checks: PASS as reported by the owner.
+- No reproducible issue was reported; no code change is proposed by this checkpoint.
+
 NEXT APPROVED WORK
-1. Perform the pending manual accessibility and responsive checks listed in docs/ROADMAP_POST_LANCIO.md. Record concrete findings; do not change code before a reproducible issue is established.
-2. Recheck Google Search Console after Google's next sitemap fetch. Do not modify sitemap or robots.txt without a reproducible error.
-3. Make later performance, content, SEO or maintenance changes only when supported by measurements or new evidence.
+1. Recheck Google Search Console after Google's next sitemap fetch. Review sitemap status, Last read and discovered URLs; do not modify sitemap.xml or robots.txt without a reproducible technical error.
+2. Make later performance, content, SEO or maintenance changes only when supported by measurements or new evidence.
