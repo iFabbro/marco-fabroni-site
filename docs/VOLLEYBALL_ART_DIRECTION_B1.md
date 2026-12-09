@@ -9,7 +9,7 @@
 
 Definire il linguaggio visivo della futura esperienza prima di costruire il modello 3D e la simulazione fisica. La scena deve sembrare un oggetto digitale editoriale e tecnico, non una mappa turistica, una dashboard GIS o un videogioco.
 
-La gerarchia è netta: **la pallina blu/gialla è il soggetto; l'Italia è il supporto geografico tridimensionale; luce e dettagli topografici rendono leggibile il contatto.**
+La gerarchia è netta: **il pallone classico bianco è il soggetto; l'Italia è il supporto geografico tridimensionale; luce e dettagli topografici rendono leggibile il contatto.**
 
 ## 2. Direzione scelta: topographic instrument / graphite studio
 
@@ -36,7 +36,7 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 | Text | `#eef1eb` | Etichette essenziali |
 | Muted | `#a0aaa4` | Informazioni secondarie |
 | Acid green | `#c7ef76` | Accento tecnico, contour selettivi e segnali |
-| Volleyball blue/yellow | `#0757a6` + `#f4d21f` (proposta) | Pallina, protagonista cromatico dominante |
+| Classic volleyball white | `#f0f0e9` + cuciture `#747c78` (proposta) | Pallone, soggetto principale |
 
 **Materiale mappa**
 - Base graphite/minerale con roughness alta e riflessi ampi, non plastica lucida.
@@ -46,8 +46,8 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 - Nessun effetto neon permanente, glow diffuso o texture fotografica.
 
 **Materiale pallina**
-- Riferimento visivo: livrea classica bianca bianco, in particolare la grafica curva dei pannelli, le giunzioni e la superficie double-dimple.
-- Guscio prevalentemente giallo attraversato da cuciture grigio chiaro e asimmetriche; evitare bande generiche equidistanti o un semplice schema cromatico.
+- Riferimento visivo: pallone da pallavolo classico bianco, con pannelli sferici leggibili, cuciture grigio chiaro e superficie leggermente materica.
+- Guscio bianco avorio con pannelli sferici e cuciture grigio chiaro; evitare loghi, scritte, marchi o grafica riconducibile a un modello specifico.
 - Micro-texture discreta e finitura satinata, senza riflessi metallici o effetto plastica lucida.
 - Modello geometrico originale, senza logo, nome Mikasa, scritte o marchi; non dichiararlo replica esatta o certificata.
 
@@ -56,7 +56,7 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 La pallina non è un marker né un cursore. È il protagonista narrativo persistente.
 
 - Dimensione sufficiente a leggere la grafica dei pannelli senza coprire la geografia.
-- Blu e giallo sono i colori dominanti del pallone; nessun altro elemento deve competere per saturazione.
+- Il bianco del pallone deve emergere sul fondo graphite grazie a luce, volume e materiale, non tramite glow artificiale.
 - Nessuna ombra proiettata o di contatto.
 - Nessun testo o badge ancorato permanentemente alla sfera.
 - B2 mantiene il pallone immobile. In B3 il pallone sarà l'unico elemento in movimento: niente rotazione a vuoto, oscillazioni decorative o animazioni di sfondo. L'eventuale rotazione sarà solo conseguenza del moto fisico.
@@ -124,13 +124,13 @@ Nessun asset esterno viene incorporato in B1. Licenze, provenienza e compatibili
 
 1. Direzione **topographic instrument / graphite studio** approvata.
 2. Mappa topografica sospesa, con coste riconoscibili e rilievi selettivi.
-3. pallone bianco ispirato alla grafica livrea classica bianca, senza marchio.
+3. pallone classico bianco con pannelli e cuciture visibili, senza marchio.
 4. Verde acido riservato ai dettagli tecnici e all'impulso d'impatto B4.
 5. Inquadratura assonometrica fissa e gerarchia pallone > geografia > interfaccia.
 6. Scena statica in B2: Italia, camera e pallone immobili; nessuna ombra, rotazione o controllo orbitale.
 7. B3 dedicata esclusivamente alla fisica del pallone in movimento; Italia e camera restano ferme.
 
-**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha aggiornato la scelta cromatica del pallone a bianco. B2 può procedere; il modello e la sua resa restano soggetti a revisione prima di B3.
+**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha scelto il pallone classico bianco. B2 ha fornito il modello statico; B3 introduce soltanto la dinamica del pallone.
 
 ## 11. Vincoli tecnici da mantenere nelle fasi successive
 
