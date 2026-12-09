@@ -59,9 +59,9 @@ Il campo `cities` resta come proiezione ordinata di compatibilità con il render
 
 La stagione 2020–21 è modellata con due tappe distinte: Lagonegro nella prima parte e ritorno a Siena a dicembre 2020. Siena compare quindi due volte nella sequenza, correttamente.
 
-La tappa 2024–25 è mantenuta in `candidate_stops` e non viene renderizzata: Wikipedia indica Azzurra Alessano dal 2024, mentre il roster Volleybox consultato indica Aurispa Lecce. Serve conferma primaria o documentale personale.
+La tappa 2024–25 resta in `candidate_stops` e non viene renderizzata. Nuove fonti contemporanee convergono su Aurispa Links per la Vita Lecce: un resoconto del 3 febbraio 2025 colloca Fabroni nello starting six e il roster stagionale lo include. Le schede partita individuano Tricase come sede delle gare casalinghe. L'indicazione Azzurra Alessano non è corroborata dalle fonti di gara consultate. Prima di modificare `career-route.json` servono conferma dell'atleta e verifica della sede effettiva/coordinate da associare alla tappa.
 
-Per Lube 1997–99 restano due stagioni distinte, ma le categorie non sono risolte: il riepilogo biografico indica una stagione C e una B1, mentre la scheda LegaVolley riporta Lube Banca Marche Treia in A1 nel 1998–99. Il dato non viene corretto per supposizione.
+Per Lube 1997–99 l'affiliazione giovanile è confermata dall'archivio ufficiale Lube, che include Fabroni nella formazione Juniores 1998. Le categorie restano irrisolte: le fonti oscillano tra C, B1 e B2 con denominazioni di squadra diverse. Il roster CEV 1998–99 lo elenca, ma il roster ufficiale della prima squadra Lube non lo include; nessuna di queste evidenze prova una partecipazione effettiva in A1. Non attribuire categorie o presenze senza il CV sportivo originale o documentazione federale.
 
 La matrice aggiornata è [VERIFICA_FONTI_CARRIERA_2026-12-09.md](VERIFICA_FONTI_CARRIERA_2026-12-09.md). Le categorie non verificate restano nulle o esplicitamente marcate come conflittuali. Le coordinate sono ancora approssimate e non certificate rispetto alle sedi effettive dei club.
 
@@ -99,10 +99,11 @@ Non presentare i controlli non eseguiti come superati. Il controllo statico dei 
 ## 6. Prossimi passaggi
 
 1. Aprire il prototipo localmente e controllare il nuovo tracciato, in particolare la doppia tappa Siena 2020–21 e la sede Aci Castello.
-2. Confermare con fonti primarie o CV personale l'affiliazione 2024–25 e le categorie Lube 1997–99.
-3. Verificare coordinate rispetto alle sedi effettive dei club.
-4. Solo dopo l'approvazione dei dati, progettare l'associazione informativa club/stagioni/categorie senza introdurre clutter visivo.
-5. Tenere separata l'eventuale integrazione nel sito pubblico: richiederà approvazione esplicita.
+2. Ottenere conferma dell'atleta per Aurispa Links per la Vita Lecce 2024–25 e stabilire se Tricase è la sede da rappresentare nella tappa.
+3. Verificare le categorie Lube 1997–99 con CV sportivo originale o documenti federali; non inferire presenze in A1 dal roster CEV.
+4. Verificare coordinate puntuali rispetto agli impianti effettivi di ogni club e stagione.
+5. Solo dopo l'approvazione dei dati, progettare l'associazione informativa club/stagioni/categorie senza introdurre clutter visivo.
+6. Tenere separata l'eventuale integrazione nel sito pubblico: richiederà approvazione esplicita.
 
 ## 7. Regole operative
 
