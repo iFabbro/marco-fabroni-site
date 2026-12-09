@@ -1,0 +1,974 @@
+{
+  "schema_version": 2,
+  "status": "provisional",
+  "description": "Career route model with normalized clubs, cities, seasons and chronological stops. Geographic coordinates are approximate city references, not verified venue coordinates. The legacy cities array is a renderer-compatibility projection of route_stops and is not the canonical city catalogue.",
+  "coordinate_order": [
+    "longitude",
+    "latitude"
+  ],
+  "locations": [
+    {
+      "id": "macerata",
+      "name": "Macerata",
+      "coordinates": [
+        13.453,
+        43.3
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "osimo",
+      "name": "Osimo",
+      "coordinates": [
+        13.482,
+        43.486
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "perugia",
+      "name": "Perugia",
+      "coordinates": [
+        12.388,
+        43.112
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "cagliari",
+      "name": "Cagliari",
+      "coordinates": [
+        9.121,
+        39.224
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "gioia-del-colle",
+      "name": "Gioia del Colle",
+      "coordinates": [
+        16.922,
+        40.8
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "castellana-grotte",
+      "name": "Castellana Grotte",
+      "coordinates": [
+        17.165,
+        40.886
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "pineto",
+      "name": "Pineto",
+      "coordinates": [
+        14.067,
+        42.61
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "latina",
+      "name": "Latina",
+      "coordinates": [
+        12.903,
+        41.467
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "modena",
+      "name": "Modena",
+      "coordinates": [
+        10.925,
+        44.647
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "segrate",
+      "name": "Segrate",
+      "coordinates": [
+        9.294,
+        45.493
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "corigliano-calabro",
+      "name": "Corigliano Calabro",
+      "coordinates": [
+        16.522,
+        39.596
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "coordinates": [
+        13.617,
+        41.718
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "siena",
+      "name": "Siena",
+      "coordinates": [
+        11.33,
+        43.318
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "reggio-emilia",
+      "name": "Reggio Emilia",
+      "coordinates": [
+        10.63,
+        44.698
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "lagonegro",
+      "name": "Lagonegro",
+      "coordinates": [
+        15.762,
+        40.128
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "porto-viro",
+      "name": "Porto Viro",
+      "coordinates": [
+        12.219,
+        45.025
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "aci-castello",
+      "name": "Aci Castello",
+      "coordinates": [
+        15.145,
+        37.554
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "sarroch",
+      "name": "Sarroch",
+      "coordinates": [
+        8.924,
+        39.067
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "alessano",
+      "name": "Alessano",
+      "coordinates": [
+        18.331,
+        39.888
+      ],
+      "coordinate_status": "approximate"
+    },
+    {
+      "id": "tricase",
+      "name": "Tricase",
+      "coordinates": [
+        18.35421,
+        39.93018
+      ],
+      "coordinate_status": "approximate_city_reference"
+    }
+  ],
+  "clubs": [
+    {
+      "id": "lube-macerata",
+      "name": "Lube Macerata",
+      "aliases": [
+        "Lube",
+        "Lube Banca Marche Treia"
+      ],
+      "city_id": "macerata",
+      "status": "documented_with_category_discrepancy"
+    },
+    {
+      "id": "libertas-osimo",
+      "name": "Libertas Osimo",
+      "aliases": [
+        "Volley Osimo"
+      ],
+      "city_id": "osimo",
+      "status": "documented"
+    },
+    {
+      "id": "perugia",
+      "name": "Pet Company Perugia",
+      "aliases": [
+        "Perugia"
+      ],
+      "city_id": "perugia",
+      "status": "documented"
+    },
+    {
+      "id": "cagliari",
+      "name": "Terra Sarda Cagliari",
+      "aliases": [
+        "Cagliari"
+      ],
+      "city_id": "cagliari",
+      "status": "documented"
+    },
+    {
+      "id": "gioia-del-colle",
+      "name": "AS Capurso Gioia del Colle",
+      "aliases": [
+        "Capurso Gioia",
+        "Gioia del Colle"
+      ],
+      "city_id": "gioia-del-colle",
+      "status": "documented"
+    },
+    {
+      "id": "materdomini",
+      "name": "Materdomini Volley",
+      "aliases": [
+        "Materdomini V. Castellana Grotte",
+        "Materdomini"
+      ],
+      "city_id": "castellana-grotte",
+      "status": "documented"
+    },
+    {
+      "id": "pineto",
+      "name": "Framasil / Pallavolo Pineto",
+      "aliases": [
+        "Framasil Cucine Pineto",
+        "Framasil Pineto",
+        "Pallavolo Pineto"
+      ],
+      "city_id": "pineto",
+      "status": "documented"
+    },
+    {
+      "id": "latina",
+      "name": "Andreoli Latina",
+      "aliases": [
+        "Top Volley Latina"
+      ],
+      "city_id": "latina",
+      "status": "documented"
+    },
+    {
+      "id": "modena",
+      "name": "Modena Volley",
+      "aliases": [
+        "Modena"
+      ],
+      "city_id": "modena",
+      "status": "documented"
+    },
+    {
+      "id": "segrate",
+      "name": "Volley Segrate",
+      "aliases": [
+        "Segrate"
+      ],
+      "city_id": "segrate",
+      "status": "secondary_source"
+    },
+    {
+      "id": "corigliano",
+      "name": "Corigliano Volley",
+      "aliases": [
+        "Corigliano"
+      ],
+      "city_id": "corigliano-calabro",
+      "status": "secondary_source"
+    },
+    {
+      "id": "argos-sora",
+      "name": "Argos Volley",
+      "aliases": [
+        "Argos",
+        "Sora"
+      ],
+      "city_id": "sora",
+      "status": "documented"
+    },
+    {
+      "id": "emma-villas-siena",
+      "name": "Emma Villas Siena",
+      "aliases": [
+        "Emma Villas"
+      ],
+      "city_id": "siena",
+      "status": "documented"
+    },
+    {
+      "id": "volley-tricolore",
+      "name": "Volley Tricolore Reggio Emilia",
+      "aliases": [
+        "Tricolore"
+      ],
+      "city_id": "reggio-emilia",
+      "status": "documented"
+    },
+    {
+      "id": "new-mater",
+      "name": "BCC / New Mater Castellana Grotte",
+      "aliases": [
+        "BCC Castellana Grotte",
+        "New Mater"
+      ],
+      "city_id": "castellana-grotte",
+      "status": "documented"
+    },
+    {
+      "id": "lagonegro",
+      "name": "Rinascita Lagonegro",
+      "aliases": [
+        "Lagonegro"
+      ],
+      "city_id": "lagonegro",
+      "status": "documented"
+    },
+    {
+      "id": "porto-viro",
+      "name": "Delta Volley Porto Viro",
+      "aliases": [
+        "Porto Viro"
+      ],
+      "city_id": "porto-viro",
+      "status": "documented"
+    },
+    {
+      "id": "saturnia",
+      "name": "Saturnia / Farmitalia Catania",
+      "aliases": [
+        "Saturnia Acicastello",
+        "Farmitalia Catania"
+      ],
+      "city_id": "aci-castello",
+      "status": "documented"
+    },
+    {
+      "id": "sarroch",
+      "name": "Sarlux Sarroch",
+      "aliases": [
+        "Sarroch"
+      ],
+      "city_id": "sarroch",
+      "status": "documented"
+    },
+    {
+      "id": "azzurra-alessano",
+      "name": "Aurispa Alessano",
+      "aliases": [
+        "Pallavolo Azzurra Aurispa Alessano",
+        "Aurispa Links per la Vita Lecce"
+      ],
+      "city_id": "alessano",
+      "status": "user_confirmed_affiliation"
+    }
+  ],
+  "seasons": [
+    {
+      "id": "1997-1998",
+      "label": "1997–98",
+      "level": "Serie C secondo la ricostruzione biografica secondaria",
+      "status": "category_discrepancy"
+    },
+    {
+      "id": "1998-1999",
+      "label": "1998–99",
+      "level": "da verificare: scheda LegaVolley riporta Lube Banca Marche Treia in A1, mentre il riepilogo biografico parla di un campionato giovanile in B1",
+      "status": "category_discrepancy"
+    },
+    {
+      "id": "1999-2000",
+      "label": "1999–2000",
+      "level": "B1",
+      "status": "documented"
+    },
+    {
+      "id": "2000-2001",
+      "label": "2000–01",
+      "level": "B1",
+      "status": "documented"
+    },
+    {
+      "id": "2001-2002",
+      "label": "2001–02",
+      "level": "A2",
+      "status": "documented"
+    },
+    {
+      "id": "2002-2003",
+      "label": "2002–03",
+      "level": "A1",
+      "status": "documented"
+    },
+    {
+      "id": "2003-2004",
+      "label": "2003–04",
+      "level": "A2",
+      "status": "documented"
+    },
+    {
+      "id": "2004-2005",
+      "label": "2004–05",
+      "level": "A2",
+      "status": "documented"
+    },
+    {
+      "id": "2005-2006",
+      "label": "2005–06",
+      "level": "A2",
+      "status": "documented"
+    },
+    {
+      "id": "2006-2007",
+      "label": "2006–07",
+      "level": "A2",
+      "status": "documented"
+    },
+    {
+      "id": "2007-2008",
+      "label": "2007–08",
+      "level": "A2",
+      "status": "documented"
+    },
+    {
+      "id": "2008-2009",
+      "label": "2008–09",
+      "level": "A1",
+      "status": "documented"
+    },
+    {
+      "id": "2009-2010",
+      "label": "2009–10",
+      "level": "A1",
+      "status": "documented"
+    },
+    {
+      "id": "2010-2011",
+      "label": "2010–11",
+      "level": null,
+      "status": "club_documented_level_not_recorded_here"
+    },
+    {
+      "id": "2011-2012",
+      "label": "2011–12",
+      "level": null,
+      "status": "secondary_source"
+    },
+    {
+      "id": "2012-2013",
+      "label": "2012–13",
+      "level": null,
+      "status": "secondary_source"
+    },
+    {
+      "id": "2013-2014",
+      "label": "2013–14",
+      "level": null,
+      "status": "secondary_source"
+    },
+    {
+      "id": "2014-2015",
+      "label": "2014–15",
+      "level": null,
+      "status": "club_documented"
+    },
+    {
+      "id": "2015-2016",
+      "label": "2015–16",
+      "level": null,
+      "status": "promotion_documented"
+    },
+    {
+      "id": "2016-2017",
+      "label": "2016–17",
+      "level": "A2",
+      "status": "cup_result_documented"
+    },
+    {
+      "id": "2017-2018",
+      "label": "2017–18",
+      "level": "A2; promozione in Superlega",
+      "status": "documented"
+    },
+    {
+      "id": "2018-2019",
+      "label": "2018–19",
+      "level": "A2",
+      "status": "club_documented"
+    },
+    {
+      "id": "2019-2020",
+      "label": "2019–20",
+      "level": "A2",
+      "status": "club_documented"
+    },
+    {
+      "id": "2020-2021",
+      "label": "2020–21",
+      "level": "A2",
+      "status": "two_club_stints_documented"
+    },
+    {
+      "id": "2021-2022",
+      "label": "2021–22",
+      "level": "A2",
+      "status": "club_documented"
+    },
+    {
+      "id": "2022-2023",
+      "label": "2022–23",
+      "level": "A3; promozione in A2",
+      "status": "documented"
+    },
+    {
+      "id": "2023-2024",
+      "label": "2023–24",
+      "level": "A3",
+      "status": "roster_and_match_record_documented"
+    },
+    {
+      "id": "2024-2025",
+      "label": "2024–25",
+      "level": null,
+      "status": "user_confirmed_club_and_home_venue"
+    }
+  ],
+  "route_stops": [
+    {
+      "id": "stop-01",
+      "order": 1,
+      "club_id": "lube-macerata",
+      "city_id": "macerata",
+      "season_ids": [
+        "1997-1998",
+        "1998-1999"
+      ],
+      "status": "provisional",
+      "note": "Due stagioni attribuite alla Lube; categoria 1998–99 in conflitto tra scheda LegaVolley e riepilogo biografico."
+    },
+    {
+      "id": "stop-02",
+      "order": 2,
+      "club_id": "libertas-osimo",
+      "city_id": "osimo",
+      "season_ids": [
+        "1999-2000",
+        "2000-2001"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-03",
+      "order": 3,
+      "club_id": "perugia",
+      "city_id": "perugia",
+      "season_ids": [
+        "2001-2002",
+        "2002-2003"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-04",
+      "order": 4,
+      "club_id": "cagliari",
+      "city_id": "cagliari",
+      "season_ids": [
+        "2003-2004",
+        "2004-2005"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-05",
+      "order": 5,
+      "club_id": "gioia-del-colle",
+      "city_id": "gioia-del-colle",
+      "season_ids": [
+        "2005-2006"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-06",
+      "order": 6,
+      "club_id": "materdomini",
+      "city_id": "castellana-grotte",
+      "season_ids": [
+        "2006-2007"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-07",
+      "order": 7,
+      "club_id": "pineto",
+      "city_id": "pineto",
+      "season_ids": [
+        "2007-2008",
+        "2008-2009"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-08",
+      "order": 8,
+      "club_id": "latina",
+      "city_id": "latina",
+      "season_ids": [
+        "2009-2010"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-09",
+      "order": 9,
+      "club_id": "modena",
+      "city_id": "modena",
+      "season_ids": [
+        "2010-2011"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-10",
+      "order": 10,
+      "club_id": "segrate",
+      "city_id": "segrate",
+      "season_ids": [
+        "2011-2012"
+      ],
+      "status": "secondary_source"
+    },
+    {
+      "id": "stop-11",
+      "order": 11,
+      "club_id": "corigliano",
+      "city_id": "corigliano-calabro",
+      "season_ids": [
+        "2012-2013",
+        "2013-2014"
+      ],
+      "status": "secondary_source"
+    },
+    {
+      "id": "stop-12",
+      "order": 12,
+      "club_id": "argos-sora",
+      "city_id": "sora",
+      "season_ids": [
+        "2014-2015",
+        "2015-2016"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-13",
+      "order": 13,
+      "club_id": "emma-villas-siena",
+      "city_id": "siena",
+      "season_ids": [
+        "2016-2017",
+        "2017-2018"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-14",
+      "order": 14,
+      "club_id": "volley-tricolore",
+      "city_id": "reggio-emilia",
+      "season_ids": [
+        "2018-2019"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-15",
+      "order": 15,
+      "club_id": "new-mater",
+      "city_id": "castellana-grotte",
+      "season_ids": [
+        "2019-2020"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-16",
+      "order": 16,
+      "club_id": "lagonegro",
+      "city_id": "lagonegro",
+      "season_ids": [
+        "2020-2021"
+      ],
+      "status": "documented",
+      "phase": "prima parte della stagione"
+    },
+    {
+      "id": "stop-17",
+      "order": 17,
+      "club_id": "emma-villas-siena",
+      "city_id": "siena",
+      "season_ids": [
+        "2020-2021"
+      ],
+      "status": "documented",
+      "phase": "ritorno a dicembre 2020"
+    },
+    {
+      "id": "stop-18",
+      "order": 18,
+      "club_id": "porto-viro",
+      "city_id": "porto-viro",
+      "season_ids": [
+        "2021-2022"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-19",
+      "order": 19,
+      "club_id": "saturnia",
+      "city_id": "aci-castello",
+      "season_ids": [
+        "2022-2023"
+      ],
+      "status": "documented",
+      "note": "Il club usa anche la denominazione Farmitalia Catania; la città di riferimento della tappa è Aci Castello."
+    },
+    {
+      "id": "stop-20",
+      "order": 20,
+      "club_id": "sarroch",
+      "city_id": "sarroch",
+      "season_ids": [
+        "2023-2024"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "stop-21",
+      "order": 21,
+      "club_id": "azzurra-alessano",
+      "city_id": "tricase",
+      "season_ids": [
+        "2024-2025"
+      ],
+      "status": "user_confirmed",
+      "note": "Affiliazione confermata direttamente dall'atleta come Aurispa Alessano. Tricase rappresenta la sede delle partite casalinghe; la sede societaria/denominazione del club resta distinta."
+    }
+  ],
+  "candidate_stops": [],
+  "cities": [
+    {
+      "id": "macerata",
+      "name": "Macerata",
+      "order": 1,
+      "coordinates": [
+        13.453,
+        43.3
+      ]
+    },
+    {
+      "id": "osimo",
+      "name": "Osimo",
+      "order": 2,
+      "coordinates": [
+        13.482,
+        43.486
+      ]
+    },
+    {
+      "id": "perugia",
+      "name": "Perugia",
+      "order": 3,
+      "coordinates": [
+        12.388,
+        43.112
+      ]
+    },
+    {
+      "id": "cagliari",
+      "name": "Cagliari",
+      "order": 4,
+      "coordinates": [
+        9.121,
+        39.224
+      ]
+    },
+    {
+      "id": "gioia-del-colle",
+      "name": "Gioia del Colle",
+      "order": 5,
+      "coordinates": [
+        16.922,
+        40.8
+      ]
+    },
+    {
+      "id": "castellana-grotte",
+      "name": "Castellana Grotte",
+      "order": 6,
+      "coordinates": [
+        17.165,
+        40.886
+      ]
+    },
+    {
+      "id": "pineto",
+      "name": "Pineto",
+      "order": 7,
+      "coordinates": [
+        14.067,
+        42.61
+      ]
+    },
+    {
+      "id": "latina",
+      "name": "Latina",
+      "order": 8,
+      "coordinates": [
+        12.903,
+        41.467
+      ]
+    },
+    {
+      "id": "modena",
+      "name": "Modena",
+      "order": 9,
+      "coordinates": [
+        10.925,
+        44.647
+      ]
+    },
+    {
+      "id": "segrate",
+      "name": "Segrate",
+      "order": 10,
+      "coordinates": [
+        9.294,
+        45.493
+      ]
+    },
+    {
+      "id": "corigliano-calabro",
+      "name": "Corigliano Calabro",
+      "order": 11,
+      "coordinates": [
+        16.522,
+        39.596
+      ]
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "order": 12,
+      "coordinates": [
+        13.617,
+        41.718
+      ]
+    },
+    {
+      "id": "siena",
+      "name": "Siena",
+      "order": 13,
+      "coordinates": [
+        11.33,
+        43.318
+      ]
+    },
+    {
+      "id": "reggio-emilia",
+      "name": "Reggio Emilia",
+      "order": 14,
+      "coordinates": [
+        10.63,
+        44.698
+      ]
+    },
+    {
+      "id": "castellana-grotte-return",
+      "name": "Castellana Grotte",
+      "order": 15,
+      "coordinates": [
+        17.165,
+        40.886
+      ]
+    },
+    {
+      "id": "lagonegro",
+      "name": "Lagonegro",
+      "order": 16,
+      "coordinates": [
+        15.762,
+        40.128
+      ]
+    },
+    {
+      "id": "siena-return",
+      "name": "Siena",
+      "order": 17,
+      "coordinates": [
+        11.33,
+        43.318
+      ]
+    },
+    {
+      "id": "porto-viro",
+      "name": "Porto Viro",
+      "order": 18,
+      "coordinates": [
+        12.219,
+        45.025
+      ]
+    },
+    {
+      "id": "aci-castello",
+      "name": "Aci Castello",
+      "order": 19,
+      "coordinates": [
+        15.145,
+        37.554
+      ]
+    },
+    {
+      "id": "sarroch",
+      "name": "Sarroch",
+      "order": 20,
+      "coordinates": [
+        8.924,
+        39.067
+      ]
+    },
+    {
+      "id": "tricase",
+      "name": "Tricase",
+      "order": 21,
+      "coordinates": [
+        18.35421,
+        39.93018
+      ]
+    }
+  ],
+  "renderer_compatibility": {
+    "cities_array_role": "Ordered polyline vertices only; each item corresponds to a route stop and may repeat a physical city when the career returns there.",
+    "canonical_city_records": "locations",
+    "chronology_and_club_links": "route_stops"
+  }
+}
