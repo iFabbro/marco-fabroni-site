@@ -130,7 +130,7 @@ Nessun asset esterno viene incorporato in B1. Licenze, provenienza e compatibili
 6. Scena statica in B2: Italia, camera e pallone immobili; nessuna ombra, rotazione o controllo orbitale.
 7. B3 dedicata esclusivamente alla fisica del pallone in movimento; Italia e camera restano ferme.
 
-**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha scelto il pallone classico bianco. B2 può procedere; il modello statico resta soggetto a revisione prima di B3.
+**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha scelto il pallone classico bianco. B2 ha fornito il modello statico; B3 introduce soltanto la dinamica del pallone.
 
 ## 11. Vincoli tecnici da mantenere nelle fasi successive
 
