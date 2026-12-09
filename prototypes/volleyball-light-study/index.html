@@ -39,7 +39,7 @@ try{
  const italyResponse=await fetch(new URL("./italy-natural-earth-50m.json",import.meta.url));
  if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
  const LAND=(await italyResponse.json()).coordinates;
- const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(7.4,8.5,11.8);camera.lookAt(0,.3,0);
+ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,4.8);camera.lookAt(0,.3,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
  scene.add(new THREE.HemisphereLight(0xd7e1d8,0x111718,1.35));
  const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
@@ -94,12 +94,19 @@ try{
  const head=new THREE.Mesh(new THREE.SphereGeometry(.045,20,14),new THREE.MeshBasicMaterial({color:0xf0ffc5}));scene.add(head);
  const headLight=new THREE.PointLight(0xc7ef76,2.4,2.4,2);scene.add(headLight);
 
- // Unlabelled city nodes: the flow briefly brightens each real-world coordinate as it passes.
- const cityMarkers=routePoints.map((point,index)=>{const marker=new THREE.Group();marker.position.copy(point);const core=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),new THREE.MeshBasicMaterial({color:0xe6f5c9}));const glow=new THREE.Mesh(new THREE.SphereGeometry(.12,14,10),new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.08,depthWrite:false,blending:THREE.AdditiveBlending}));marker.add(core,glow);map.add(marker);return {glow,index};});
+ // City anchors are projected onto the actual arc-length path. Each node lights only as the flow head reaches it.
+ const cityMarkers=routePoints.map((anchor,index)=>{
+  let progress=0,best=Infinity;
+  for(let sample=0;sample<=2400;sample++){const u=sample/2400,d=route.getPointAt(u).distanceToSquared(anchor);if(d<best){best=d;progress=u;}}
+  const marker=new THREE.Group();marker.position.copy(route.getPointAt(progress));
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),new THREE.MeshBasicMaterial({color:0xe6f5c9,transparent:true,opacity:.12}));
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(.12,14,10),new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.015,depthWrite:false,blending:THREE.AdditiveBlending}));
+  marker.add(core,glow);map.add(marker);return {core,glow,progress,index};
+ });
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
  const resizeLightScene=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
- const renderLightScene=()=>{const t=route.getPointAt(elapsed);head.position.copy(t);headLight.position.copy(t);filamentMaterials.forEach(material=>material.uniforms.uTime.value=elapsed);haloMaterial.uniforms.uTime.value=elapsed;cityMarkers.forEach(({glow,index})=>{const d=Math.abs(elapsed-index/routePoints.length);const distance=Math.min(d,1-d);const pulse=Math.exp(-Math.pow(distance*routePoints.length,2)/.055);glow.material.opacity=.06+.72*pulse;glow.scale.setScalar(1+.9*pulse);});renderer.render(scene,camera);};
+ const renderLightScene=()=>{const t=route.getPointAt(elapsed);head.position.copy(t);headLight.position.copy(t);filamentMaterials.forEach(material=>material.uniforms.uTime.value=elapsed);haloMaterial.uniforms.uTime.value=elapsed;cityMarkers.forEach(({core,glow,progress})=>{const d=Math.abs(elapsed-progress),distance=Math.min(d,1-d);const pulse=Math.exp(-Math.pow(distance/.009,2));core.material.opacity=.10+.90*pulse;glow.material.opacity=.012+.88*pulse;glow.scale.setScalar(.8+1.9*pulse);});renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
  else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;renderLightScene();};animate();}
