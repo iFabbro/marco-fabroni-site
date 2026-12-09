@@ -80,8 +80,9 @@ try{
  worldPolys.forEach(makeLand);
  // Original blue/yellow volleyball: curved panel patches and recessed-looking seams, no logos.
  const ballGroup=new THREE.Group();scene.add(ballGroup);const radius=.49;
- const ballBase=new THREE.Mesh(new THREE.SphereGeometry(radius,72,56),new THREE.MeshPhysicalMaterial({color:0xf4d21f,roughness:.42,metalness:.015,clearcoat:.28,clearcoatRoughness:.35}));ballBase.castShadow=true;ballGroup.add(ballBase);
- const blueMat=new THREE.MeshPhysicalMaterial({color:0x0757a6,roughness:.38,metalness:.02,clearcoat:.3,clearcoatRoughness:.32,side:THREE.DoubleSide});
+ const dimpleCanvas=document.createElement("canvas");dimpleCanvas.width=256;dimpleCanvas.height=256;const dctx=dimpleCanvas.getContext("2d");dctx.fillStyle="#a0a0a0";dctx.fillRect(0,0,256,256);for(let y=0;y<16;y++)for(let x=0;x<16;x++){const px=x*16+8,py=y*16+8;const grad=dctx.createRadialGradient(px-2,py-2,1,px,py,5.5);grad.addColorStop(0,"#d0d0d0");grad.addColorStop(.55,"#858585");grad.addColorStop(1,"#555555");dctx.fillStyle=grad;dctx.beginPath();dctx.arc(px,py,5.5,0,Math.PI*2);dctx.fill();}const dimpleMap=new THREE.CanvasTexture(dimpleCanvas);dimpleMap.wrapS=dimpleMap.wrapT=THREE.RepeatWrapping;dimpleMap.repeat.set(8,4);
+ const ballBase=new THREE.Mesh(new THREE.SphereGeometry(radius,72,56),new THREE.MeshPhysicalMaterial({color:0xf4d21f,roughness:.48,metalness:.015,clearcoat:.22,clearcoatRoughness:.38,bumpMap:dimpleMap,bumpScale:.012}));ballBase.castShadow=true;ballGroup.add(ballBase);
+ const blueMat=new THREE.MeshPhysicalMaterial({color:0x0757a6,roughness:.43,metalness:.02,clearcoat:.24,clearcoatRoughness:.36,bumpMap:dimpleMap,bumpScale:.012,side:THREE.DoubleSide});
  const seamMat=new THREE.MeshStandardMaterial({color:0x182b3c,roughness:.7,metalness:.05});
  function panel(offset){
   const verts=[],uv=[],idx=[],rows=42,cols=10;
@@ -92,8 +93,8 @@ try{
   ballGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seamPts),120,.008,6,false),seamMat));
  }
  for(let i=0;i<6;i++)panel(i*Math.PI/3);
- // Fine transverse seam arcs subdivide the broad curved panels into a competition-ball panel rhythm.
- for(let k=1;k<=5;k++){const t=-Math.PI/2+k*Math.PI/6,pts=[];for(let i=0;i<=120;i++){const phi=i/120*Math.PI*2;pts.push(new THREE.Vector3((radius+.006)*Math.cos(t)*Math.cos(phi),(radius+.006)*Math.sin(t),(radius+.006)*Math.cos(t)*Math.sin(phi)));}ballGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),140,.006,5,false),seamMat));}
+ // Two transverse seams divide six curved panel lanes into an 18-panel visual layout.
+ for(let k=1;k<=2;k++){const t=-Math.PI/2+k*Math.PI/3,pts=[];for(let i=0;i<=120;i++){const phi=i/120*Math.PI*2;pts.push(new THREE.Vector3((radius+.006)*Math.cos(t)*Math.cos(phi),(radius+.006)*Math.sin(t),(radius+.006)*Math.cos(t)*Math.sin(phi)));}ballGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),140,.006,5,false),seamMat));}
  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.65,48),new THREE.MeshBasicMaterial({color:0x050909,transparent:true,opacity:.28}));shadow.rotation.x=-Math.PI/2;shadow.position.set(.9,.22,.3);scene.add(shadow);
  let paused=reduced,drag=false,lastX=0,lastY=0,targetY=-.15,targetX=0;
  const resize=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};new ResizeObserver(resize).observe(stage);resize();
