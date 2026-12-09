@@ -9,7 +9,7 @@
 
 Definire il linguaggio visivo della futura esperienza prima di costruire il modello 3D e la simulazione fisica. La scena deve sembrare un oggetto digitale editoriale e tecnico, non una mappa turistica, una dashboard GIS o un videogioco.
 
-La gerarchia è netta: **la pallina rossa è il soggetto; l'Italia è il supporto geografico tridimensionale; luce e dettagli topografici rendono leggibile il contatto.**
+La gerarchia è netta: **la pallina blu/gialla è il soggetto; l'Italia è il supporto geografico tridimensionale; luce e dettagli topografici rendono leggibile il contatto.**
 
 ## 2. Direzione scelta: topographic instrument / graphite studio
 
@@ -36,7 +36,7 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 | Text | `#eef1eb` | Etichette essenziali |
 | Muted | `#a0aaa4` | Informazioni secondarie |
 | Acid green | `#c7ef76` | Accento tecnico, contour selettivi e segnali |
-| Volleyball red | `#d93636` (proposta) | Pallina, unico accento caldo dominante |
+| Volleyball blue/yellow | `#0757a6` + `#f4d21f` (proposta) | Pallina, unico accento caldo dominante |
 
 **Materiale mappa**
 - Base graphite/minerale con roughness alta e riflessi ampi, non plastica lucida.
@@ -46,7 +46,7 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 - Nessun effetto neon permanente, glow diffuso o texture fotografica.
 
 **Materiale pallina**
-- Sfera tridimensionale rossa con pannelli e cuciture riconoscibili.
+- Sfera tridimensionale blu/gialla con pannelli e cuciture riconoscibili.
 - Superficie composita leggermente satinata, micro-texture molto discreta e riflessi controllati.
 - Cuciture leggibili da una distanza di presentazione, senza linee sovradimensionate.
 - Highlight speculare localizzato, non una superficie cromata.
@@ -57,7 +57,7 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 La pallina non è un marker né un cursore. È il protagonista narrativo persistente.
 
 - Dimensione apparente sufficiente a leggere pannelli e rotazione, ma non tanto grande da coprire la geografia.
-- Rosso saturo come unico accento caldo forte della scena.
+- Blu e giallo come colori del pallone; il pallone è l'unico elemento cromatico ad alta saturazione.
 - Illuminazione dedicata molto morbida per separarla dal fondo e dalla mappa.
 - Ombra di contatto morbida e aderente alla superficie, utile a comunicare altezza e distanza.
 - Nessun testo o badge ancorato permanentemente alla sfera.
@@ -106,7 +106,7 @@ B1 definisce il linguaggio, non implementa l'effetto.
 - Una sagoma italiana generica che non si riconosca immediatamente.
 - Una superficie verde uniforme o un effetto prato.
 - Una mappa satellitare o una cartografia stradale piena di etichette.
-- Una pallina rappresentata da un cerchio rosso o da una sfera priva di pannelli.
+- Una pallina rappresentata da un cerchio blu/giallo o da una sfera priva di pannelli.
 - Glow e particelle usati come scorciatoia per simulare qualità 3D.
 - Animazioni di camera continue che competono con il moto della pallina.
 - Dettagli ad alta frequenza, post-processing e ombre costose senza un vantaggio visivo dimostrabile.
@@ -126,7 +126,7 @@ Nessun asset esterno viene incorporato in B1. Licenze, provenienza e compatibili
 
 1. Confermare la direzione **topographic instrument / graphite studio**.
 2. Confermare la mappa come modello topografico sospeso, con coste riconoscibili e rilievi selettivi.
-3. Confermare la pallina rossa tridimensionale come unico accento caldo dominante.
+3. Confermare la pallina blu/gialla tridimensionale come unico accento caldo dominante.
 4. Confermare il verde acido per dettagli tecnici e impulso d'impatto, non come colore di riempimento della mappa.
 5. Confermare l'inquadratura assonometrica obliqua e la gerarchia pallina > geografia > interfaccia.
 
