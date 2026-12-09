@@ -95,7 +95,11 @@ Il prossimo passaggio è la **validazione dei dati della carriera e del percorso
 
 Dopo la validazione dei dati, progettare l'associazione tra tappe, club, stagioni e categorie mantenendo la mappa visivamente pulita. L'eventuale integrazione nel sito pubblico richiederà un gate separato e un'approvazione esplicita.
 
-## 7. Regole operative
+## 7. Ricerca documentale avviata
+
+La prima matrice delle fonti è disponibile in [VERIFICA_FONTI_CARRIERA_2026-12-09.md](VERIFICA_FONTI_CARRIERA_2026-12-09.md). La ricerca conferma le tappe principali fino a Sarroch 2023–24, ma lascia aperta l'affiliazione 2024–25 e non sostituisce il CV personale completo.
+
+## 8. Regole operative
 
 - Lavorare su `prototype/volleyball-laminar-city-flow` e sulla PR #64.
 - Non effettuare commit diretti su `main`.
