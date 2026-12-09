@@ -73,21 +73,21 @@ La Fase B è suddivisa in cinque passaggi sequenziali. Ogni passaggio ha un obie
 
 Direzione: **topographic instrument / graphite studio**. Italia sospesa in prospettiva obliqua, coste riconoscibili, rilievi selettivi, materiale graphite/minerale, luce radente e accento verde acido limitato ai dettagli tecnici.
 
-Il pallone è **blu e giallo**, tridimensionale, con pannelli curvi e cuciture credibili. Non deve contenere logo, nome Mikasa, scritte o marchi. La scelta cromatica blu/giallo sostituisce la proposta iniziale rossa del primo studio.
+Il pallone è **blu e giallo**, tridimensionale, con pannelli curvi e cuciture credibili. Non deve contenere logo, nome Mikasa, scritte o marchi. La scelta cromatica bianco sostituisce la proposta iniziale rossa del primo studio.
 
 #### B2 — Modello 3D
 
 - usare geometrie geografiche documentate per il profilo italiano, includendo penisola, Sicilia e Sardegna; registrare fonte, scala e limiti cartografici;
 - costruire volume estruso, pareti laterali, superficie topografica e curve di livello con resa credibile;
 - distinguere i dati geografici reali dal rilievo procedurale o artistico: non presentare una stilizzazione come altimetria misurata;
-- modellare un pallone con la grafica curva blu/gialla del Mikasa V200W: guscio giallo, fasce blu sinuose, giunzioni e micro-texture; nessun logo, scritta o marchio;
-- considerare il V200W un riferimento visivo, non una replica esatta o certificata;
+- modellare un pallone con la grafica curva blu/gialla del livrea classica bianca: guscio bianco avorio, pannelli sferici, cuciture grigio chiaro e micro-texture; nessun logo, scritta o marchio;
+- considerare il livrea classica bianca un riferimento visivo, non una replica esatta o certificata;
 - mantenere Italia e camera fisse; il pallone è anch'esso immobile in B2;
 - eliminare ombre, rotazioni a vuoto, oscillazioni decorative, controlli orbit/zoom e ogni animazione ambientale;
 - mantenere la scena isolata dal sito pubblico e predisporre un fallback statico;
 - documentare dipendenze, licenze, peso, compatibilità e performance sul target hardware.
 
-**Gate:** approvazione della resa 3D, della riconoscibilità geografica e del pallone blu/giallo prima di B3.
+**Gate:** approvazione della resa 3D, della riconoscibilità geografica e del pallone bianco prima di B3.
 
 #### B3 — Fisica
 
@@ -304,6 +304,6 @@ Le fonti seguenti sono punti di partenza e hanno peso diverso. Le informazioni d
 
 ## 9. Prossima attività autorizzata
 
-B1 è approvata. B2 è in revisione visiva con un modello originale ispirato alla grafica Mikasa V200W e una scena completamente statica. Dopo l'approvazione esplicita dell'utente, B3 potrà iniziare e dovrà concentrarsi esclusivamente sulla fisica del pallone in movimento, mantenendo Italia e camera fisse.
+B1 è approvata. B2 è in revisione visiva con un modello originale ispirato alla grafica livrea classica bianca e una scena completamente statica. Dopo l'approvazione esplicita dell'utente, B3 potrà iniziare e dovrà concentrarsi esclusivamente sulla fisica del pallone in movimento, mantenendo Italia e camera fisse.
 
 I dati della carriera reale saranno integrati solo dopo l'approvazione dell'intero prototipo e il completamento della riconciliazione documentale.
