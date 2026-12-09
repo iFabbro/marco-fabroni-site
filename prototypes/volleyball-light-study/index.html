@@ -81,7 +81,8 @@ try{
  
  // Approximate real coordinates of club cities, ordered chronologically (provisional pending final career-history reconciliation).
  const routeGeo=[[13.453,43.300],[13.482,43.486],[12.388,43.112],[9.121,39.224],[16.922,40.800],[17.165,40.886],[14.067,42.610],[12.903,41.467],[10.925,44.647],[9.294,45.493],[16.522,39.596],[13.617,41.718],[11.330,43.318],[10.630,44.698],[15.762,40.128],[12.219,45.025],[15.087,37.503],[8.924,39.067],[18.331,39.888]];
- const routePoints=routeGeo.map(([lon,lat],i)=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.66+elev(x,z)+(i===6?.2:0),z);});
+ // Keep each city anchor on the same projected terrain surface, with only a small clearance.
+ const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.265+elev(x,z)+.055,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
  const beamGeo=new THREE.TubeGeometry(route,720,.035,10,true);
  const beamMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0},uOpacity:{value:.95}},vertexShader:`varying vec2 vUv; varying vec3 vNormalView; void main(){vUv=uv; vNormalView=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform float uTime; uniform float uOpacity; varying vec2 vUv; varying vec3 vNormalView; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.0018);float tail=exp(-d*22.0);float base=.035;float intensity=base+tail*.20+pulse*.95;float edge=.42+.58*abs(dot(normalize(vNormalView),vec3(0.0,0.0,1.0)));vec3 core=vec3(.78,1.0,.43);gl_FragColor=vec4(core*intensity*edge,clamp((base+tail*.24+pulse)*uOpacity,0.0,1.0));}`});
