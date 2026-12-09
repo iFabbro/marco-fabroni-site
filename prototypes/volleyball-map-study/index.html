@@ -47,7 +47,7 @@ const CENTER_LON=12.45;
 const CENTER_LAT=42.25;
 const MAP_SCALE=.72;
 const LONGITUDE_FACTOR=Math.cos(CENTER_LAT*Math.PI/180);
-const GRID_STEP=.025;
+const GRID_STEP=.02;
 const HEIGHT_SCALE=.00019;
 const BASE_Y=.14;
 
@@ -73,6 +73,7 @@ function tilesForPolygons(polygons){
  for(const polygon of polygons){
   const outer=polygon.rings[0];
   const lons=outer.map(p=>p[0]),lats=outer.map(p=>p[1]);
+  if((Math.max(...lons)-Math.min(...lons))*(Math.max(...lats)-Math.min(...lats))<.035)continue;
   const minX=lonToTile(Math.min(...lons),z),maxX=lonToTile(Math.max(...lons),z);
   const minY=latToTile(Math.max(...lats),z),maxY=latToTile(Math.min(...lats),z);
   for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
@@ -207,7 +208,7 @@ async function init(){
   status.textContent=`CARICAMENTO DEM · ${tileKeys.length} TILE`;
   const terrain=await loadTerrainTiles(tileKeys);
   const loadedTiles=terrain.size;
-  if(!loadedTiles)throw new Error("Il servizio DEM non ha restituito tile leggibili");
+  if(!loadedTiles||loadedTiles!==tileKeys.length)throw new Error(`Copertura DEM incompleta: ${loadedTiles}/${tileKeys.length} tile leggibili`);
 
   const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(34,1,.1,100);
@@ -242,8 +243,7 @@ async function init(){
   }
   const box=new THREE.Box3().setFromObject(map),center=box.getCenter(new THREE.Vector3());
   map.position.x-=center.x;map.position.z-=center.z;
-  camera.position.add(new THREE.Vector3(0,0,0));
-  camera.lookAt(0,.12,0);
+  camera.lookAt(0,.32,0);
   const resize=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);renderer.render(scene,camera);};
   new ResizeObserver(resize).observe(stage);resize();
   fallback.remove();
