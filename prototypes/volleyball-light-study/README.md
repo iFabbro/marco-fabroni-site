@@ -24,7 +24,6 @@ The user visually reviewed the current prototype in the local browser on 9 Decem
 - Orthographic camera and a fixed geography transform. Do not change the approved camera/map orientation without explicit user approval.
 - One fine acid-green filament with a compact, brighter moving head and a soft wake.
 - The moving head leads the wake. Shader fragments ahead of the head are discarded, so no route preview or residual line is rendered in front of the light.
-- The flow follows a closed Catmull–Rom curve through provisional city coordinates. The closed final-to-first segment is only an animation-loop device, not a claim about a real-world journey.
 - No visible city markers, dots, city labels, decorative route nodes, particles or second beam.
 - `prefers-reduced-motion` leaves a static visible trace.
 
@@ -39,11 +38,25 @@ if(behind>0.22)discard;
 
 This is a hard visibility boundary, not merely a reduction in opacity. Preserve this behavior: do not reintroduce a faint full-route tube or a glow ahead of the head.
 
-## Route data and chronology caveat
+## Route data model — schema version 2
 
-The provisional route is stored separately in `career-route.json`, rather than embedded in the renderer. Each entry has a stable ID, display name, sequence index and longitude/latitude pair. The renderer validates the coordinate structure before creating the curve.
+The route data is stored in `career-route.json`. Its normalized model separates:
 
-The file currently retains approximate coordinates for Macerata, Osimo, Perugia, Cagliari, Gioia del Colle, Castellana Grotte, Pineto, Latina, Modena, Segrate, Corigliano, Sora, Siena, Reggio Emilia, Lagonegro, Porto Viro, Catania, Sarroch and Alessano. The order and membership remain provisional; this is not an authoritative career timeline and must be reconciled against the user's definitive career record before any production integration. City names are data only and are not rendered in the scene.
+- `clubs`: canonical club names and historical aliases;
+- `locations`: canonical city records and approximate coordinates;
+- `seasons`: individual seasons, with level and evidence status;
+- `route_stops`: chronological club stints linked by IDs to a club, city and one or more seasons;
+- `candidate_stops`: unresolved candidate affiliations excluded from the active route.
+
+The top-level `cities` array is retained as a **renderer-compatibility projection**: one ordered coordinate vertex per active route stop. It can repeat a physical city when the career returns there (for example Siena in 2020–21). It is not the canonical city catalogue; use `locations` for that. The renderer currently consumes this projection to preserve the approved geometry and animation implementation.
+
+The active chronology runs from Lube Macerata through Sarlux Sarroch (2023–24). It includes two separate 2020–21 stints, first Lagonegro and then the return to Siena in December 2020. A candidate 2024–25 Azzurra Alessano affiliation is recorded separately and is not rendered because the available sources conflict with a Volleybox Aurispa Lecce roster entry.
+
+The Lube 1997–99 categories remain explicitly disputed: the biographical summary describes one season in C and one in B1, while the LegaVolley profile records 1998–99 as Lube Banca Marche Treia A1. Do not silently choose one interpretation.
+
+Coordinates remain approximate, not verified venue coordinates. The route's closed final-to-first segment is an animation-loop device, not a claim about a real-world journey. No city names or markers are rendered.
+
+The source matrix and evidence notes are maintained in [VERIFICA_FONTI_CARRIERA_2026-12-09.md](../../docs/VERIFICA_FONTI_CARRIERA_2026-12-09.md).
 
 ## Explicit exclusions
 
@@ -59,15 +72,17 @@ This is a controlled visual composition, not a fluid-dynamics or optical simulat
 
 Natural Earth 1:10m is generalized cartography, not survey-grade or cadastral data. The shallow extrusion is a presentation treatment, not geographic elevation.
 
-**Verification recorded on 9 December 2026:** the user loaded the latest branch locally and confirmed that no route trace is visible ahead of the luminous head. The map orientation, flat graphite treatment and moving flow were explicitly approved visually.
+**Visual verification recorded on 9 December 2026:** the user loaded the latest branch locally and confirmed that no route trace is visible ahead of the luminous head. The map orientation, flat graphite treatment and moving flow were explicitly approved visually.
+
+**Data reconciliation recorded on 9 December 2026:** the career model now separates clubs, locations, seasons and chronological stints. The source matrix documents remaining discrepancies and evidence strength. The route is still provisional and must be confirmed by the athlete before publication.
 
 **Not yet verified:** automated browser testing, mobile visual review, reduced-motion behavior on a real device, performance benchmarking, accessibility audit and fallback behavior when WebGL/CDN access is unavailable. Do not claim these checks have passed until they are run.
 
 ## Next development gate
 
 1. Preserve the approved map, camera, shader clipping and motion style as a visual baseline.
-2. Reconcile the route's city membership and order against the user's complete volleyball CV and reliable sources.
-3. Verify city coordinates and club home venues; do not infer them from ambiguous club names.
+2. Confirm unresolved season details and the 2024–25 affiliation with primary sources or the athlete's own documentary record.
+3. Verify city coordinates against the actual club venues; do not infer them from ambiguous club names.
 4. Only after route data approval, design the next information layer (season, club and category) without introducing permanent visual clutter.
 5. Keep all work on the isolated prototype branch until the user separately approves production integration.
 
