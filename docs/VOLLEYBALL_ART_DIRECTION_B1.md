@@ -46,8 +46,8 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 - Nessun effetto neon permanente, glow diffuso o texture fotografica.
 
 **Materiale pallina**
-- Riferimento visivo: Mikasa V200W blu/giallo, in particolare la grafica curva dei pannelli, le giunzioni e la superficie double-dimple.
-- Guscio prevalentemente giallo attraversato da fasce blu curve e asimmetriche; evitare bande generiche equidistanti o un semplice schema cromatico.
+- Riferimento visivo: livrea classica bianca bianco, in particolare la grafica curva dei pannelli, le giunzioni e la superficie double-dimple.
+- Guscio prevalentemente giallo attraversato da cuciture grigio chiaro e asimmetriche; evitare bande generiche equidistanti o un semplice schema cromatico.
 - Micro-texture discreta e finitura satinata, senza riflessi metallici o effetto plastica lucida.
 - Modello geometrico originale, senza logo, nome Mikasa, scritte o marchi; non dichiararlo replica esatta o certificata.
 
@@ -104,7 +104,7 @@ B1 definisce il linguaggio, non implementa l'effetto.
 - Una sagoma italiana generica che non si riconosca immediatamente.
 - Una superficie verde uniforme o un effetto prato.
 - Una mappa satellitare o una cartografia stradale piena di etichette.
-- Una pallina rappresentata da un cerchio blu/giallo o da una sfera priva di pannelli.
+- Una pallina rappresentata da un cerchio bianco o da una sfera priva di pannelli.
 - Glow e particelle usati come scorciatoia per simulare qualità 3D.
 - Animazioni di camera continue che competono con il moto della pallina.
 - Dettagli ad alta frequenza, post-processing e ombre costose senza un vantaggio visivo dimostrabile.
@@ -124,13 +124,13 @@ Nessun asset esterno viene incorporato in B1. Licenze, provenienza e compatibili
 
 1. Direzione **topographic instrument / graphite studio** approvata.
 2. Mappa topografica sospesa, con coste riconoscibili e rilievi selettivi.
-3. Pallone blu/giallo ispirato alla grafica Mikasa V200W, senza marchio.
+3. pallone bianco ispirato alla grafica livrea classica bianca, senza marchio.
 4. Verde acido riservato ai dettagli tecnici e all'impulso d'impatto B4.
 5. Inquadratura assonometrica fissa e gerarchia pallone > geografia > interfaccia.
 6. Scena statica in B2: Italia, camera e pallone immobili; nessuna ombra, rotazione o controllo orbitale.
 7. B3 dedicata esclusivamente alla fisica del pallone in movimento; Italia e camera restano ferme.
 
-**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha aggiornato la scelta cromatica del pallone a blu/giallo. B2 può procedere; il modello e la sua resa restano soggetti a revisione prima di B3.
+**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha aggiornato la scelta cromatica del pallone a bianco. B2 può procedere; il modello e la sua resa restano soggetti a revisione prima di B3.
 
 ## 11. Vincoli tecnici da mantenere nelle fasi successive
 
