@@ -90,9 +90,8 @@ try{
   coast.rotation.x=-Math.PI/2;coast.position.y=.316;map.add(coast);
 
   // Procedural cartographic isolines: visual linework only, not measured elevation data.
-  const allPoints=outer2.flatMap(point=>[point]);
-  const minX=Math.min(...allPoints.map(point=>point.x)),maxX=Math.max(...allPoints.map(point=>point.x));
-  const minY=Math.min(...allPoints.map(point=>point.y)),maxY=Math.max(...allPoints.map(point=>point.y));
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  for(const point of outer2){minX=Math.min(minX,point.x);maxX=Math.max(maxX,point.x);minY=Math.min(minY,point.y);maxY=Math.max(maxY,point.y);}
   const insideLand=point=>THREE.ShapeUtils.isPointInsidePolygon(point,outer2)&&!holes2.some(hole=>THREE.ShapeUtils.isPointInsidePolygon(point,hole));
   const field=(x,y)=>Math.sin(x*1.12+Math.sin(y*.82)*.72)*.24+Math.cos(y*1.48-x*.38)*.2+Math.sin((x+y)*2.15)*.08;
   const step=.105,levels=[-.34,-.22,-.1,.02,.14,.26,.38],segments=[];
@@ -110,13 +109,13 @@ try{
       }
      }
      if(hits.length===2){
-      const mid=new THREE.Vector2((hits[0].x+hits[1].x)/2,(hits[0].y+hits[1].y)/2);
-      if(insideLand(mid)){segments.push(new THREE.Vector3(hits[0].x,hits[0].y,0),new THREE.Vector3(hits[1].x,hits[1].y,0));}
+      const samples=[.15,.5,.85].map(t=>new THREE.Vector2(hits[0].x+(hits[1].x-hits[0].x)*t,hits[0].y+(hits[1].y-hits[0].y)*t));
+      if(samples.every(insideLand)){segments.push(new THREE.Vector3(hits[0].x,hits[0].y,0),new THREE.Vector3(hits[1].x,hits[1].y,0));}
      }else if(hits.length===4){
       const pairs=field(x+step*.5,y+step*.5)>=level?[[0,1],[2,3]]:[[0,3],[1,2]];
       for(const [a,b] of pairs){
-       const mid=new THREE.Vector2((hits[a].x+hits[b].x)/2,(hits[a].y+hits[b].y)/2);
-       if(insideLand(mid))segments.push(new THREE.Vector3(hits[a].x,hits[a].y,0),new THREE.Vector3(hits[b].x,hits[b].y,0));
+       const samples=[.15,.5,.85].map(t=>new THREE.Vector2(hits[a].x+(hits[b].x-hits[a].x)*t,hits[a].y+(hits[b].y-hits[a].y)*t));
+       if(samples.every(insideLand))segments.push(new THREE.Vector3(hits[a].x,hits[a].y,0),new THREE.Vector3(hits[b].x,hits[b].y,0));
       }
      }
     }
