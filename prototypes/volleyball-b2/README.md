@@ -1,6 +1,6 @@
-# Volleyball Career — B2 3D model
+# Volleyball Career — B3 ball physics
 
-Isolated B2 model study. This branch is stacked on the approved B1 workstream and must not be merged into `main`.
+Isolated B3 physics study, stacked on the B2 model branch. This branch is stacked on the approved B1 workstream and must not be merged into `main`.
 
 ## Preview
 
@@ -12,9 +12,9 @@ python3 -m http.server 8765
 
 Then open `http://127.0.0.1:8765/prototypes/volleyball-b2/` from the repository root.
 
-The composition is intentionally static: no orbit, zoom, reset, pause control, idle spin, ball motion or shadows. Resize adapts the renderer while keeping the camera fixed.
+The map and camera remain fixed. B3 animates only the ball; resize adapts the renderer without changing the camera pose.
 
-## What B2 implements
+## What B2 provides
 
 - Italy geometry derived from Natural Earth 1:50m country polygons, including mainland, Sicily and Sardinia.
 - Extruded land masses with visible side walls.
@@ -22,6 +22,16 @@ The composition is intentionally static: no orbit, zoom, reset, pause control, i
 - An original classic-white volleyball model with an ivory shell, restrained grey panel seams and subtle dimple texture.
 - Fixed camera, fixed map and fixed ball; no shadows or animated scene elements.
 - Static explanatory fallback when WebGL/Three.js initialization fails.
+
+## B3 physics implementation
+
+- Gravity and frame-delta clamping for stable integration.
+- Collision detection against the procedural terrain surface, only where the ball is over the Italy geometry.
+- Restitution and horizontal damping at impact.
+- Directional impulses between illustrative test waypoints to demonstrate travel; these are not real cities or career stops.
+- Ball rotation derived from translational velocity, with no idle spin.
+- Short squash/stretch response at impact, kept separate from rigid-body position and velocity.
+- No map animation, camera movement, shadows, impact waves, real career data or city markers; those remain outside B3.
 
 ## Explicit limitations
 
