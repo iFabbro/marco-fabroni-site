@@ -39,13 +39,19 @@ try{
  const italyResponse=await fetch(new URL("./italy-natural-earth-10m.json",import.meta.url));
  if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
  const LAND=await italyResponse.json();
- const scene=new THREE.Scene();const camera=new THREE.OrthographicCamera(-4.5,4.5,4.5,-4.5,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,4.8);camera.lookAt(0,.3,0);
+ const scene=new THREE.Scene();
+ // The camera is on the map's south side (+Y), with geographic north kept vertical on screen (+Z).
+ // No Z/yaw rotation or lateral camera offset: this is a centered frontal view.
+ const camera=new THREE.OrthographicCamera(-4.5,4.5,4.5,-4.5,.1,100);
+ camera.up.set(0,0,1);
+ camera.position.set(0,15,0);
+ camera.lookAt(0,0,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
  scene.add(new THREE.HemisphereLight(0xd7e1d8,0x111718,1.35));
  const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
  const rim=new THREE.DirectionalLight(0xc7ef76,1.0);rim.position.set(7,5,-8);scene.add(rim);
- // One shared geographic root preserves the correct east-west orientation; no 180-degree screen-plane flip.
- const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=-0.36;scene.add(geography);
+ // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
+ const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
  const topMat=mat(0x66716a,.91,.08),sideMat=mat(0x202a2b,.76,.22);
  const scaleGeo=poly=>poly.map(project);
@@ -54,7 +60,7 @@ try{
   const outer=rings[0],holes=rings.slice(1);
   const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
   for(const hole of holes){const path=new THREE.Path();path.moveTo(hole[0][0],-hole[0][1]);for(let i=1;i<hole.length;i++)path.lineTo(hole[i][0],-hole[i][1]);path.closePath();shape.holes.push(path);}
-  // Flat graphite land surface with a shallow extruded edge; no elevation mesh or contour decoration.
+  // Flat graphite land surface with a shallow extruded edge, now oriented toward the southern foreground.
   const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.045,bevelThickness:.055}),[topMat,sideMat]);
   base.rotation.x=-Math.PI/2;base.position.y=-.12;map.add(base);
  }
