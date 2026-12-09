@@ -55,11 +55,11 @@ Il `discard` elimina i frammenti oltre il limite della scia: non si tratta di un
 
 Il campo `cities` resta come proiezione ordinata di compatibilità con il renderer attuale: un vertice per route stop, con ripetizioni quando la carriera torna nella stessa città. Non è il catalogo canonico delle città; quello è `locations`.
 
-**Percorso attivo:** Lube Macerata → Osimo → Perugia → Cagliari → Gioia del Colle → Castellana Grotte → Pineto → Latina → Modena → Segrate → Corigliano Calabro → Sora → Siena → Reggio Emilia → Castellana Grotte → Lagonegro → Siena → Porto Viro → Aci Castello → Sarroch.
+**Percorso attivo:** Lube Macerata → Osimo → Perugia → Cagliari → Gioia del Colle → Castellana Grotte → Pineto → Latina → Modena → Segrate → Corigliano Calabro → Sora → Siena → Reggio Emilia → Castellana Grotte → Lagonegro → Siena → Porto Viro → Aci Castello → Sarroch → Tricase (Aurispa Alessano, 2024–25).
 
 La stagione 2020–21 è modellata con due tappe distinte: Lagonegro nella prima parte e ritorno a Siena a dicembre 2020. Siena compare quindi due volte nella sequenza, correttamente.
 
-La tappa 2024–25 resta in `candidate_stops` e non viene renderizzata. Nuove fonti contemporanee convergono su Aurispa Links per la Vita Lecce: un resoconto del 3 febbraio 2025 colloca Fabroni nello starting six e il roster stagionale lo include. Le schede partita individuano Tricase come sede delle gare casalinghe. L'indicazione Azzurra Alessano non è corroborata dalle fonti di gara consultate. Prima di modificare `career-route.json` servono conferma dell'atleta e verifica della sede effettiva/coordinate da associare alla tappa.
+La tappa 2024–25 è attiva in `route_stops`: l'atleta conferma di aver giocato per Aurispa Alessano e di aver disputato le partite casalinghe a Tricase. Il modello conserva `Aurispa Links per la Vita Lecce` come alias documentale delle fonti di gara, ma distingue la denominazione del club dalla sede geografica della tappa. `locations` include Tricase; `cities` aggiunge il ventunesimo vertice. Le coordinate sono approssimate al centro urbano, non al palazzetto.
 
 Per Lube 1997–99 l'affiliazione giovanile è confermata dall'archivio ufficiale Lube, che include Fabroni nella formazione Juniores 1998. Le categorie restano irrisolte: le fonti oscillano tra C, B1 e B2 con denominazioni di squadra diverse. Il roster CEV 1998–99 lo elenca, ma il roster ufficiale della prima squadra Lube non lo include; nessuna di queste evidenze prova una partecipazione effettiva in A1. Non attribuire categorie o presenze senza il CV sportivo originale o documentazione federale.
 
@@ -80,8 +80,8 @@ La direzione attuale è una visualizzazione geografica essenziale con flusso lum
 
 **Verificato staticamente sui dati**
 - JSON parsabile;
-- 19 località canoniche, 20 club, 28 record stagione;
-- 20 route stop attivi e 1 tappa candidata esclusa;
+- 20 località canoniche, 20 club, 28 record stagione;
+- 21 route stop attivi e nessuna tappa candidata;
 - tutti i riferimenti club/città/stagione dei route stop risolvono;
 - i 20 vertici di compatibilità sono allineati con la sequenza e le coordinate delle tappe attive.
 
@@ -99,7 +99,7 @@ Non presentare i controlli non eseguiti come superati. Il controllo statico dei 
 ## 6. Prossimi passaggi
 
 1. Aprire il prototipo localmente e controllare il nuovo tracciato, in particolare la doppia tappa Siena 2020–21 e la sede Aci Castello.
-2. Ottenere conferma dell'atleta per Aurispa Links per la Vita Lecce 2024–25 e stabilire se Tricase è la sede da rappresentare nella tappa.
+2. La conferma dell'atleta per Aurispa Alessano 2024–25 e Tricase è acquisita; restano da affinare le coordinate dell'impianto, se si vorrà usare il punto del palazzetto anziché il centro urbano.
 3. Verificare le categorie Lube 1997–99 con CV sportivo originale o documenti federali; non inferire presenze in A1 dal roster CEV.
 4. Verificare coordinate puntuali rispetto agli impianti effettivi di ogni club e stagione.
 5. Solo dopo l'approvazione dei dati, progettare l'associazione informativa club/stagioni/categorie senza introdurre clutter visivo.
@@ -112,3 +112,8 @@ Non presentare i controlli non eseguiti come superati. Il controllo statico dei 
 - Non fare merge o deploy senza autorizzazione esplicita.
 - Conservare il comportamento visivo approvato come baseline di regressione.
 - Aggiornare questo checkpoint e il README del prototipo quando cambiano decisioni, dati o verifiche.
+
+
+## Aggiornamento conferma 2024–25
+
+Conferma diretta acquisita: Aurispa Alessano, gare casalinghe a Tricase. La tappa è stata promossa da candidata ad attiva. Il modello distingue la sede societaria (Alessano) dalla località delle gare casalinghe (Tricase). Coordinate Tricase approssimate al centro urbano `[18.35421, 39.93018]`; non sono coordinate certificate dell'impianto.
