@@ -172,7 +172,7 @@ try{
    arrivalPulse=1;arrivalBrake=.20;cityPulse=1;
    const [x,z]=project(ROUTE.cities[index].coordinates);
    cityPulseMesh.position.set(x,.335,z);cityPulseMesh.visible=true;
-   setCityArrivalLabel(locationById.get(ROUTE.route_stops[index].city_id)?.name||"",x,z);
+   setCityArrivalLabel(locationById.get(ROUTE.route_stops[index].city_id)?.name||"",x,z,ROUTE.route_stops[index].season_ids.some(id=>promotionSeasonIds.has(id)));
   }
   displayedStop=index;
   const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id);
@@ -218,11 +218,12 @@ try{
  const cityLabelTexture=new THREE.CanvasTexture(cityLabelCanvas);cityLabelTexture.colorSpace=THREE.SRGBColorSpace;
  const cityLabelMaterial=new THREE.SpriteMaterial({map:cityLabelTexture,transparent:true,opacity:0,depthTest:false,depthWrite:false});
  const cityLabelSprite=new THREE.Sprite(cityLabelMaterial);cityLabelSprite.scale.set(2.85,.59,1);cityLabelSprite.visible=false;geography.add(cityLabelSprite);
- function setCityArrivalLabel(name,x,z){
+ function setCityArrivalLabel(name,x,z,isPromotion=false){
+  const label=isPromotion?name+" 🥇":name;
   cityLabelContext.clearRect(0,0,cityLabelCanvas.width,cityLabelCanvas.height);
   cityLabelContext.save();cityLabelContext.font="900 60px Manrope, Arial, sans-serif";cityLabelContext.textAlign="center";cityLabelContext.textBaseline="middle";cityLabelContext.lineJoin="round";
-  cityLabelContext.shadowColor="#c7ef76";cityLabelContext.shadowBlur=16;cityLabelContext.strokeStyle="rgba(8,13,10,.96)";cityLabelContext.lineWidth=12;cityLabelContext.strokeText(name,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.fillStyle="#d8ff91";
-  cityLabelContext.fillText(name,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.restore();
+  cityLabelContext.shadowColor="#c7ef76";cityLabelContext.shadowBlur=16;cityLabelContext.strokeStyle="rgba(8,13,10,.96)";cityLabelContext.lineWidth=12;cityLabelContext.strokeText(label,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.fillStyle="#d8ff91";
+  cityLabelContext.fillText(label,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.restore();
   cityLabelTexture.needsUpdate=true;cityLabelSprite.position.set(x,.49,z);cityLabelMaterial.opacity=1;cityLabelSprite.visible=Boolean(name);cityLabelTime=1.8;
  }
 
