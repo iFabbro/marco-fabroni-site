@@ -24,7 +24,7 @@ Open `index.html` in a modern browser with WebGL enabled and internet access. Th
 
 - Natural Earth is generalized cartography, not survey-grade coastline data.
 - The elevation is procedural visual relief, not a measured DEM.
-- The ball is an original blue/yellow volleyball model inspired by the common competition-ball visual language. It is not a certified exact reproduction of a specific Mikasa model.
+- The visual reference is the blue/yellow Mikasa V200W: the official product material describes an 18-panel design and a double-dimpled microfiber surface. This prototype uses an original, simplified 18-panel-style mesh and procedural dimple texture, without any logo, lettering or brand mark; it is not a certified or exact product replica. Reference: https://mikasasports.com/shop/indoor-volleyball/v200w/ and https://mikasasports.com/the-new-v200w/
 - No gravity, collision, bounce, trajectory, soft-body deformation, city marker or real career data is implemented. Those belong to B3/B4/C.
 - Three.js is loaded from CDN for this isolated prototype; this is not a production dependency.
 - Performance must be measured on the target iMac and mobile devices; no frame-rate guarantee is made.
