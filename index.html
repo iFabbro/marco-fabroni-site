@@ -124,34 +124,7 @@
         </div>
         <p>Lavoro su workflow AI, sviluppo software e strumenti per i dati. Parto dal problema, chiarisco il perimetro e definisco come verificare il risultato.</p>
       </div>
-      <section class="wf-widget" id="workflow-simulator" aria-labelledby="wf-title" data-wf-widget>
-  <div class="wf-header">
-    <div><span class="wf-kicker" data-wf="kicker">SIMULAZIONE FLUSSO OPERATIVO</span>
-      <h3 class="wf-title" id="wf-title">Dal dato grezzo all’output verificato</h3>
-      <p class="wf-intro">Tre esempi di workflow, con passaggi e controlli espliciti.</p>
-    </div>
-    <div class="wf-tabs" role="group" aria-label="Scenari di automazione">
-      <button class="wf-tab is-active" type="button" data-scenario="docs" aria-pressed="true">Estrazione documenti</button>
-      <button class="wf-tab" type="button" data-scenario="report" aria-pressed="false">Reportistica dati</button>
-      <button class="wf-tab" type="button" data-scenario="finance" aria-pressed="false">Analisi portafoglio</button>
-    </div>
-  </div>
-  <div class="wf-stage">
-    <svg class="wf-svg" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="wf-grad-line" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#64748b" stop-opacity=".35"/><stop offset="50%" stop-color="#38bdf8" stop-opacity=".9"/><stop offset="100%" stop-color="#10b981" stop-opacity=".9"/></linearGradient></defs>
-      <path class="wf-track" d="M160 110 C240 110 260 110 340 110"/><path class="wf-track" d="M460 110 C540 110 560 110 640 110"/>
-      <path class="wf-track wf-track-active" d="M160 110 C240 110 260 110 340 110 M460 110 C540 110 560 110 640 110"/>
-      <circle class="wf-pulse" r="5" cx="160" cy="110"/><circle class="wf-pulse wf-pulse-out" r="5" cx="460" cy="110"/>
-    </svg>
-    <div class="wf-nodes">
-      <article class="wf-card" data-node="0"><div class="wf-card-top"><span class="wf-badge wf-badge-raw">01 / INPUT GREZZO</span></div><h4 class="wf-card-title" data-field="inTitle"></h4><ul class="wf-list" data-field="inList"></ul></article>
-      <article class="wf-card" data-node="1"><div class="wf-card-top"><span class="wf-badge wf-badge-ai">02 / PIPELINE PYTHON + AI</span></div><h4 class="wf-card-title" data-field="midTitle"></h4><ul class="wf-list" data-field="midList"></ul></article>
-      <article class="wf-card" data-node="2"><div class="wf-card-top"><span class="wf-badge wf-badge-ok">03 / OUTPUT VERIFICATO</span></div><h4 class="wf-card-title" data-field="outTitle"></h4><ul class="wf-list" data-field="outList"></ul></article>
-    </div>
-  </div>
-  <div class="wf-console"><div class="wf-console-head"><span data-wf="console">LOG DEL WORKFLOW</span><span class="wf-status" aria-live="polite">PRONTO</span></div><pre class="wf-log" aria-live="polite">Seleziona uno scenario e avvia la simulazione.</pre></div>
-  <div class="wf-actions"><button class="wf-run" type="button">Esegui flusso ↻</button><p class="wf-disclaimer">Demo visuale: testi, log e risultati sono esempi predefiniti. Non vengono eseguiti codice Python, modelli AI, ETL, query o backtest reali.</p></div>
-</section>
+      
       <div class="service-grid">
         <article class="service-card">
           <div class="service-top"><span>01 / AI · WORKFLOW</span><span class="service-symbol">✳</span></div>
@@ -178,6 +151,35 @@
           <p class="service-more"><a href="services.html#consulting-training">Dettagli del servizio ↗</a></p>
         </article>
       </div>
+      <div class="wf-demo-intro"><span class="section-kicker">UN ESEMPIO PRATICO</span><h3>Come può migliorare un'attività quotidiana</h3><p>Scegli una situazione e guarda cosa può fare un workflow: meno passaggi manuali, dati più ordinati e controlli più chiari.</p></div>
+      <section class="wf-widget" id="workflow-simulator" aria-labelledby="wf-title" data-wf-widget>
+  <div class="wf-header">
+    <div><span class="wf-kicker" data-wf="kicker">SIMULAZIONE FLUSSO OPERATIVO</span>
+      <h3 class="wf-title" id="wf-title">Dal dato grezzo all’output verificato</h3>
+      <p class="wf-intro">Tre esempi di workflow, con passaggi e controlli espliciti.</p>
+    </div>
+    <div class="wf-tabs" role="group" aria-label="Scenari di automazione">
+      <button class="wf-tab is-active" type="button" data-scenario="docs" aria-pressed="true">Estrazione documenti</button>
+      <button class="wf-tab" type="button" data-scenario="report" aria-pressed="false">Reportistica dati</button>
+      <button class="wf-tab" type="button" data-scenario="finance" aria-pressed="false">Analisi portafoglio</button>
+    </div>
+  </div>
+  <div class="wf-stage">
+    <svg class="wf-svg" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="wf-grad-line" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#64748b" stop-opacity=".35"/><stop offset="50%" stop-color="#38bdf8" stop-opacity=".9"/><stop offset="100%" stop-color="#10b981" stop-opacity=".9"/></linearGradient></defs>
+      <path class="wf-track" d="M160 110 C240 110 260 110 340 110"/><path class="wf-track" d="M460 110 C540 110 560 110 640 110"/>
+      <path class="wf-track wf-track-active" d="M160 110 C240 110 260 110 340 110 M460 110 C540 110 560 110 640 110"/>
+      <circle class="wf-pulse" r="5" cx="160" cy="110"/><circle class="wf-pulse wf-pulse-out" r="5" cx="460" cy="110"/>
+    </svg>
+    <div class="wf-nodes">
+      <article class="wf-card" data-node="0"><div class="wf-card-top"><span class="wf-badge wf-badge-raw">01 / INPUT GREZZO</span></div><h4 class="wf-card-title" data-field="inTitle"></h4><ul class="wf-list" data-field="inList"></ul></article>
+      <article class="wf-card" data-node="1"><div class="wf-card-top"><span class="wf-badge wf-badge-ai">02 / PIPELINE PYTHON + AI</span></div><h4 class="wf-card-title" data-field="midTitle"></h4><ul class="wf-list" data-field="midList"></ul></article>
+      <article class="wf-card" data-node="2"><div class="wf-card-top"><span class="wf-badge wf-badge-ok">03 / OUTPUT VERIFICATO</span></div><h4 class="wf-card-title" data-field="outTitle"></h4><ul class="wf-list" data-field="outList"></ul></article>
+    </div>
+  </div>
+  <div class="wf-console"><div class="wf-console-head"><span data-wf="console">RISULTATO DELL'ESEMPIO</span><span class="wf-status" aria-live="polite">PRONTO</span></div><div class="wf-result" aria-live="polite"><h4 class="wf-result-title" data-result="title">Il risultato che puoi ottenere</h4><p class="wf-result-summary" data-result="summary">Avvia la simulazione per vedere un esempio concreto.</p><ul class="wf-result-list" data-result="list"></ul></div><details class="wf-technical"><summary data-wf="technical">Dettaglio tecnico (facoltativo)</summary><pre class="wf-log" aria-label="Esempio di log tecnico"></pre></details></div>
+  <div class="wf-actions"><button class="wf-run" type="button">Esegui esempio ↻</button><p class="wf-disclaimer">Esempio dimostrativo: non vengono elaborati documenti o dati reali e non vengono eseguiti codice Python, modelli AI o backtest.</p></div>
+</section>
       <div class="service-foot"><span>3 PILASTRI · DETTAGLI E SOTTO-AREE NELLA PAGINA SERVIZI.</span><a href="#contatti" class="text-link">Descrivimi la tua esigenza ↗</a></div>
     </section>
 
