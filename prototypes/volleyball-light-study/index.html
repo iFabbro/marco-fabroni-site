@@ -130,7 +130,7 @@ try{
  }
  worldPolys.forEach(makeLand);
  
- // Route coordinates and sequence live in a separate provisional data file; no city markers or labels are rendered.
+ // Route coordinates and sequence live in a separate data file; the city label appears only on arrival.
  const routePoints=ROUTE.cities.map(city=>{const [x,z]=project(city.coordinates);return new THREE.Vector3(x,.35,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
  // Resolve each stop at its exact Catmull-Rom control-point parameter, then
@@ -172,6 +172,7 @@ try{
    arrivalPulse=1;arrivalBrake=.20;cityPulse=1;
    const [x,z]=project(ROUTE.cities[index].coordinates);
    cityPulseMesh.position.set(x,.335,z);cityPulseMesh.visible=true;
+   setCityArrivalLabel(locationById.get(ROUTE.route_stops[index].city_id)?.name||"",x,z,ROUTE.route_stops[index].season_ids.some(id=>promotionSeasonIds.has(id)));
   }
   displayedStop=index;
   const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id);
@@ -204,12 +205,27 @@ try{
  const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
  // One reusable surface ring marks the city reached by the moving light.
  // It is repositioned for every chronological stop, including return visits.
- let cityPulse=0;
+ let cityPulse=0,cityLabelTime=0;
  const cityPulseGeometry=new THREE.RingGeometry(.78,1,48);
  const cityPulseMaterial=new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
  const cityPulseMesh=new THREE.Mesh(cityPulseGeometry,cityPulseMaterial);
  cityPulseMesh.rotation.x=-Math.PI/2;cityPulseMesh.position.y=.335;cityPulseMesh.visible=false;
  geography.add(cityPulseMesh);
+ // A single camera-facing label reuses the flow's acid-lime light language.
+ // Bold outlined lettering stays readable over the map; the label outlasts the short arrival ring.
+ const cityLabelCanvas=document.createElement("canvas");cityLabelCanvas.width=768;cityLabelCanvas.height=160;
+ const cityLabelContext=cityLabelCanvas.getContext("2d");
+ const cityLabelTexture=new THREE.CanvasTexture(cityLabelCanvas);cityLabelTexture.colorSpace=THREE.SRGBColorSpace;
+ const cityLabelMaterial=new THREE.SpriteMaterial({map:cityLabelTexture,transparent:true,opacity:0,depthTest:false,depthWrite:false});
+ const cityLabelSprite=new THREE.Sprite(cityLabelMaterial);cityLabelSprite.scale.set(2.85,.59,1);cityLabelSprite.visible=false;geography.add(cityLabelSprite);
+ function setCityArrivalLabel(name,x,z,isPromotion=false){
+  const label=isPromotion?name+" 🥇":name;
+  cityLabelContext.clearRect(0,0,cityLabelCanvas.width,cityLabelCanvas.height);
+  cityLabelContext.save();cityLabelContext.font="900 60px Manrope, Arial, sans-serif";cityLabelContext.textAlign="center";cityLabelContext.textBaseline="middle";cityLabelContext.lineJoin="round";
+  cityLabelContext.shadowColor="#c7ef76";cityLabelContext.shadowBlur=16;cityLabelContext.strokeStyle="rgba(8,13,10,.96)";cityLabelContext.lineWidth=12;cityLabelContext.strokeText(label,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.fillStyle="#d8ff91";
+  cityLabelContext.fillText(label,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.restore();
+  cityLabelTexture.needsUpdate=true;cityLabelSprite.position.set(x,.49,z);cityLabelMaterial.opacity=1;cityLabelSprite.visible=Boolean(name);cityLabelTime=1.8;
+ }
 
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
@@ -217,7 +233,7 @@ try{
  const renderLightScene=()=>{updateCareerInfo(elapsed);beamMaterial.uniforms.uTime.value=elapsed;beamMaterial.uniforms.uArrival.value=arrivalPulse;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;if(cityPulse<=0)cityPulseMesh.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
+ else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);cityLabelTime=Math.max(0,cityLabelTime-dt);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;cityLabelMaterial.opacity=cityLabelTime>.45?1:cityLabelTime/.45;if(cityPulse<=0)cityPulseMesh.visible=false;if(cityLabelTime<=0)cityLabelSprite.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
