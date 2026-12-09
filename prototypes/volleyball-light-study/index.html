@@ -82,7 +82,7 @@ try{
   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
   uniforms:{uTime:{value:0},uOpacity:{value:.72}},
   vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=fract(vUv.x-phase+1.0);float ahead=fract(phase-vUv.x+1.0);float head=exp(-(ahead*ahead)/0.00055);float wake=exp(-behind*20.0);float body=0.035+wake*0.22+head*1.05;vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*.82,0.0,1.0));float alpha=clamp(.055+wake*.26+head*.72,0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
+  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=fract(vUv.x-phase+1.0);float ahead=fract(phase-vUv.x+1.0);float head=exp(-(ahead*ahead)/0.00055);float wake=exp(-behind*20.0);float body=wake*0.22+head*1.05;vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*.82,0.0,1.0));float alpha=clamp(wake*.26+head*.72,0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
  });
  const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
 
