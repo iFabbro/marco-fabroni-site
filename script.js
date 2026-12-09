@@ -2,7 +2,7 @@ const copy = {
   it: {
     nav_approach:'Approccio',nav_services:'Servizi',nav_projects:'Progetti',nav_profile:'Profilo',nav_contact:'Parliamone',
     hero_eyebrow:'CONSULENZA · SVILUPPO · AUTOMAZIONE',hero_title:'Dai problemi<br>concreti a <em>soluzioni</em><br>digitali che funzionano.',hero_lead:'Affianco freelance, consulenti e piccole imprese nella progettazione di workflow AI, automazioni e strumenti software. Parto dai processi reali e definisco soluzioni proporzionate al problema.',hero_cta:'Descrivimi il tuo progetto',hero_secondary:'Esplora i progetti',hero_location:'BASE IN ITALIA · LAVORO DA REMOTO',hero_bottom:'TECNOLOGIA APPLICATA, SENZA COMPLICAZIONI INUTILI',
-    delivery_kicker:'COME LAVORO',d1_title:'Analisi',d1_desc:'Obiettivo, processo attuale, vincoli e strumenti già utilizzati.',d2_title:'Perimetro',d2_desc:'Requisiti, priorità, fattibilità e deliverable concordati.',d3_title:'Realizzazione',d3_desc:'Sviluppo o configurazione per fasi, con verifiche intermedie.',d4_title:'Verifica',d4_desc:'Test, documentazione e passaggio operativo della soluzione.',approach_kicker:'IL MIO APPROCCIO',approach_title:'La tecnologia ha valore quando <em>risolve qualcosa.</em>',approach_p1:'Parto dal problema e dal risultato atteso. Definisco il flusso, scelgo gli strumenti adatti e costruisco una soluzione verificabile: non una demo che sembra funzionare, ma un processo o uno strumento che si possa usare, controllare e migliorare.',approach_p2:"Lavoro con assistenti AI come acceleratori, mantenendo il controllo su requisiti, qualità, test e documentazione. L'AI è un mezzo; affidabilità e utilità sono il risultato.",
+    delivery_kicker:'COME LAVORO',d1_title:'Analisi',d1_desc:'Obiettivo, flusso attuale, punti critici e vincoli.',d2_title:'Perimetro e criteri',d2_desc:'Priorità, fattibilità, deliverable e criteri per verificare il risultato.',d3_title:'Realizzazione',d3_desc:'Prototipo o sviluppo per fasi, con verifiche intermedie.',d4_title:'Verifica e consegna',d4_desc:'Test, limiti noti, documentazione e passaggio operativo.',approach_kicker:'IL MIO APPROCCIO',approach_title:'La tecnologia ha valore quando <em>risolve qualcosa.</em>',approach_p1:'Parto dal problema e dal risultato atteso. Definisco il flusso, scelgo gli strumenti adatti e costruisco una soluzione verificabile: non una demo che sembra funzionare, ma un processo o uno strumento che si possa usare, controllare e migliorare.',approach_p2:"Lavoro con assistenti AI come acceleratori, mantenendo il controllo su requisiti, qualità, test e documentazione. L'AI è un mezzo; affidabilità e utilità sono il risultato.",
     services_kicker:'COSA POSSO FARE',services_title:'Cinque aree per trasformare esigenze concrete in soluzioni digitali.',services_intro:'Dallo sviluppo web all’automazione, fino agli strumenti software e all’analisi dei dati. Ogni attività parte dal problema, definisce un perimetro realistico e punta a un risultato verificabile.',s1_title:'AI & Workflow Automation',s1_desc:'Progetto workflow AI per ricerca, gestione delle informazioni, documenti e attività ripetitive. Definisco input, output, controlli e passaggi tra strumenti; l’automazione viene introdotta dove è utile e verificabile.',s2_title:'Web Design & Development',s2_desc:'Siti professionali, landing page e portfolio con struttura dei contenuti, interfaccia responsive e versioni bilingui. Include fondamentali SEO tecnici e pubblicazione; CMS, e-commerce e backend complessi sono fuori dal perimetro standard.',s3_title:'Custom Software & Python',s3_desc:'Prototipi e strumenti software per esigenze specifiche: applicazioni leggere, API, database e interfacce operative. Il lavoro include requisiti, test e documentazione; complessità e integrazioni vengono valutate prima di definire il perimetro.',s4_title:'Data Analysis & Financial Tools',s4_desc:'Pulizia, trasformazione e lettura dei dati con report ripetibili. In ambito finanziario: riconciliazione di movimenti, logiche FIFO, simulazioni, backtesting e indicatori di rischio. Nessuna raccomandazione personalizzata d’investimento.',s5_title:'Digital Consulting & AI Training',s5_desc:'Analisi iniziale di processi e requisiti, valutazione di strumenti e definizione delle priorità. Sessioni pratiche su AI e Python per professionisti e piccoli team; obiettivi e livello vengono concordati in base al contesto.',s1_case:'Caso studio: STMAA ↗',s2_case1:'Caso studio: iFabbroDEV ↗',s2_case2:'Concept web: Caronno Volley ↗',s3_case:'Caso software: STMAA ↗',s4_case:'Ricerca quantitativa: STMAA ↗',s5_case1:'Metodo applicato: STMAA ↗',s5_case2:'Guide e pubblicazioni ↗',service_note:'CINQUE AREE DI LAVORO · PERIMETRO DEFINITO IN BASE AL PROGETTO.',service_cta:'Descrivimi la tua esigenza ↗',
     projects_kicker:'PROGETTI SELEZIONATI',projects_title:'Dal codice a <em>strumenti reali.</em>',projects_intro:'STMAA è il progetto tecnico che presento pubblicamente: un ambiente di ricerca e validazione per strategie sistematiche. La pagina GitHub permette di esaminare codice, documentazione e stato del lavoro; non è un servizio d’investimento né una promessa di rendimento.',p1_desc:'Ambiente di ricerca e validazione per strategie sistematiche, con attenzione a metodologia, controlli, gestione del rischio e riproducibilità. Progetto in evoluzione; non è un servizio di investimento e non costituisce una promessa di rendimento.',github_note:'Unico progetto GitHub presentato pubblicamente:',
     amazon_group_title:'Pubblicazioni Kindle',amazon_group_desc:'Selezione di pubblicazioni e lavori editoriali.',gumroad_group_title:'Guide e progetti digitali',gumroad_group_desc:'Guide e strumenti sviluppati come progetti editoriali e tecnici.',pub_kicker:'PUBBLICAZIONI & PROGETTI EDITORIALI',pub_title:'Condividere metodi, <em>non solo risultati.</em>',pub_intro:'Pubblico guide e strumenti digitali che traducono competenze tecniche in risorse utilizzabili: AI applicata al lavoro, sviluppo software e Python. Le pagine dei prodotti riportano dettagli, formato e condizioni aggiornate.',pub_status:'Pubblicazioni e prodotti digitali',pub_note:'Le pubblicazioni e i materiali elencati sono presentati esclusivamente come lavori editoriali e progetti realizzati. Non sono presenti collegamenti di acquisto.',
@@ -61,6 +61,38 @@ const langSwitch=document.getElementById('langSwitch');
 function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(copy[next][key])el.innerHTML=copy[next][key]});langSwitch.textContent=next==='it'?'EN':'IT';}
 if(langSwitch){langSwitch.addEventListener('click',()=>setLanguage(language==='it'?'en':'it'));}
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// Copy the public contact address with an accessible status message.
+document.querySelectorAll('[data-copy-email]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const status = document.querySelector('[data-copy-status]');
+    const email = 'fabronimarco@gmail.com';
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } else {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        copied = document.execCommand('copy');
+        field.remove();
+      }
+    } catch (error) {
+      copied = false;
+    }
+    if (status) {
+      status.textContent = copied
+        ? (language === 'en' ? 'Email address copied.' : 'Indirizzo email copiato.')
+        : (language === 'en' ? 'Copy unavailable. Select the email address from the button above.' : 'Copia non disponibile. Seleziona l’indirizzo email dal pulsante qui sopra.');
+    }
+  });
+});
 
 // Contact is handled through a direct mailto link; no form backend is used.
 // Checkout UI is intentionally absent until payments, tax and legal requirements are approved.
