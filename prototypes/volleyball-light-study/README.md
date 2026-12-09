@@ -50,7 +50,7 @@ The route data is stored in `career-route.json`. Its normalized model separates:
 
 The top-level `cities` array is retained as a **renderer-compatibility projection**: one ordered coordinate vertex per active route stop. It can repeat a physical city when the career returns there (for example Siena in 2020–21). It is not the canonical city catalogue; use `locations` for that. The renderer currently consumes this projection to preserve the approved geometry and animation implementation.
 
-The active chronology runs from Lube Macerata through Sarlux Sarroch (2023–24). It includes two separate 2020–21 stints, first Lagonegro and then the return to Siena in December 2020. A candidate 2024–25 Azzurra Alessano affiliation is recorded separately and is not rendered because the available sources conflict with a Volleybox Aurispa Lecce roster entry.
+The active chronology runs from Lube Macerata through Sarlux Sarroch (2023–24), then Aurispa Alessano (2024–25). The athlete directly confirmed the club affiliation and that home matches were played in Tricase. The source name Aurispa Links per la Vita Lecce is retained as a documentary alias. Tricase is the route location for the home-match venue; its coordinates are approximate town-centre coordinates, not exact venue coordinates.
 
 The Lube 1997–99 categories remain explicitly disputed: the biographical summary describes one season in C and one in B1, while the LegaVolley profile records 1998–99 as Lube Banca Marche Treia A1. Do not silently choose one interpretation.
 
@@ -87,3 +87,8 @@ Natural Earth 1:10m is generalized cartography, not survey-grade or cadastral da
 5. Keep all work on the isolated prototype branch until the user separately approves production integration.
 
 The detailed project checkpoint is maintained in [the career prototype status document](../../docs/PROTOTYPE_CARRIERA_STATO_2026-12-09.md).
+
+
+## Athlete confirmation — 2024–25
+
+The athlete confirmed playing for Aurispa Alessano and playing home matches in Tricase. The route model separates the club's Alessano identity from Tricase as the home-match location. Tricase coordinates `[18.35421, 39.93018]` are an approximate town-centre reference, not a surveyed Palazzetto dello Sport coordinate.
