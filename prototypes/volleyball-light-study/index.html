@@ -39,7 +39,7 @@ try{
  const italyResponse=await fetch(new URL("./italy-natural-earth-50m.json",import.meta.url));
  if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
  const LAND=(await italyResponse.json()).coordinates;
- const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,-4.8);camera.lookAt(0,.3,0);
+ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,4.8);camera.lookAt(0,.3,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
  scene.add(new THREE.HemisphereLight(0xd7e1d8,0x111718,1.35));
  const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
