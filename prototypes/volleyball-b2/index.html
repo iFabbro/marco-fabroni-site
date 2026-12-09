@@ -2,8 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101416">
-<title>Volleyball Career — B2 3D Model</title>
-<meta name="description" content="Prototipo isolato B2: modello topografico tridimensionale dell'Italia e pallone classico bianco da pallavolo.">
+<title>Volleyball Career — B3 Ball Physics</title>
+<meta name="description" content="Prototipo isolato B3: fisica del pallone classico bianco su un modello topografico statico dell’Italia.">
 <style>
 :root{color-scheme:dark;--bg:#101416;--panel:#171d1f;--text:#eef1eb;--muted:#a0aaa4;--dim:#8f9b94;--acid:#c7ef76;--blue:#0757a6;--yellow:#f4d21f;--line:rgba(230,239,229,.13);--mono:"DM Mono",monospace;--sans:"Manrope",Arial,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}body{overflow-x:hidden}.shell{width:min(1280px,calc(100% - 64px));margin:auto}.top{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand,.meta,.eyebrow,.stage-label,.legend,.note small,.disclaimer{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}.brand{font-size:11px}.brand span{color:var(--acid)}.meta{font-size:9px;color:var(--dim)}main{padding:52px 0 42px}.eyebrow{font-size:10px;color:var(--acid)}.heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-top:16px}.heading h1{font-size:clamp(34px,4.8vw,60px);font-weight:500;letter-spacing:-.06em;line-height:1.04;margin:0}.heading p{max-width:380px;color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 4px}.stage{position:relative;margin-top:34px;height:min(70vh,760px);min-height:580px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 46%,#202929 0%,#151c1d 48%,#101416 82%);overflow:hidden}.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(230,239,229,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(230,239,229,.025) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(transparent,black 13%,black 87%,transparent);pointer-events:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.stage-label{position:absolute;z-index:2;pointer-events:none;font-size:9px;color:var(--dim)}.tl{top:20px;left:22px}.tr{top:20px;right:22px;text-align:right}.bl{bottom:20px;left:22px}.br{bottom:20px;right:22px;text-align:right}.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted);font:12px/1.8 var(--mono)}.toolbar{display:flex;align-items:center;gap:18px;margin-top:15px;flex-wrap:wrap}.legend{display:flex;align-items:center;gap:18px;font-size:9px;color:var(--dim)}.key{display:inline-flex;align-items:center;gap:8px}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block}.blue{background:var(--blue)}.yellow{background:var(--yellow)}.acid{width:18px;height:1px;background:var(--acid);display:inline-block}.controls{display:flex;gap:8px;margin-left:auto}.controls button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 13px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.controls button:hover,.controls button:focus-visible{border-color:var(--acid);color:var(--acid);outline:none}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}.note{background:var(--bg);padding:22px 24px}.note small{font-size:9px;color:var(--acid)}.note h2{font-size:15px;font-weight:500;margin:10px 0 7px}.note p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.disclaimer{font-size:9px;line-height:1.8;color:var(--dim);margin-top:20px;letter-spacing:.06em;text-transform:none}@media(max-width:760px){.shell{width:calc(100% - 36px)}.top{height:66px}.meta{font-size:8px}.heading{display:block}.heading p{margin-top:16px}.stage{height:66vh;min-height:520px;margin-top:25px}.stage-label{font-size:8px}.tl,.bl{left:13px}.tr,.br{right:13px}.toolbar{align-items:flex-start}.legend{flex-wrap:wrap}.controls{width:100%;margin:4px 0 0}.controls button{flex:1}.notes{grid-template-columns:1fr}.note{padding:18px 20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -11,21 +11,21 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
 </head>
 <body><div class="shell">
-<header class="top"><div class="brand">MF <span>/</span> VOLLEYBALL CAREER</div><div class="meta">B2 · 3D MODEL STUDY</div></header>
+<header class="top"><div class="brand">MF <span>/</span> VOLLEYBALL CAREER</div><div class="meta">B3 · BALL PHYSICS STUDY</div></header>
 <main>
-<div class="eyebrow">Prototype / 02 — Topographic instrument</div>
-<div class="heading"><h1>Una geografia reale.<br><span style="color:var(--acid)">Un pallone riconoscibile.</span></h1><p>Modello tridimensionale su geometrie Natural Earth. Il pallone adotta una livrea classica bianca, con pannelli e cuciture grigio chiaro.</p></div>
-<section class="stage" id="stage" aria-label="Modello tridimensionale topografico dell'Italia e pallone da pallavolo blu e giallo">
-<div class="stage-label tl">ITALY / NATURAL EARTH 1:50M</div><div class="stage-label tr">GRAPHITE STUDIO · B2</div><div class="stage-label bl">CLASSIC WHITE VOLLEYBALL</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
+<div class="eyebrow">Prototype / 03 — Ball physics</div>
+<div class="heading"><h1>Una geografia reale.<br><span style="color:var(--acid)">Un pallone riconoscibile.</span></h1><p>Studio della dinamica del pallone bianco su una geografia tridimensionale statica. La simulazione non contiene tappe o dati reali della carriera.</p></div>
+<section class="stage" id="stage" aria-label="Modello tridimensionale statico dell’Italia con simulazione fisica di un pallone bianco">
+<div class="stage-label tl">ITALY / NATURAL EARTH 1:50M</div><div class="stage-label tr">GRAPHITE STUDIO · B3</div><div class="stage-label bl">GRAVITY · IMPACT · REBOUND</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
 <div class="fallback" id="fallback">Caricamento della scena 3D…</div>
 </section>
 <div class="toolbar"><div class="legend"><span class="key"><i class="swatch" style="background:#e8e9e3"></i> Guscio bianco</span><span class="key"><i class="swatch" style="background:#77817c"></i> Cuciture</span><span class="key"><i class="acid"></i> Curve topografiche</span></div></div>
 <section class="notes">
 <article class="note"><small>01 / GEOGRAFIA</small><h2>Profilo geografico</h2><p>Penisola, Sicilia e Sardegna derivano da poligoni Natural Earth 1:50m. Il volume laterale e il rilievo procedurale danno profondità senza trasformare la scena in una mappa turistica.</p></article>
 <article class="note"><small>02 / PALLONE</small><h2>Classico pallone bianco</h2><p>Guscio bianco avorio, pannellatura sferica e cuciture grigio chiaro. Superficie leggermente materica, senza marchi o scritte.</p></article>
-<article class="note"><small>03 / MATERIALI</small><h2>Graphite studio</h2><p>Italia e camera restano ferme. Nessuna rotazione, ombra, controllo orbitale o animazione ambientale. B3 introdurrà esclusivamente il movimento fisico del pallone.</p></article>
+<article class="note"><small>03 / FISICA</small><h2>Movimento del solo pallone</h2><p>Gravità, collisione con il rilievo, restituzione, dissipazione, rotazione legata alla velocità e deformazione visiva breve all’impatto. Italia e camera restano immobili.</p></article>
 </section>
-<p class="disclaimer">B2 — STUDIO STATICO DEL MODELLO 3D, NON SIMULAZIONE FISICA. I confini costieri sono una semplificazione Natural Earth 1:50m (pubblico dominio); il rilievo è procedurale, non altimetria misurata. Il pallone è un modello originale con livrea classica bianca, pannelli e cuciture neutre; non riproduce un prodotto o un marchio specifico. Italia, camera e pallone restano immobili. Nessuna ombra, rotazione o controllo interattivo. B3 aggiungerà esclusivamente la fisica del pallone. Three.js è caricato da CDN per il prototipo isolato.</p>
+<p class="disclaimer">B3 — STUDIO DELLA FISICA DEL SOLO PALLONE. I confini costieri sono una semplificazione Natural Earth 1:50m (pubblico dominio); il rilievo è procedurale, non altimetria misurata. Il pallone è un modello originale con livrea classica bianca, pannelli e cuciture neutre; non riproduce un prodotto o un marchio specifico. Italia e camera restano immobili. Il pallone segue una traiettoria dimostrativa continua con gravità, collisioni, rimbalzi e deformazione controllata. I punti di trasferimento sono solo di test e non rappresentano città o tappe reali. Three.js è caricato da CDN per il prototipo isolato.</p>
 </main></div>
 <script type="module">
 import * as THREE from "three";
@@ -102,11 +102,57 @@ try{
   for(let i=0;i<=180;i++){const a=i/180*Math.PI*2;points.push(new THREE.Vector3(ringRadius*Math.cos(a),latitude,ringRadius*Math.sin(a)));}
   ballGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),200,.0028,5,true),seamMat));
  }
- // Static B2 composition. Only B3 will introduce ball movement.
- ballGroup.position.set(.9,1.05,.3);
+ // B3 physics: only the ball moves. Map geometry, terrain and camera stay fixed.
+ const route=[[-2.65,2.03],[-1.84,2.31],[-.70,1.62],[-.75,1.09],[-.14,.62],[-.08,-.25],[.2,-.5],[.4,-.6],[.52,-.65],[.65,-.8],[.75,-.9],[.85,-1.01],[1.68,-1.16],[1.8,-1.7],[2.10,-2.41],[1.60,-2.99],[2.10,-2.41],[1.8,-1.7],[1.68,-1.16],[.85,-1.01],[.75,-.9],[.65,-.8],[.52,-.65],[.4,-.6],[.2,-.5],[-.08,-.25],[-.14,.62],[-.75,1.09],[-.70,1.62],[-1.84,2.31]];
+ const surfaceAt=(x,z)=>worldPolys.some(poly=>pointIn([x,z],poly)) ? .265+elev(x,z) : null;
+ let waypointIndex=1,impactPulse=0,lastFrame=0;
+ const velocity=new THREE.Vector3(1.2,3.25,.42);
+ const start=route[0],startGround=surfaceAt(start[0],start[1])??.25;
+ ballGroup.position.set(start[0],startGround+radius+.78,start[1]);
+ const gravity=9.81,restitution=.68,horizontalDamping=.94;
  const render=()=>renderer.render(scene,camera);
  const resize=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);render();};
  new ResizeObserver(resize).observe(stage);resize();
- status.textContent="STATIC MODEL / B3 WILL ADD BALL PHYSICS";
+ function tick(now){
+  const dt=lastFrame?Math.min((now-lastFrame)/1000,.032):0;lastFrame=now;
+  if(dt>0){
+   velocity.y-=gravity*dt;
+   ballGroup.position.x+=velocity.x*dt;
+   ballGroup.position.y+=velocity.y*dt;
+   ballGroup.position.z+=velocity.z*dt;
+   const ground=surfaceAt(ballGroup.position.x,ballGroup.position.z);
+   if(ground!==null && ballGroup.position.y-radius<=ground && velocity.y<0){
+    ballGroup.position.y=ground+radius;
+    const impactSpeed=-velocity.y;
+    velocity.y=impactSpeed*restitution;
+    if(impactSpeed<3.1)velocity.y+=1.25; // Controlled transfer impulse offsets dissipated energy.
+    velocity.x*=horizontalDamping;velocity.z*=horizontalDamping;
+    impactPulse=1;
+    let target=route[waypointIndex%route.length];
+    let dx=target[0]-ballGroup.position.x,dz=target[1]-ballGroup.position.z;
+    let distance=Math.hypot(dx,dz)||1;
+    if(distance<.78){
+     waypointIndex++;
+     target=route[waypointIndex%route.length];
+     dx=target[0]-ballGroup.position.x;dz=target[1]-ballGroup.position.z;
+     distance=Math.hypot(dx,dz)||1;
+    }
+    const impulse=1.25;
+    velocity.x=dx/distance*impulse;
+    velocity.z=dz/distance*impulse;
+
+   }
+   // Rotation follows translational velocity; there is no independent idle spin.
+   ballGroup.rotation.z+=velocity.x/radius*dt;
+   ballGroup.rotation.x-=velocity.z/radius*dt;
+   impactPulse=Math.max(0,impactPulse-dt*9);
+   const squash=impactPulse*.12;
+   ballGroup.scale.set(1+squash*.45,1-squash,1+squash*.45);
+   render();
+  }
+  requestAnimationFrame(tick);
+ }
+ status.textContent="BALL PHYSICS ACTIVE / MAP + CAMERA LOCKED";
+ requestAnimationFrame(tick);
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il modello resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
