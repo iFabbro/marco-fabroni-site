@@ -128,7 +128,8 @@ try{
   const labels=seasons.map(season=>season.label);
   const uncertain=seasons.some(season=>season.status==="category_discrepancy");
   const levels=[...new Set(seasons.map(season=>season.level).filter(Boolean))];
-  const levelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
+  const rawLevelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
+  const levelLabel=rawLevelLabel.replace(/promozione\s+in\s+(?:A[123]|Superlega)/gi,"🥇");
   stopUi.count.textContent="TAPPA "+String(index+1).padStart(2,"0")+" / "+String(stopCount).padStart(2,"0");
   stopUi.club.textContent=club?.name||"Società non disponibile";
   stopUi.season.textContent=labels.length?labels.join(" · "):"Stagione non disponibile";
