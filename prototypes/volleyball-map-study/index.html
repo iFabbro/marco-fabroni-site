@@ -185,7 +185,7 @@ function makeTerrainMesh(polygon,cache,map,terrainMaterial){
     positions.push(x,BASE_Y+h*HEIGHT_SCALE,z);
     colors.push(...colorForHeight(h));
    }
-   indices.push(start,start+1,start+2,start,start+2,start+3);cells++;
+   indices.push(start,start+2,start+1,start,start+3,start+2);cells++;
   }
  }
  if(!cells)return 0;
