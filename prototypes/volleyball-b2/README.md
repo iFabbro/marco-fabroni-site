@@ -37,8 +37,8 @@ The map and camera remain fixed. B3 animates only the ball; resize adapts the re
 
 - Natural Earth is generalized cartography, not survey-grade coastline data.
 - The elevation is procedural visual relief, not a measured DEM.
-- The visual reference is the classic white Mikasa specific branded model. Official product material describes an 18-panel design and a double-dimpled microfiber surface. This is an original, simplified visual interpretation, not an exact or certified product replica. It contains no Mikasa logo, name, lettering or other brand mark. References: https://mikasasports.com/shop/indoor-volleyball/v200w/ and https://mikasasports.com/the-new-v200w/
-- B2 contains no gravity, collision, bounce, trajectory, rotation, deformation, city marker or real career data. B3 is reserved exclusively for the ball's physical movement; the map and camera remain fixed.
+- The ball uses a generic classic-white volleyball appearance. It does not reproduce a specific commercial product or brand.
+- The B2 baseline was static and contained no gravity, collision, bounce, trajectory, rotation or deformation. B3 adds only ball movement; the map and camera remain fixed. No city markers or real career data are included.
 - B4 will separately address the localized topographic impact signal.
 - Three.js is loaded from CDN for this isolated prototype; this is not a production dependency.
 - Performance must be measured on the target iMac and mobile devices; no frame-rate guarantee is made.
