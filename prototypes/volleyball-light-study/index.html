@@ -54,7 +54,7 @@ try{
  const accentMat=new THREE.LineBasicMaterial({color:0xc7ef76,transparent:true,opacity:.38});
  const worldPolys=LAND.map(scaleGeo);
  function makeLand(poly){
-  const shape=new THREE.Shape();shape.moveTo(poly[0][0],poly[0][1]);for(let i=1;i<poly.length;i++)shape.lineTo(poly[i][0],poly[i][1]);shape.closePath();
+  const shape=new THREE.Shape();shape.moveTo(poly[0][0],-poly[0][1]);for(let i=1;i<poly.length;i++)shape.lineTo(poly[i][0],-poly[i][1]);shape.closePath();
   const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.045,bevelThickness:.055}),[topMat,sideMat]);base.rotation.x=-Math.PI/2;base.position.y=-.12;map.add(base);
   const minX=Math.min(...poly.map(p=>p[0])),maxX=Math.max(...poly.map(p=>p[0])),minZ=Math.min(...poly.map(p=>p[1])),maxZ=Math.max(...poly.map(p=>p[1]));
   const step=.095,positions=[],colors=[],indices=[];
