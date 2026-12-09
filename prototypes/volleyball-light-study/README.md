@@ -16,7 +16,7 @@ Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is requi
 
 ## Current visual scope
 
-- Recognizable Italy outline from Natural Earth 1:10m, including the main islands and the minor-island features supplied by the dataset.
+- Recognizable Italy outline from the Natural Earth 1:10m Italy country feature, retaining the peninsula, Sicily and Sardinia while excluding detached minor-island fragments.
 - Flat graphite top surface with a shallow extruded side wall, to create a suspended object without artificial elevation.
 - Fixed, slight tilt around the horizontal axis; the map and camera do not animate.
 - One continuous acid-green luminous beam with a compact moving intensity pulse and trail.
@@ -42,4 +42,4 @@ The closed final-to-first segment is only a visual device to make the animation 
 
 This is a controlled visual composition, not a fluid-dynamics or optical simulation. The beam shader animates light intensity along a tube mesh; it does not simulate laser propagation, reflection, refraction or physical interaction with the surface.
 
-Natural Earth 1:10m is generalized cartography, not survey-grade or cadastral data. The shallow extrusion is a presentation treatment, not geographic elevation. Browser rendering, projection proportions, island visibility, reduced-motion behavior and performance still require local visual review on the target Intel iMac and a mobile viewport. No browser-render or performance pass is claimed by this commit.
+Natural Earth 1:10m is generalized cartography, not survey-grade or cadastral data. The separate minor-island point features have been excluded to avoid detached specks and misplaced-looking fragments. The shallow extrusion is a presentation treatment, not geographic elevation. Browser rendering, projection proportions, island visibility, reduced-motion behavior and performance still require local visual review on the target Intel iMac and a mobile viewport. No browser-render or performance pass is claimed by this commit.
