@@ -92,12 +92,12 @@ try{
  const head=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),new THREE.MeshBasicMaterial({color:0xf0ffc5}));scene.add(head);
  const headLight=new THREE.PointLight(0xc7ef76,2.4,2.4,2);scene.add(headLight);
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const clock=new THREE.Clock();let elapsed=0,frame=0;
- const resize=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
- const render=()=>{const t=route.getPointAt(elapsed);head.position.copy(t);headLight.position.copy(t);beamMaterial.uniforms.uTime.value=elapsed;haloMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
- const resizeObserver=new ResizeObserver(()=>{resize();render();});resizeObserver.observe(stage);resize();
- if(reduced){elapsed=0;render();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent="CONTINUOUS LOOP / LIGHT IN MOTION";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;render();};animate();}
+ const clock=new THREE.Clock();let elapsed=0;
+ const resizeLightScene=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
+ const renderLightScene=()=>{const t=route.getPointAt(elapsed);head.position.copy(t);headLight.position.copy(t);beamMaterial.uniforms.uTime.value=elapsed;haloMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
+ const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
+ if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
+ else{status.textContent="CONTINUOUS LOOP / LIGHT IN MOTION";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
