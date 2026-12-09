@@ -92,7 +92,8 @@ try{
   // Procedural cartographic isolines: visual linework only, not measured elevation data.
   let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
   for(const point of outer2){minX=Math.min(minX,point.x);maxX=Math.max(maxX,point.x);minY=Math.min(minY,point.y);maxY=Math.max(maxY,point.y);}
-  const insideLand=point=>THREE.ShapeUtils.isPointInsidePolygon(point,outer2)&&!holes2.some(hole=>THREE.ShapeUtils.isPointInsidePolygon(point,hole));
+  const pointInRing=(point,ring)=>{let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a.y>point.y)!==(b.y>point.y)&&point.x<(b.x-a.x)*(point.y-a.y)/(b.y-a.y)+a.x)inside=!inside;}return inside;};
+  const insideLand=point=>pointInRing(point,outer2)&&!holes2.some(hole=>pointInRing(point,hole));
   const field=(x,y)=>Math.sin(x*1.12+Math.sin(y*.82)*.72)*.24+Math.cos(y*1.48-x*.38)*.2+Math.sin((x+y)*2.15)*.08;
   const step=.105,levels=[-.34,-.22,-.1,.02,.14,.26,.38],segments=[];
   for(let y=minY;y<maxY;y+=step){
