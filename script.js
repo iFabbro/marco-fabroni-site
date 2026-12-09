@@ -110,3 +110,46 @@ document.addEventListener('click', event => {
     window.plausible('GitHub Link Click');
   }
 });
+
+/* Workflow simulator — deterministic visual demonstration only. */
+(() => {
+  const root=document.querySelector('[data-wf-widget]');
+  if(!root)return;
+  const data={
+    it:{
+      docs:{inTitle:"PDF, email e allegati sparsi",inList:["Fatture e contratti in formati eterogenei","Copia-incolla manuale su fogli Excel","Rischio di errori e dati mancanti"],midTitle:"Parsing strutturato e validazione",midList:["Estrazione campi con schema definito","Controllo importi e deduplica","Log verificabile delle eccezioni"],outTitle:"Archivio SQLite / CSV normalizzato",outList:["Record strutturati per gestionale o BI","Riferimento al file sorgente","Elaborazione ripetibile"],log:'extract_docs(batch="fatture_q4")\nvalidated_records: 48/48 [DEMO]'},
+      report:{inTitle:"Esportazioni CSV multi-piattaforma",inList:["File da CRM, advertising e vendite","Date e valute non allineate","Ricostruzione manuale dei report"],midTitle:"ETL Python deterministico",midList:["Pulizia, join e normalizzazione","Calcolo KPI su regole condivise","Controlli su anomalie"],outTitle:"Report operativo e sintesi",outList:["Tabella consolidata e grafici","Riepilogo dei punti di attenzione","Output ripetibile"],log:'build_weekly_etl(sources=4)\nanomalies: 0 [DEMO]'},
+      finance:{inTitle:"Storici prezzi e posizioni",inList:["Serie storiche OHLCV e movimenti","Valutazioni non testate oggettivamente","Difficoltà nel misurare il rischio"],midTitle:"Backtest e risk engine",midList:["Regole deterministiche e sizing","Controlli out-of-sample","Verifiche anti-lookahead"],outTitle:"Report quantitativo replicabile",outList:["Metriche di rischio e drawdown","Log degli ordini simulati","Limiti e assunzioni documentati"],log:'run_risk_audit(window="5Y")\nchecks: illustrative only [DEMO]'}
+    },
+    en:{
+      docs:{inTitle:"Scattered PDFs, emails and attachments",inList:["Invoices and contracts in mixed formats","Manual copy-and-paste into spreadsheets","Risk of errors and missing data"],midTitle:"Structured parsing and validation",midList:["Field extraction against a defined schema","Amount checks and deduplication","Traceable exception log"],outTitle:"Normalized SQLite / CSV archive",outList:["Structured records for business tools or BI","Reference to the source file","Repeatable processing"],log:'extract_docs(batch="invoices_q4")\nvalidated_records: 48/48 [DEMO]'},
+      report:{inTitle:"Multi-platform CSV exports",inList:["CRM, advertising and sales files","Inconsistent dates and currencies","Manual report reconstruction"],midTitle:"Deterministic Python ETL",midList:["Cleaning, joins and normalization","KPI calculation against shared rules","Anomaly checks"],outTitle:"Operational report and summary",outList:["Consolidated tables and charts","Summary of items requiring attention","Repeatable output"],log:'build_weekly_etl(sources=4)\nanomalies: 0 [DEMO]'},
+      finance:{inTitle:"Price history and portfolio positions",inList:["OHLCV series and portfolio movements","Decisions without objective testing","Difficulty measuring risk"],midTitle:"Backtest and risk engine",midList:["Deterministic rules and position sizing","Out-of-sample checks","Look-ahead bias controls"],outTitle:"Reproducible quantitative report",outList:["Risk and drawdown metrics","Simulated order log","Documented limits and assumptions"],log:'run_risk_audit(window="5Y")\nchecks: illustrative only [DEMO]'}
+    }
+  };
+  const labels={it:{ready:"PRONTO",running:"IN ELABORAZIONE",done:"SIMULAZIONE COMPLETATA",start:"Seleziona uno scenario e avvia la simulazione.",run:"Esegui flusso ↻"},en:{ready:"READY",running:"PROCESSING",done:"SIMULATION COMPLETE",start:"Select a scenario and run the simulation.",run:"Run workflow ↻"}};
+  let scenario="docs",busy=false,timer=null;
+  const $=s=>root.querySelector(s);
+  function language(){return document.documentElement.lang.toLowerCase().startsWith("en")?"en":"it"}
+  function render(){
+    const lang=language(),item=data[lang][scenario];
+    ["inTitle","midTitle","outTitle"].forEach((key,i)=>{$('[data-field="'+key+'"]').textContent=item[key]});
+    ["inList","midList","outList"].forEach((key)=>{const list=$('[data-field="'+key+'"]');list.replaceChildren(...item[key].map(value=>{const li=document.createElement("li");li.textContent=value;return li}))});
+    root.querySelectorAll("[data-scenario]").forEach(button=>{const active=button.dataset.scenario===scenario;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
+    $(".wf-status").textContent=labels[lang].ready;$(".wf-log").textContent=labels[lang].start;$(".wf-run").textContent=labels[lang].run;
+    root.querySelectorAll(".wf-card").forEach(card=>card.classList.remove("is-processing","is-done"));
+  }
+  root.querySelectorAll("[data-scenario]").forEach(button=>button.addEventListener("click",()=>{if(busy)return;scenario=button.dataset.scenario;render()}));
+  $(".wf-run").addEventListener("click",()=>{
+    if(busy)return;busy=true;const lang=language(),cards=[...root.querySelectorAll(".wf-card")],pulse=[...root.querySelectorAll(".wf-pulse")],reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $(".wf-run").disabled=true;$(".wf-status").textContent=labels[lang].running;$(".wf-log").textContent="> "+(lang==="it"?"Avvio simulazione...":"Starting simulation...");
+    cards.forEach(card=>card.classList.remove("is-done","is-processing"));
+    let step=0;
+    const finish=()=>{cards.forEach(card=>{card.classList.remove("is-processing");card.classList.add("is-done")});$(".wf-log").textContent="> "+data[language()][scenario].log;$(".wf-status").textContent=labels[language()].done;$(".wf-run").disabled=false;busy=false;timer=null};
+    if(reduced){finish();return}
+    timer=window.setInterval(()=>{if(step>0)cards[step-1].classList.replace("is-processing","is-done");if(step<3){cards[step].classList.add("is-processing");pulse.forEach((dot,i)=>dot.setAttribute("cx",String(160+step*150+i*300)));step++;return}window.clearInterval(timer);finish()},520);
+  });
+  const observer=new MutationObserver(()=>{if(!busy)render()});
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  render();
+})();
