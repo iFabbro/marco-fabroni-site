@@ -21,7 +21,7 @@ Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is requi
 - Route the flow through approximate real coordinates of the clubs' cities, in provisional chronological order.
 - Do not render separate city markers or luminous dots in this stage.
 - Close the final-to-first segment so the animation loops continuously.
-- Keep the camera and terrain static, with north at the top of the frame.
+- Keep the camera and terrain static, with a slight horizontal-axis tilt.
 - Respect `prefers-reduced-motion` by showing a static trace.
 
 ## Coordinate and chronology caveat
@@ -32,10 +32,10 @@ The closed last-to-first segment is a visual continuity device, not a claim abou
 
 ## Important limits
 
-This is a visual composition, not a fluid-dynamics or optical simulation. The filaments are parallel tube meshes; no Navier–Stokes flow, physical diffusion, reflection, refraction or terrain interaction is modelled. Natural Earth 1:50M is generalized cartography; terrain elevation is procedural, not measured. Performance has not been benchmarked on the target iMac or mobile devices. No frame-rate guarantee is made.
+This is a visual composition, not a fluid-dynamics or optical simulation. The filaments are parallel tube meshes; no Navier–Stokes flow, physical diffusion, reflection, refraction or terrain interaction is modelled. Natural Earth 1:10M is generalized cartography; terrain elevation is procedural, not measured. Performance has not been benchmarked on the target iMac or mobile devices. No frame-rate guarantee is made.
 
 No production page, navigation, analytics, legal content, hosting, DNS or deploy configuration is changed.
 
 ## Cartografia
 
-La sagoma dell'Italia è ricavata dalla geometria GeoJSON **Natural Earth 1:50m, Admin 0 Countries** (`italy-natural-earth-50m.json`), estratta dal feature `Italy` del dataset Natural Earth. La stessa proiezione geografica alimenta costa estrusa, terreno e traiettoria. Natural Earth è distribuito come dato cartografico di pubblico dominio. La geometria è generalizzata a scala 1:50m e non è adatta a misure catastali o navigazione.
+La sagoma dell'Italia è ricavata dalla geometria GeoJSON **Natural Earth 1:10m, Admin 0 Countries** (`italy-natural-earth-10m.json`), estratta dal feature `Italy` del dataset Natural Earth. La stessa proiezione geografica alimenta costa estrusa, terreno e traiettoria. Natural Earth è distribuito come dato cartografico di pubblico dominio. La geometria è generalizzata a scala 1:50m e non è adatta a misure catastali o navigazione.
