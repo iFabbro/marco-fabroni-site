@@ -117,3 +117,14 @@ Non presentare i controlli non eseguiti come superati. Il controllo statico dei 
 ## Aggiornamento conferma 2024–25
 
 Conferma diretta acquisita: Aurispa Alessano, gare casalinghe a Tricase. La tappa è stata promossa da candidata ad attiva. Il modello distingue la sede societaria (Alessano) dalla località delle gare casalinghe (Tricase). Coordinate Tricase approssimate al centro urbano `[18.35421, 39.93018]`; non sono coordinate certificate dell'impianto.
+
+
+## 8. Livello informativo sincronizzato — implementazione iniziale
+
+È stato aggiunto sotto la mappa un pannello compatto che mostra la tappa attiva: società, stagione/i, località e categoria. Il pannello non introduce marker, pallini o etichette sulla cartina.
+
+La progressione informativa usa le posizioni delle tappe proiettate sulla curva tramite campionamento monotono in arc-length, coerente con il parametro usato da `TubeGeometry`. In questo modo il cambio tappa segue la posizione geografica della punta e non una divisione temporale uniforme. Le città ripetute vengono gestite rispettando l'ordine della sequenza.
+
+Le categorie con `category_discrepancy` sono mostrate come "Categoria da verificare"; i livelli nulli come "Categoria non disponibile". Il dato non viene completato per inferenza. In modalità `prefers-reduced-motion` la traccia resta statica e il pannello mostra la prima tappa.
+
+**Verifiche ancora necessarie:** controllo visivo nel browser per tutte le transizioni, in particolare Siena 2016–18 / ritorno 2020–21, Tricase 2024–25 e il ciclo finale; verifica mobile, tastiera/lettori di schermo e comportamento reale della modalità movimento ridotto. La geometria, la camera, l'orientamento e il fragment shader approvati non sono stati modificati.
