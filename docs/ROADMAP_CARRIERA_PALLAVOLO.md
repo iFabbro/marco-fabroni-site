@@ -18,7 +18,7 @@ La sezione dovrà essere coerente con il sito personale, ma avere una propria id
 ### Mappa e pallina
 
 - Sagoma geografica dell'Italia, resa con profondità/prospettiva tridimensionale stilizzata.
-- Una pallina rossa è il filo conduttore dell'intera carriera.
+- Una pallina da pallavolo blu/gialla è il filo conduttore dell'intera carriera.
 - La pallina si muove in un ciclo continuo e fluido, visitando i punti geografici delle città in cui si è giocato.
 - La sequenza segue la cronologia delle stagioni, dal periodo più antico al più recente.
 - Ogni rimbalzo deve corrispondere al punto geografico della città rappresentata, non a una posizione decorativa arbitraria.
@@ -31,7 +31,6 @@ La pallina deve suggerire un comportamento fisico credibile:
 - accelerazione durante la caduta;
 - impatto leggibile sul piano geografico;
 - rimbalzo con gravità e perdita progressiva di energia;
-- ombra coerente con altezza e prospettiva;
 - squash/stretch molto contenuti, senza effetto caricaturale;
 - traiettorie e transizioni fluide, senza scatti o pause artificiali;
 - continuità del moto e loop senza stacco percepibile.
@@ -64,43 +63,43 @@ La Fase B è suddivisa in cinque passaggi sequenziali. Ogni passaggio ha un obie
 |---|---|
 | **B1 — Direzione artistica** | Definire mappa, materiali, luci, pallina e composizione coerenti con il sito. |
 | **B2 — Modello 3D** | Realizzare una cartina italiana tridimensionale e una vera pallina da pallavolo. |
-| **B3 — Fisica** | Implementare gravità, collisioni, rimbalzi, rotazione e deformazione. |
+| **B3 — Fisica** | Implementare esclusivamente il movimento fisico del pallone: gravità, collisioni, rimbalzi e deformazione controllata. Italia e camera restano fisse. |
 | **B4 — Segnale d'impatto** | Realizzare l'impulso luminoso topografico. |
 | **B5 — Verifica** | Valutare qualità visiva, fluidità, performance e comportamento su desktop e mobile. |
 
 #### B1 — Direzione artistica
 
-**Scopo:** fissare una direzione visiva concreta prima di costruire geometrie, shader o simulazioni.
+**Stato: approvata dall'utente il 9 dicembre 2026.**
 
-Deliverable:
-- studio della sagoma geografica italiana, con coste riconoscibili e una resa da modello topografico tridimensionale sospeso;
-- palette graphite/antracite coerente con il sito, dettagli topografici e accenti verde acido dosati;
-- pallina da pallavolo rossa come protagonista assoluta, con pannelli, cuciture, materiale e riflessi credibili;
-- schema di illuminazione, prospettiva, camera, profondità, ombre e gerarchia della composizione;
-- definizione del segnale d'impatto: impulso luminoso sottile che si propaga sulla superficie e lascia una traccia puntuale;
-- tavole o scena statica di riferimento sufficienti a valutare il linguaggio visivo prima di implementare la fisica.
+Direzione: **topographic instrument / graphite studio**. Italia sospesa in prospettiva obliqua, coste riconoscibili, rilievi selettivi, materiale graphite/minerale, luce radente e accento verde acido limitato ai dettagli tecnici.
 
-**Fuori scope B1:** timeline reale, città e squadre, fisica completa, integrazione nel sito. Il risultato deve essere approvato prima di B2.
+Il pallone è **bianco**, tridimensionale, con pannelli sferici, cuciture grigio chiaro e superficie leggermente materica. Non deve contenere logo, scritte o marchi. La scelta del bianco sostituisce la precedente proposta blu/gialla.
 
 #### B2 — Modello 3D
 
-- costruire una superficie italiana tridimensionale con profilo geografico riconoscibile, profondità e dettagli topografici;
-- modellare una pallina da pallavolo tridimensionale con pannelli e cuciture;
-- impostare materiali, luci, camera e ombre coerenti con la direzione approvata in B1;
-- mantenere la scena isolata e predisporre un fallback statico;
-- valutare librerie e asset in base a qualità, licenza, peso, compatibilità e manutenzione.
+- usare geometrie geografiche documentate per il profilo italiano, includendo penisola, Sicilia e Sardegna; registrare fonte, scala e limiti cartografici;
+- costruire volume estruso, pareti laterali, superficie topografica e curve di livello con resa credibile;
+- distinguere i dati geografici reali dal rilievo procedurale o artistico: non presentare una stilizzazione come altimetria misurata;
+- modellare un pallone classico bianco: guscio avorio, pannelli sferici, cuciture grigio chiaro e micro-texture; nessun logo, scritta o marchio;
+- non riprodurre un prodotto o un marchio specifico;
+- mantenere Italia e camera fisse; il pallone è anch'esso immobile in B2;
+- eliminare ombre, rotazioni a vuoto, oscillazioni decorative, controlli orbit/zoom e ogni animazione ambientale;
+- mantenere la scena isolata dal sito pubblico e predisporre un fallback statico;
+- documentare dipendenze, licenze, peso, compatibilità e performance sul target hardware.
 
-**Gate:** approvazione della resa 3D e della leggibilità della mappa prima di B3.
+**Gate:** B2 fornisce la geometria italiana e il pallone bianco statico; la verifica visiva locale resta necessaria per approvare la resa prima dell'integrazione.
 
 #### B3 — Fisica
 
-- implementare gravità e integrazione temporale stabile;
-- rilevare le collisioni tra pallina e superficie della mappa;
+B3 riguarda esclusivamente la fisica del pallone. La geografia e la camera restano immobili e non ricevono animazioni.
+
+- implementare gravità e integrazione temporale stabile sul solo pallone;
+- rilevare le collisioni tra pallone e superficie della mappa;
 - calcolare rimbalzi con restituzione e dissipazione dell'energia;
-- collegare rotazione e velocità al moto;
+- collegare l'eventuale rotazione alla velocità e alle collisioni: nessuno spin autonomo o decorativo;
 - applicare una deformazione visiva controllata in prossimità dell'impatto, distinguendola dalla simulazione del corpo rigido;
 - governare i trasferimenti tra punti geograficamente distanti con impulsi direzionali controllati, senza fingere che la sola gravità produca lo spostamento;
-- mantenere ombra e prospettiva coerenti con l'altezza della pallina.
+- non introdurre ombre, animazioni della mappa, movimenti di camera o altri elementi in movimento.
 
 **Gate:** moto credibile, stabile e continuo, senza scatti o teletrasporti evidenti.
 
@@ -149,7 +148,7 @@ Non dedurre coordinate o città dal solo nome abbreviato del club quando esiston
 
 - offrire una timeline testuale o elenco cronologico equivalente;
 - rendere le tappe navigabili da tastiera e comprensibili agli screen reader;
-- fornire controlli per pausa/ripresa o consultazione manuale, se l'animazione automatica è presente;
+- valutare controlli di pausa/ripresa o consultazione manuale solo dopo aver verificato che non compromettano la gerarchia visiva;
 - rispettare `prefers-reduced-motion`, sostituendo il moto continuo con una rappresentazione statica o una navigazione non animata;
 - garantire che le informazioni non siano comunicate soltanto tramite colore o movimento;
 - verificare desktop, mobile, tastiera, focus, contrasto, responsive, errori console e prestazioni;
@@ -305,6 +304,6 @@ Le fonti seguenti sono punti di partenza e hanno peso diverso. Le informazioni d
 
 ## 9. Prossima attività autorizzata
 
-Il prossimo passaggio è **B1 — Direzione artistica**. Definire e far approvare il linguaggio visivo prima di costruire il modello 3D.
+B1 è approvata. B2 è in revisione visiva con un modello originale ispirato alla grafica livrea classica bianca e una scena completamente statica. Dopo l'approvazione esplicita dell'utente, B3 potrà iniziare e dovrà concentrarsi esclusivamente sulla fisica del pallone in movimento, mantenendo Italia e camera fisse.
 
-Il prototipo deve isolare la qualità del movimento e della resa geografica. I dati della carriera reale saranno integrati solo dopo l'approvazione del prototipo e il completamento della riconciliazione documentale.
+I dati della carriera reale saranno integrati solo dopo l'approvazione dell'intero prototipo e il completamento della riconciliazione documentale.

@@ -3,13 +3,13 @@
 - **Repository:** `iFabbro/marco-fabroni-site`
 - **Date:** 9 December 2026
 - **Phase:** B1 — Direzione artistica
-- **Status:** proposta da sottoporre a revisione; nessuna integrazione nel sito pubblico.
+- **Status:** direzione artistica approvata dall'utente il 9 dicembre 2026; nessuna integrazione nel sito pubblico.
 
 ## 1. Obiettivo
 
 Definire il linguaggio visivo della futura esperienza prima di costruire il modello 3D e la simulazione fisica. La scena deve sembrare un oggetto digitale editoriale e tecnico, non una mappa turistica, una dashboard GIS o un videogioco.
 
-La gerarchia è netta: **la pallina rossa è il soggetto; l'Italia è il supporto geografico tridimensionale; luce e dettagli topografici rendono leggibile il contatto.**
+La gerarchia è netta: **il pallone classico bianco è il soggetto; l'Italia è il supporto geografico tridimensionale; luce e dettagli topografici rendono leggibile il contatto.**
 
 ## 2. Direzione scelta: topographic instrument / graphite studio
 
@@ -19,7 +19,7 @@ Un modello geografico sospeso, osservato in prospettiva obliqua, come un rilievo
 - Italia riconoscibile dal profilo costiero, con volume laterale visibile e rilievi selettivi.
 - Superficie minerale opaca, non verde uniforme e non texture satellitare.
 - Curve di livello incise o appena rilevate, con densità variabile e contrasto controllato.
-- Una luce principale radente evidenzia coste e rilievi; una luce di riempimento molto debole separa il volume dallo sfondo.
+- Illuminazione statica e controllata per rendere leggibili coste e rilievi, senza ombre proiettate.
 - Composizione essenziale, con spazio negativo sufficiente a isolare la pallina.
 
 La topografia deve aiutare a leggere la tridimensionalità, non diventare un pattern decorativo che copre la forma dell'Italia.
@@ -36,7 +36,7 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 | Text | `#eef1eb` | Etichette essenziali |
 | Muted | `#a0aaa4` | Informazioni secondarie |
 | Acid green | `#c7ef76` | Accento tecnico, contour selettivi e segnali |
-| Volleyball red | `#d93636` (proposta) | Pallina, unico accento caldo dominante |
+| Classic volleyball white | `#f0f0e9` + cuciture `#747c78` (proposta) | Pallone, soggetto principale |
 
 **Materiale mappa**
 - Base graphite/minerale con roughness alta e riflessi ampi, non plastica lucida.
@@ -46,22 +46,20 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 - Nessun effetto neon permanente, glow diffuso o texture fotografica.
 
 **Materiale pallina**
-- Sfera tridimensionale rossa con pannelli e cuciture riconoscibili.
-- Superficie composita leggermente satinata, micro-texture molto discreta e riflessi controllati.
-- Cuciture leggibili da una distanza di presentazione, senza linee sovradimensionate.
-- Highlight speculare localizzato, non una superficie cromata.
-- La sfera deve conservare volume e identità anche in movimento; la deformazione sarà definita nella fase B3.
+- Riferimento visivo: pallone da pallavolo classico bianco, con pannelli sferici leggibili, cuciture grigio chiaro e superficie leggermente materica.
+- Guscio bianco avorio con pannelli sferici e cuciture grigio chiaro; evitare loghi, scritte, marchi o grafica riconducibile a un modello specifico.
+- Micro-texture discreta e finitura satinata, senza riflessi metallici o effetto plastica lucida.
+- Modello geometrico originale, senza logo, nome Mikasa, scritte o marchi; non dichiararlo replica esatta o certificata.
 
 ## 4. Pallina e gerarchia visiva
 
 La pallina non è un marker né un cursore. È il protagonista narrativo persistente.
 
-- Dimensione apparente sufficiente a leggere pannelli e rotazione, ma non tanto grande da coprire la geografia.
-- Rosso saturo come unico accento caldo forte della scena.
-- Illuminazione dedicata molto morbida per separarla dal fondo e dalla mappa.
-- Ombra di contatto morbida e aderente alla superficie, utile a comunicare altezza e distanza.
+- Dimensione sufficiente a leggere la grafica dei pannelli senza coprire la geografia.
+- Il bianco del pallone deve emergere sul fondo graphite grazie a luce, volume e materiale, non tramite glow artificiale.
+- Nessuna ombra proiettata o di contatto.
 - Nessun testo o badge ancorato permanentemente alla sfera.
-- La traiettoria non deve diventare una linea luminosa dominante: il movimento si capisce dal corpo in moto e dai contatti.
+- B2 mantiene il pallone immobile. In B3 il pallone sarà l'unico elemento in movimento: niente rotazione a vuoto, oscillazioni decorative o animazioni di sfondo. L'eventuale rotazione sarà solo conseguenza del moto fisico.
 
 ## 5. Camera e composizione
 
@@ -74,7 +72,7 @@ La pallina non è un marker né un cursore. È il protagonista narrativo persist
 
 **Profondità**
 - Spessore laterale sobrio ma leggibile.
-- Separazione dal fondo tramite ombra ambientale e luce radente.
+- Separazione dal fondo tramite contrasto materico e illuminazione statica, senza ombre.
 - Nessun piedistallo massiccio: l'Italia deve sembrare sospesa, non un oggetto espositivo pesante.
 
 **Responsive**
@@ -90,7 +88,7 @@ B1 definisce il linguaggio, non implementa l'effetto.
 - L'onda è breve, precisa e concentrica rispetto al punto di contatto sulla mappa.
 - Dopo il passaggio resta un punto di tappa discreto, non una scia persistente.
 - L'impulso non deve sembrare un'esplosione, un radar circolare piatto o un effetto magico.
-- La pallina rimane visivamente dominante durante l'evento.
+- La pallina rimane visivamente dominante durante l'evento. L'impulso B4 non deve introdurre animazioni indipendenti della mappa.
 
 ## 7. Tipografia e interfaccia
 
@@ -106,7 +104,7 @@ B1 definisce il linguaggio, non implementa l'effetto.
 - Una sagoma italiana generica che non si riconosca immediatamente.
 - Una superficie verde uniforme o un effetto prato.
 - Una mappa satellitare o una cartografia stradale piena di etichette.
-- Una pallina rappresentata da un cerchio rosso o da una sfera priva di pannelli.
+- Una pallina rappresentata da un cerchio bianco o da una sfera priva di pannelli.
 - Glow e particelle usati come scorciatoia per simulare qualità 3D.
 - Animazioni di camera continue che competono con il moto della pallina.
 - Dettagli ad alta frequenza, post-processing e ombre costose senza un vantaggio visivo dimostrabile.
@@ -122,22 +120,24 @@ I riferimenti servono a studiare tecniche e linguaggi, non a copiare composizion
 
 Nessun asset esterno viene incorporato in B1. Licenze, provenienza e compatibilità di eventuali modelli o texture dovranno essere controllate prima dell'uso.
 
-## 10. Decisioni da approvare prima di B2
+## 10. Decisioni approvate e aggiornamenti B2
 
-1. Confermare la direzione **topographic instrument / graphite studio**.
-2. Confermare la mappa come modello topografico sospeso, con coste riconoscibili e rilievi selettivi.
-3. Confermare la pallina rossa tridimensionale come unico accento caldo dominante.
-4. Confermare il verde acido per dettagli tecnici e impulso d'impatto, non come colore di riempimento della mappa.
-5. Confermare l'inquadratura assonometrica obliqua e la gerarchia pallina > geografia > interfaccia.
+1. Direzione **topographic instrument / graphite studio** approvata.
+2. Mappa topografica sospesa, con coste riconoscibili e rilievi selettivi.
+3. pallone classico bianco con pannelli e cuciture visibili, senza marchio.
+4. Verde acido riservato ai dettagli tecnici e all'impulso d'impatto B4.
+5. Inquadratura assonometrica fissa e gerarchia pallone > geografia > interfaccia.
+6. Scena statica in B2: Italia, camera e pallone immobili; nessuna ombra, rotazione o controllo orbitale.
+7. B3 dedicata esclusivamente alla fisica del pallone in movimento; Italia e camera restano ferme.
 
-**Gate B1:** nessun modello 3D o sistema fisico viene considerato approvato finché questa direzione non è stata revisionata. Le scelte potranno essere corrette prima di B2; non sono un vincolo irreversibile sullo stack tecnico.
+**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha scelto il pallone classico bianco. B2 può procedere; il modello statico resta soggetto a revisione prima di B3.
 
 ## 11. Vincoli tecnici da mantenere nelle fasi successive
 
 - La qualità visiva deve essere bilanciata con il target hardware noto: iMac Intel 2015, macOS 12.7.6, 8 GB RAM.
 - Non promettere 60 FPS prima di un benchmark reale.
-- Prevedere qualità adattiva, limite al pixel ratio, ombre contenute e fallback quando WebGL non è disponibile.
-- Valutare Three.js e Rapier solo in B2/B3, con test di compatibilità e costo reale; B1 non li rende dipendenze obbligatorie.
+- Prevedere qualità adattiva, limite al pixel ratio e fallback quando WebGL non è disponibile. Non usare ombre.
+- Three.js è utilizzato nel prototipo isolato B2; l'eventuale motore fisico per B3 va valutato separatamente in base a compatibilità e costo reale.
 - Rispettare `prefers-reduced-motion`; la scena deve avere una presentazione statica comprensibile.
-- Nessuna chiamata di rete, analytics o dipendenza remota necessaria per visualizzare il prototipo.
+- Il prototipo B1/B2 carica Three.js da CDN e richiede una connessione; non effettua altre chiamate di rete e non integra analytics o servizi remoti.
 - Nessuna modifica alle pagine pubbliche, alla navigazione, al deploy, a DNS, analytics o contenuti legali.
