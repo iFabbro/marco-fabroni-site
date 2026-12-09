@@ -133,6 +133,12 @@ document.addEventListener('click', event => {
   function language(){return document.documentElement.lang.toLowerCase().startsWith("en")?"en":"it"}
   function render(){
     const lang=language(),item=data[lang][scenario];
+    const ui={it:{kicker:"SIMULAZIONE FLUSSO OPERATIVO",title:"Dal dato grezzo all’output verificato",intro:"Tre esempi di workflow, con passaggi e controlli espliciti.",tabs:["Estrazione documenti","Reportistica dati","Analisi portafoglio"],badges:["01 / INPUT GREZZO","02 / PIPELINE PYTHON + AI","03 / OUTPUT VERIFICATO"],console:"LOG DEL WORKFLOW",disclaimer:"Demo visuale: testi, log e risultati sono esempi predefiniti. Non vengono eseguiti codice Python, modelli AI, ETL, query o backtest reali."},en:{kicker:"OPERATIONAL WORKFLOW SIMULATION",title:"From raw input to verified output",intro:"Three workflow examples, with explicit steps and checks.",tabs:["Document extraction","Data reporting","Portfolio analytics"],badges:["01 / RAW INPUT","02 / PYTHON + AI PIPELINE","03 / VERIFIED OUTPUT"],console:"WORKFLOW LOG",disclaimer:"Visual demo: text, logs and results are predefined examples. No Python code, AI models, ETL, queries or real backtests are executed."}}[lang];
+    $('[data-wf="kicker"]').textContent=ui.kicker;$(".wf-title").textContent=ui.title;$(".wf-intro").textContent=ui.intro;
+    root.querySelectorAll(".wf-tab").forEach((button,index)=>button.textContent=ui.tabs[index]);
+    root.querySelectorAll(".wf-badge").forEach((badge,index)=>badge.textContent=ui.badges[index]);
+    $('[data-wf="console"]').textContent=ui.console;$(".wf-disclaimer").textContent=ui.disclaimer;
+    $(".wf-tabs").setAttribute("aria-label",lang==="it"?"Scenari di automazione":"Automation scenarios");
     ["inTitle","midTitle","outTitle"].forEach((key,i)=>{$('[data-field="'+key+'"]').textContent=item[key]});
     ["inList","midList","outList"].forEach((key)=>{const list=$('[data-field="'+key+'"]');list.replaceChildren(...item[key].map(value=>{const li=document.createElement("li");li.textContent=value;return li}))});
     root.querySelectorAll("[data-scenario]").forEach(button=>{const active=button.dataset.scenario===scenario;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
