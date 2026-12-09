@@ -1,6 +1,6 @@
-# Volleyball Career — Luminous Light Study
+# Volleyball Career — Laminar City Flow Study
 
-Standalone visual experiment for the volleyball-career concept. This branch is based on `prototype/volleyball-b2-model` and is not part of the production site.
+Standalone visual experiment for the volleyball-career concept. This branch extends the isolated light study and remains outside the production site.
 
 ## Preview
 
@@ -16,17 +16,22 @@ Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is requi
 
 ## Study goals
 
-- Preserve the graphite studio and suspended 3D Italy terrain from B2.
-- Replace the volleyball with a luminous three-dimensional trace.
-- Combine a narrow bright core, a restrained volumetric halo and a moving intensity pulse.
-- Animate a closed Catmull–Rom path continuously without camera or map motion.
-- Keep the path abstract: no named cities, real career stops, labels or biographical data.
-- Respect `prefers-reduced-motion` by showing a static light trace.
+- Preserve the graphite studio and suspended 3D Italy terrain.
+- Replace the single luminous beam with five close, parallel filaments suggesting laminar flow.
+- Route the flow through approximate real coordinates of the clubs' cities, in provisional chronological order.
+- Briefly illuminate each unlabelled city node as the flow passes.
+- Close the final-to-first segment so the animation loops continuously.
+- Keep the camera and terrain static.
+- Respect `prefers-reduced-motion` by showing a static trace.
+
+## Coordinate and chronology caveat
+
+The route uses approximate city coordinates for Macerata, Osimo, Perugia, Cagliari, Gioia del Colle, Castellana Grotte, Pineto, Latina, Modena, Segrate, Corigliano, Sora, Siena, Reggio Emilia, Lagonegro, Porto Viro, Catania, Sarroch and Alessano. This is a visual prototype, not an authoritative career timeline. The city sequence and club-season mapping must be reconciled against the user's definitive career record before any production integration. City names are kept out of the rendered scene.
+
+The closed last-to-first segment is a visual continuity device, not a claim about a real-world journey.
 
 ## Important limits
 
-This is a visual motion study, not a physical laser/optics simulation. The path is authored graphically and does not model reflection, refraction, scattering or interaction with the terrain. The route points are demonstrative only and must not be interpreted as real locations or career chronology.
-
-Natural Earth 1:50m is generalized cartography; terrain elevation is procedural, not measured. Performance has not been benchmarked on the target iMac or mobile devices. No frame-rate guarantee is made.
+This is a visual composition, not a fluid-dynamics or optical simulation. The filaments are parallel tube meshes; no Navier–Stokes flow, physical diffusion, reflection, refraction or terrain interaction is modelled. Natural Earth 1:50M is generalized cartography; terrain elevation is procedural, not measured. Performance has not been benchmarked on the target iMac or mobile devices. No frame-rate guarantee is made.
 
 No production page, navigation, analytics, legal content, hosting, DNS or deploy configuration is changed.
