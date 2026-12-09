@@ -4,7 +4,7 @@
 - **Repository:** `iFabbro/marco-fabroni-site`
 - **Branch:** `prototype/volleyball-laminar-city-flow`
 - **Uso:** base documentale provvisoria per `prototypes/volleyball-light-study/career-route.json`
-- **Stato complessivo:** cronologia ricostruita fino a Sarroch 2023–24; alcune categorie e l'affiliazione 2024–25 restano aperte.
+- **Stato complessivo:** cronologia ricostruita fino a Sarroch 2023–24; per il 2024–25 emergono riscontri convergenti su Aurispa Links per la Vita Lecce, con gare casalinghe a Tricase. La categoria Lube 1997–99 e le coordinate delle sedi restano da verificare.
 
 ## 1. Modello dei dati
 
@@ -22,8 +22,8 @@ Il campo `cities` resta temporaneamente come proiezione ordinata compatibile con
 
 | Periodo | Club (denominazione normalizzata) | Città | Categoria / risultato | Evidenza e stato |
 |---|---|---|---|---|
-| 1997–98 | Lube Macerata | Macerata | Serie C secondo il riepilogo biografico | Percorso a Macerata confermato; categoria da verificare |
-| 1998–99 | Lube Macerata | Macerata | Conflitto: riepilogo biografico indica B1; scheda LegaVolley riporta Lube Banca Marche Treia in A1 | **Discrepanza aperta**; non attribuire una categoria definitiva |
+| 1997–98 | Lube Macerata / settore giovanile | Macerata | Serie C riportata da LegaVolley 2010; categoria giovanile da confrontare con il CV | Archivio ufficiale Lube documenta Fabroni nella formazione Juniores 1998; affiliazione giovanile confermata, categoria del campionato non ancora chiusa |
+| 1998–99 | Lube Macerata / settore giovanile | Macerata | Conflitto tra B1 (profilo ViviCastellana), B2 con L'Oro della Terra Macerata (scheda LegaVolley 2010) e A1 come etichetta della squadra Lube (altre schede) | Archivio Lube Juniores e roster CEV attestano il contesto Lube; il roster ufficiale Lube 1998–99 non elenca Fabroni tra i giocatori della prima squadra. Non attribuire partecipazione effettiva in A1 né una categoria giovanile definitiva |
 | 1999–2001 | Libertas / Volley Osimo | Osimo | B1 | Scheda LegaVolley 2010 |
 | 2001–03 | Pet Company Perugia | Perugia | 2001–02 A2; 2002–03 A1; promozione dopo 2001–02 | Scheda LegaVolley 2010 e fonte stampa 2018 |
 | 2003–05 | Terra Sarda Cagliari | Cagliari | A2; promozione al termine del 2004–05 | Scheda LegaVolley e fonte stampa 2018 |
@@ -43,7 +43,7 @@ Il campo `cities` resta temporaneamente come proiezione ordinata compatibile con
 | 2021–22 | Delta Volley Porto Viro | Porto Viro | A2 | Annuncio 7 giugno 2021 |
 | 2022–23 | Saturnia / Farmitalia Catania | Aci Castello | A3; promozione in A2 | Annuncio 15 giugno 2022 e cronaca promozione 21 maggio 2023 |
 | 2023–24 | Sarlux Sarroch | Sarroch | A3 | Annuncio 21 giugno 2023 e roster/tabellino LegaVolley |
-| 2024–25 | Pallavolo Azzurra Alessano (candidato) | Alessano (candidato) | Non verificata | Wikipedia indica Alessano dal 2024; Volleybox indica Aurispa Lecce nel roster 2024–25. **Esclusa dalla traccia attiva** |
+| 2024–25 | Aurispa Links per la Vita Lecce (riscontro convergente; da confermare dall'atleta) | Tricase per le gare casalinghe documentate | Serie A3 | Roster Volleybox 2024–25 e resoconti contemporanei di gara indicano Fabroni in rosa/in campo; le schede partita riportano Palazzetto dello Sport di Tricase. Azzurra Alessano non è supportata dalle fonti di gara consultate. Tappa non ancora inserita nel percorso attivo in attesa di conferma dell'atleta e verifica della sede/coordinate |
 
 ## 3. Fonti e peso probatorio
 
@@ -61,25 +61,32 @@ Il campo `cities` resta temporaneamente come proiezione ordinata compatibile con
 12. [Volley News — Fabroni a Sarroch (21 giugno 2023)](https://www.volleynews.it/colpo-sarroch-marco-fabroni-e-il-nuovo-palleggiatore/) — annuncio di ingaggio.
 13. [LegaVolley — tabellino Sarlux Sarroch](https://ww2.legavolley.it/tabellini_online/gara_37480.html) — riscontro di presenza di Fabroni nel roster/gara 2023–24.
 14. [Wikipedia — Marco Fabroni](https://it.wikipedia.org/wiki/Marco_Fabroni) — indice cronologico utile per orientare la ricostruzione, ma fonte collaborativa. La pagina consultata dichiara un aggiornamento statistico fermo al 12 ottobre 2022; non è prova sufficiente per la stagione 2024–25.
-15. [Volleybox — roster Aurispa Lecce 2024–25](https://volleybox.net/aurispa-libellula-lecce-t2380?season_id=125) — fonte secondaria che entra in conflitto con l'indicazione Alessano.
+15. [Lube Volley — archivio settore giovanile](https://www.lubevolley.it/giovanili/archivio-settore-giovanile/) — fonte ufficiale: l'elenco della formazione Juniores 1998 include Marco Fabroni. Conferma la presenza nel percorso giovanile Lube, non la categoria del campionato disputato.
+16. [CEV — roster Lube Banca Marche Macerata](https://www-old.prod.cev.eu/TeamDetails.aspx?TeamID=2235) — roster europeo che include Fabroni. È un riscontro di registrazione/associazione al roster, non una prova di presenze effettive in Serie A1.
+17. [Lube Volley — stagione 1998–99](https://www.lubevolley.it/club/storia/stagione-1998-1999/) — roster ufficiale della prima squadra A1; Fabroni non compare nell'elenco pubblicato. Questo non smentisce il percorso giovanile, ma impedisce di usare la scheda come prova di partecipazione in A1.
+18. [Corriere Salentino — Aurispa Links per la Vita a Ortona (3 febbraio 2025)](https://www.corrieresalentino.it/2025/02/aurispa-links-per-la-vita-vince-3-1-a-ortona-e-avvicina-i-playoff/) — resoconto contemporaneo che inserisce Fabroni nello starting six di Aurispa.
+19. [Volleybox — roster Aurispa Lecce 2024–25](https://volleybox.net/aurispa-libellula-lecce-t2380?season_id=125) — roster della stagione con Fabroni; fonte secondaria, corroborata da resoconti di gara.
+20. [Volleybox — Aurispa Lecce–BCC Castellana Grotte (22 dicembre 2024)](https://volleybox.net/aurispa-libellula-lecce-new-mater-volley-c258772) — scheda partita con Fabroni in rosa e Palazzetto dello Sport, Tricase, come impianto.
+21. [FIPAV — impianti di gioco, Tricase](https://finalinazionali.federvolley.it/pagina-resp.aspx?PId=33427) — riscontro istituzionale dell'indirizzo del Palazzetto dello Sport di Tricase (Strada Provinciale Lucugnano). Non sostituisce la verifica di coordinate puntuali.
+22. [LegaVolley — pagina statistiche atleta](https://www.legavolley.it/statistiche/?TipoStat=2.3&Serie=2&AnnoInizio=2000&Fase=100&AnnoFine=2026&Atleta=FAB-MAR-81&Atleta=FAB-MAR-81) — URL fornito dall'atleta; il contenuto non è stato leggibile durante questa verifica. Non vengono quindi riportati numeri statistici ricavati da questa pagina.
 16. [LegaVolley — pagina statistiche atleta](https://www.legavolley.it/statistiche/?TipoStat=2.3&Serie=2&AnnoInizio=2000&Fase=100&AnnoFine=2026&Atleta=FAB-MAR-81&Atleta=FAB-MAR-81) — URL fornito dall'atleta; il contenuto non è stato leggibile durante questa verifica. Non vengono quindi riportati numeri statistici ricavati da questa pagina.
 
 ## 4. Decisioni di riconciliazione
 
-- **Lube 1997–99:** mantenere due stagioni distinte, ma segnare entrambe le categorie come non risolte/conflittuali. Il dato anomalo A1 del 1998–99 nella scheda LegaVolley non viene corretto per supposizione.
+- **Lube 1997–99:** mantenere l'affiliazione al settore giovanile Lube come confermata dall'archivio ufficiale Juniores 1998. Le categorie delle singole stagioni restano aperte: le fonti riportano C, B1 e B2 con denominazioni di squadra differenti; l'etichetta A1 nella scheda LegaVolley/CEV non prova che Fabroni abbia disputato gare di A1. Il roster ufficiale della prima squadra 1998–99 non lo elenca. Non assegnare una categoria definitiva senza CV sportivo o distinta federale.
 - **Perugia:** 2001–02 A2 e 2002–03 A1.
 - **Pineto:** 2007–08 A2 e 2008–09 A1.
 - **2020–21:** due route stop nella stessa stagione: prima Lagonegro, poi ritorno a Siena a dicembre. Siena ricompare come tappa geografica perché il trasferimento è reale.
 - **Catania / Aci Castello:** club denominato anche Farmitalia Catania, ma il luogo della tappa è modellato come Aci Castello, non come centro di Catania.
-- **Alessano / Lecce 2024–25:** Azzurra Alessano è mantenuta come candidato indicato dal riepilogo Wikipedia e dalla cronologia fornita dall'atleta; il roster Volleybox per Aurispa Lecce crea una discrepanza. La tappa resta fuori dalla traccia attiva fino a conferma primaria o documentale personale.
+- **2024–25:** le fonti di gara consultate convergono su Aurispa Links per la Vita Lecce: Fabroni è indicato nello starting six del 3 febbraio 2025 e nel roster della stagione. Le schede delle gare casalinghe individuano Tricase come impianto. L'indicazione Azzurra Alessano presente su Wikipedia non è corroborata dalle fonti di gara. Prima di attivare la tappa, ottenere conferma dell'atleta e verificare la sede effettiva e le coordinate da usare nel percorso.
 - **Categorie non esplicitamente verificate:** restano `null`; non sono inferite dal nome del club o dalla stagione.
 
 ## 5. Limiti ancora aperti
 
 - Le coordinate sono approssimate e non sono ancora verificate rispetto alle sedi effettive dei club.
-- Il dettaglio delle categorie Lube 1997–99 richiede una fonte primaria più granulare o il CV originale.
+- Il dettaglio delle categorie Lube 1997–99 richiede il CV sportivo originale o documenti federali/di squadra per distinguere C, B1 e B2; la presenza nell'archivio Juniores non determina da sola la categoria.
 - Per Segrate e Corigliano il riepilogo disponibile è secondario; serve una conferma primaria se si vogliono pubblicare categorie o risultati.
-- La stagione 2024–25 richiede conferma dell'affiliazione effettiva e dell'eventuale trasferimento tra club.
+- La stagione 2024–25 è documentata da fonti di gara con Aurispa Links per la Vita Lecce; resta da acquisire conferma dell'atleta e verificare se Tricase è la sede da associare alla tappa per l'intera stagione.
 - Le promozioni e i risultati non vanno generalizzati: la promozione di Pineto, ad esempio, non va descritta automaticamente come promozione sportiva se la fonte biografica la definisce ripescaggio.
 
-**Regola di pubblicazione:** la traccia attiva arriva a Sarroch 2023–24. La tappa candidata 2024–25 non viene renderizzata. La sequenza resta provvisoria fino alla validazione finale dell'atleta e delle coordinate.
+**Regola di pubblicazione:** la traccia attiva continua ad arrivare a Sarroch 2023–24. La tappa 2024–25 è ora documentata con riscontri convergenti su Aurispa Links per la Vita Lecce e Tricase, ma resta candidata e non viene renderizzata fino alla conferma dell'atleta e alla verifica delle coordinate della sede effettiva.
