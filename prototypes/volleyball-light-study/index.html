@@ -13,16 +13,16 @@
 <header class="top"><div class="brand">MF <span>/</span> VOLLEYBALL CAREER</div><div class="meta">LAMINAR FLOW · CITY COORDINATES</div></header>
 <main>
 <div class="eyebrow">Prototype / Light — Luminous trajectory</div>
-<div class="heading"><h1>Un flusso continuo.<br><span style="color:var(--acid)">Da città a città.</span></h1><p>Filamenti luminosi paralleli seguono in sequenza le coordinate delle città della carriera. Ogni località si accende al passaggio del flusso; il percorso chiude il loop senza un reset visibile.</p></div>
+<div class="heading"><h1>Un flusso continuo.<br><span style="color:var(--acid)">Da città a città.</span></h1><p>Un fascio luminoso continuo attraversa in sequenza le coordinate delle città della carriera. Il percorso chiude il loop senza un reset visibile.</p></div>
 <section class="stage" id="stage" aria-label="Modello topografico tridimensionale dell'Italia con fascio luminoso animato">
 <div class="stage-label tl">ITALY / NATURAL EARTH 1:50M</div><div class="stage-label tr">GRAPHITE STUDIO · LIGHT STUDY</div><div class="stage-label bl">LAMINAR CITY-TO-CITY FLOW</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
 <div class="fallback" id="fallback">Caricamento della scena 3D…</div>
 </section>
-<div class="toolbar"><div class="legend"><span class="key"><i class="swatch"></i> Flusso laminare verde acido</span><span class="key">Filamenti paralleli · scia continua · nodi luminosi</span></div></div>
+<div class="toolbar"><div class="legend"><span class="key"><i class="swatch"></i> Flusso laminare verde acido</span><span class="key">Fascio sottile · scia compatta · percorso continuo</span></div></div>
 <section class="notes">
-<article class="note"><small>01 / TRAIETTORIA</small><h2>Movimento continuo</h2><p>Cinque filamenti paralleli attraversano le coordinate reali delle sedi dei club. Il tracciato è interpolato e chiuso per mantenere un flusso continuo anche tra l'ultima e la prima tappa.</p></article>
-<article class="note"><small>02 / LUCE</small><h2>Fascio, non cursore</h2><p>Il flusso è composto da linee sottili, ravvicinate e ordinate. I nodi-città aumentano temporaneamente di intensità quando vengono attraversati.</p></article>
-<article class="note"><small>03 / SCENA</small><h2>Topografia immobile</h2><p>La topografia, la camera e il fondale restano fermi. Le città sono usate come coordinate reali, ma nello studio non compaiono nomi, date, squadre o schede biografiche.</p></article>
+<article class="note"><small>01 / TRAIETTORIA</small><h2>Movimento continuo</h2><p>Un fascio sottile attraversa in ordine le coordinate delle città. Il tracciato passa per ogni punto e si chiude tra l'ultima e la prima tappa.</p></article>
+<article class="note"><small>02 / LUCE</small><h2>Fascio, non cursore</h2><p>Un unico fascio luminoso percorre la sequenza delle città. In questo studio non sono presenti marker o punti luminosi separati.</p></article>
+<article class="note"><small>03 / SCENA</small><h2>Topografia immobile</h2><p>La topografia, la camera e il fondale restano fermi. Il fascio segue le coordinate delle città senza marker, nomi, date o schede biografiche.</p></article>
 </section>
 <p class="disclaimer">STUDIO VISIVO CONCETTUALE, NON SIMULAZIONE FISICA O OTTICA. La traiettoria è una curva grafica controllata, non un raggio laser che interagisce fisicamente con il terreno. Le geometrie costiere derivano da Natural Earth 1:50M; il rilievo è procedurale e non rappresenta altimetria misurata. Le coordinate cittadine sono reali e approssimate; l'ordine cronologico è provvisorio e dovrà essere confrontato con la cronologia definitiva dei club. Three.js è caricato da CDN esclusivamente in questo prototipo isolato.</p>
 </main></div>
@@ -39,7 +39,7 @@ try{
  const italyResponse=await fetch(new URL("./italy-natural-earth-50m.json",import.meta.url));
  if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
  const LAND=(await italyResponse.json()).coordinates;
- const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,4.8);camera.lookAt(0,.3,0);
+ const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,-4.8);camera.lookAt(0,.3,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
  scene.add(new THREE.HemisphereLight(0xd7e1d8,0x111718,1.35));
  const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
@@ -86,27 +86,16 @@ try{
  // Keep each city anchor on the same projected terrain surface, with only a small clearance.
  const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.265+elev(x,z)+.055,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
- const beamGeo=new THREE.TubeGeometry(route,720,.035,10,true);
- const beamMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0},uOpacity:{value:.95}},vertexShader:`varying vec2 vUv; varying vec3 vNormalView; void main(){vUv=uv; vNormalView=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform float uTime; uniform float uOpacity; varying vec2 vUv; varying vec3 vNormalView; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.0018);float tail=exp(-d*22.0);float base=.035;float intensity=base+tail*.20+pulse*.95;float edge=.42+.58*abs(dot(normalize(vNormalView),vec3(0.0,0.0,1.0)));vec3 core=vec3(.78,1.0,.43);gl_FragColor=vec4(core*intensity*edge,clamp((base+tail*.24+pulse)*uOpacity,0.0,1.0));}`});
- const filaments=new THREE.Group();scene.add(filaments);const filamentMaterials=[beamMaterial];[-.055,-.027,.027,.055].forEach((offset,i)=>{const filamentMaterial=beamMaterial.clone();filamentMaterials.push(filamentMaterial);const filament=new THREE.Mesh(beamGeo,filamentMaterial);filament.position.y=offset;filament.scale.setScalar(i===1?1:.985);filaments.add(filament);});
+ const beamGeo=new THREE.TubeGeometry(route,960,.018,8,true);
+ const beamMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0},uOpacity:{value:.95}},vertexShader:`varying vec2 vUv; varying vec3 vNormalView; void main(){vUv=uv; vNormalView=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform float uTime; uniform float uOpacity; varying vec2 vUv; varying vec3 vNormalView; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.0008);float tail=exp(-d*55.0);float base=.012;float intensity=base+tail*.14+pulse*.95;float edge=.42+.58*abs(dot(normalize(vNormalView),vec3(0.0,0.0,1.0)));vec3 core=vec3(.78,1.0,.43);gl_FragColor=vec4(core*intensity*edge,clamp((base+tail*.16+pulse)*uOpacity,0.0,1.0));}`});
+ const filaments=new THREE.Group();scene.add(filaments);const filamentMaterials=[beamMaterial];[-.022,-.011,.011,.022].forEach((offset,i)=>{const filamentMaterial=beamMaterial.clone();filamentMaterials.push(filamentMaterial);const filament=new THREE.Mesh(beamGeo,filamentMaterial);filament.position.y=offset;filament.scale.setScalar(i===1?1:.985);filaments.add(filament);});
  const haloMaterial=beamMaterial.clone();haloMaterial.uniforms={uTime:{value:0},uOpacity:{value:.28}};
- const halo=new THREE.Mesh(new THREE.TubeGeometry(route,720,.105,10,true),haloMaterial);scene.add(halo);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.045,20,14),new THREE.MeshBasicMaterial({color:0xf0ffc5}));scene.add(head);
- const headLight=new THREE.PointLight(0xc7ef76,2.4,2.4,2);scene.add(headLight);
+ const halo=new THREE.Mesh(new THREE.TubeGeometry(route,960,.048,8,true),haloMaterial);scene.add(halo);
 
- // City anchors are projected onto the actual arc-length path. Each node lights only as the flow head reaches it.
- const cityMarkers=routePoints.map((anchor,index)=>{
-  let progress=0,best=Infinity;
-  for(let sample=0;sample<=2400;sample++){const u=sample/2400,d=route.getPointAt(u).distanceToSquared(anchor);if(d<best){best=d;progress=u;}}
-  const marker=new THREE.Group();marker.position.copy(route.getPointAt(progress));
-  const core=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),new THREE.MeshBasicMaterial({color:0xe6f5c9,transparent:true,opacity:.12}));
-  const glow=new THREE.Mesh(new THREE.SphereGeometry(.12,14,10),new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.015,depthWrite:false,blending:THREE.AdditiveBlending}));
-  marker.add(core,glow);map.add(marker);return {core,glow,progress,index};
- });
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
  const resizeLightScene=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
- const renderLightScene=()=>{const t=route.getPointAt(elapsed);head.position.copy(t);headLight.position.copy(t);filamentMaterials.forEach(material=>material.uniforms.uTime.value=elapsed);haloMaterial.uniforms.uTime.value=elapsed;cityMarkers.forEach(({core,glow,progress})=>{const d=Math.abs(elapsed-progress),distance=Math.min(d,1-d);const pulse=Math.exp(-Math.pow(distance/.009,2));core.material.opacity=.10+.90*pulse;glow.material.opacity=.012+.88*pulse;glow.scale.setScalar(.8+1.9*pulse);});renderer.render(scene,camera);};
+ const renderLightScene=()=>{filamentMaterials.forEach(material=>material.uniforms.uTime.value=elapsed);haloMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
  else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;renderLightScene();};animate();}
