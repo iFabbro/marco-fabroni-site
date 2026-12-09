@@ -93,15 +93,17 @@ Il pallone è **bianco**, tridimensionale, con pannelli sferici, cuciture grigio
 
 B3 riguarda esclusivamente la fisica del pallone. La geografia e la camera restano immobili e non ricevono animazioni.
 
-- implementare gravità e integrazione temporale stabile sul solo pallone;
-- rilevare le collisioni tra pallone e superficie della mappa;
-- calcolare rimbalzi con restituzione e dissipazione dell'energia;
-- collegare l'eventuale rotazione alla velocità e alle collisioni: nessuno spin autonomo o decorativo;
-- applicare una deformazione visiva controllata in prossimità dell'impatto, distinguendola dalla simulazione del corpo rigido;
-- governare i trasferimenti tra punti geograficamente distanti con impulsi direzionali controllati, senza fingere che la sola gravità produca lo spostamento;
-- non introdurre ombre, animazioni della mappa, movimenti di camera o altri elementi in movimento.
+Implementazione prototipale:
+- gravità con integrazione temporale e delta-time limitato;
+- collisione del pallone con la superficie procedurale, attiva solo sopra la geometria dell'Italia;
+- restituzione e dissipazione dell'energia all'impatto;
+- impulsi direzionali tra waypoint dimostrativi per verificare il trasferimento, senza attribuire loro città o tappe reali;
+- rotazione derivata dalla velocità di traslazione, senza spin autonomo;
+- squash/stretch breve e contenuto all'impatto, separato dalla dinamica del corpo rigido.
 
-**Gate:** moto credibile, stabile e continuo, senza scatti o teletrasporti evidenti.
+Esclusioni B3: nessuna animazione della mappa, movimento della camera, ombre, onda luminosa, marker geografici o dati reali della carriera.
+
+**Gate:** verificare localmente che i rimbalzi siano credibili, che il pallone resti sulla geografia, che la traiettoria sia continua e che non compaiano scatti o cadute fuori mappa.
 
 #### B4 — Segnale d'impatto
 
@@ -304,6 +306,6 @@ Le fonti seguenti sono punti di partenza e hanno peso diverso. Le informazioni d
 
 ## 9. Prossima attività autorizzata
 
-B1 è approvata. B2 è in revisione visiva con un modello originale ispirato alla grafica livrea classica bianca e una scena completamente statica. Dopo l'approvazione esplicita dell'utente, B3 potrà iniziare e dovrà concentrarsi esclusivamente sulla fisica del pallone in movimento, mantenendo Italia e camera fisse.
+B1 è approvata. B2 usa un pallone classico bianco e una scena statica. B3 è in sviluppo su un branch separato e introduce esclusivamente la fisica del pallone; Italia e camera restano fisse. I waypoint sono dimostrativi e non rappresentano la carriera reale.
 
 I dati della carriera reale saranno integrati solo dopo l'approvazione dell'intero prototipo e il completamento della riconciliazione documentale.
