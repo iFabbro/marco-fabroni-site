@@ -18,7 +18,7 @@ La sezione dovrà essere coerente con il sito personale, ma avere una propria id
 ### Mappa e pallina
 
 - Sagoma geografica dell'Italia, resa con profondità/prospettiva tridimensionale stilizzata.
-- Una pallina rossa è il filo conduttore dell'intera carriera.
+- Una pallina da pallavolo blu/gialla è il filo conduttore dell'intera carriera.
 - La pallina si muove in un ciclo continuo e fluido, visitando i punti geografici delle città in cui si è giocato.
 - La sequenza segue la cronologia delle stagioni, dal periodo più antico al più recente.
 - Ogni rimbalzo deve corrispondere al punto geografico della città rappresentata, non a una posizione decorativa arbitraria.
@@ -75,7 +75,7 @@ La Fase B è suddivisa in cinque passaggi sequenziali. Ogni passaggio ha un obie
 Deliverable:
 - studio della sagoma geografica italiana, con coste riconoscibili e una resa da modello topografico tridimensionale sospeso;
 - palette graphite/antracite coerente con il sito, dettagli topografici e accenti verde acido dosati;
-- pallina da pallavolo rossa come protagonista assoluta, con pannelli, cuciture, materiale e riflessi credibili;
+- pallina da pallavolo blu/gialla come protagonista assoluta, con pannelli, cuciture, materiale e riflessi credibili;
 - schema di illuminazione, prospettiva, camera, profondità, ombre e gerarchia della composizione;
 - definizione del segnale d'impatto: impulso luminoso sottile che si propaga sulla superficie e lascia una traccia puntuale;
 - tavole o scena statica di riferimento sufficienti a valutare il linguaggio visivo prima di implementare la fisica.
