@@ -103,7 +103,7 @@ try{
   ballGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),200,.0028,5,true),seamMat));
  }
  // B3 physics: only the ball moves. Map geometry, terrain and camera stay fixed.
- const route=[[-2.65,2.03],[-1.84,2.31],[-1.95,1.1],[-.70,1.62],[-.75,1.09],[-.14,.62],[-.08,-.25],[.85,-1.01],[1.68,-1.16],[2.10,-2.41],[1.60,-2.99],[1.72,-2.4],[.85,-1.01],[-.08,-.25],[-.14,.62],[-.75,1.09],[-1.84,2.31]];
+ const route=[[-2.65,2.03],[-1.84,2.31],[-.70,1.62],[-.75,1.09],[-.14,.62],[-.08,-.25],[.85,-1.01],[1.68,-1.16],[2.10,-2.41],[1.60,-2.99],[1.9,-2.6],[.85,-1.01],[-.08,-.25],[-.14,.62],[-.75,1.09],[-1.84,2.31]];
  const surfaceAt=(x,z)=>worldPolys.some(poly=>pointIn([x,z],poly)) ? .265+elev(x,z) : null;
  let waypointIndex=1,impactPulse=0,lastFrame=0;
  const velocity=new THREE.Vector3(1.2,3.25,.42);
