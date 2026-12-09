@@ -80,23 +80,34 @@ try{
  // Route coordinates and sequence live in a separate provisional data file; no city markers or labels are rendered.
  const routePoints=ROUTE.cities.map(city=>{const [x,z]=project(city.coordinates);return new THREE.Vector3(x,.35,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
- // Map each geographic stop to its position along the same arc-length parameter used by TubeGeometry.
- // The monotonic search also handles a return to a previously visited city (for example Siena).
- const routeProgress=[];let previousSample=-1;
- for(let stopIndex=0;stopIndex<routePoints.length;stopIndex++){
-  let bestSample=previousSample+1,bestDistance=Infinity;
-  const lastAllowed=1200-(routePoints.length-stopIndex-1);
-  for(let sample=Math.max(0,previousSample+1);sample<=lastAllowed;sample++){
-   const distance=route.getPointAt(sample/1200).distanceToSquared(routePoints[stopIndex]);
-   if(distance<bestDistance){bestDistance=distance;bestSample=sample;}
-  }
-  routeProgress.push(bestSample/1200);previousSample=bestSample;
- }
+ // Resolve each stop at its exact Catmull-Rom control-point parameter, then
+ // convert that parameter to the same arc-length domain used by TubeGeometry.
+ // Every route segment receives an equal number of lookup subdivisions, so
+ // repeated cities remain distinct chronological stops rather than nearest-point matches.
  const stopCount=ROUTE.route_stops.length;
  if(stopCount!==routePoints.length||stopCount===0)throw new Error("Career stop sequence is not aligned with renderer vertices");
+ const subdivisionsPerStop=1200;
+ route.arcLengthDivisions=routePoints.length*subdivisionsPerStop;
+ const routeLengths=route.getLengths();
+ const totalRouteLength=routeLengths[routeLengths.length-1];
+ if(!Number.isFinite(totalRouteLength)||totalRouteLength<=0)throw new Error("Career route has an invalid arc length");
+ const routeProgress=routePoints.map((point,index)=>{
+  const sampleIndex=index*subdivisionsPerStop;
+  const progress=routeLengths[sampleIndex]/totalRouteLength;
+  if(!Number.isFinite(progress))throw new Error("Career stop has an invalid route progress");
+  return progress;
+ });
+ if(routeProgress.some((progress,index)=>index>0&&progress<=routeProgress[index-1]))throw new Error("Career stop progress is not strictly increasing");
  const clubById=new Map(ROUTE.clubs.map(club=>[club.id,club]));
  const seasonById=new Map(ROUTE.seasons.map(season=>[season.id,season]));
  const locationById=new Map(ROUTE.locations.map(location=>[location.id,location]));
+ // Fail closed if the normalized career records and renderer vertices drift apart.
+ for(let index=0;index<stopCount;index++){
+  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id),vertex=ROUTE.cities[index];
+  if(stop.order!==index+1||!club||!location||!vertex)throw new Error("Career stop "+(index+1)+" has an unresolved ordered reference");
+  if(location.coordinates.length!==vertex.coordinates.length||location.coordinates.some((value,axis)=>value!==vertex.coordinates[axis]))throw new Error("Career stop "+(index+1)+" does not match its renderer coordinate");
+  if(!Array.isArray(stop.season_ids)||stop.season_ids.length===0||stop.season_ids.some(id=>!seasonById.has(id)))throw new Error("Career stop "+(index+1)+" has an unresolved season reference");
+ }
  const stopUi={count:document.querySelector("#stop-count"),club:document.querySelector("#stop-club"),season:document.querySelector("#stop-season"),city:document.querySelector("#stop-city"),level:document.querySelector("#stop-level")};
  let displayedStop=-1;
  function updateCareerInfo(phase){
