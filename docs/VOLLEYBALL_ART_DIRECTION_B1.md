@@ -3,7 +3,7 @@
 - **Repository:** `iFabbro/marco-fabroni-site`
 - **Date:** 9 December 2026
 - **Phase:** B1 — Direzione artistica
-- **Status:** proposta da sottoporre a revisione; nessuna integrazione nel sito pubblico.
+- **Status:** direzione artistica approvata dall'utente il 9 dicembre 2026; nessuna integrazione nel sito pubblico.
 
 ## 1. Obiettivo
 
@@ -36,7 +36,7 @@ I valori del sito sono ricavati dai token effettivi in `styles.css`. I colori sp
 | Text | `#eef1eb` | Etichette essenziali |
 | Muted | `#a0aaa4` | Informazioni secondarie |
 | Acid green | `#c7ef76` | Accento tecnico, contour selettivi e segnali |
-| Volleyball blue/yellow | `#0757a6` + `#f4d21f` (proposta) | Pallina, unico accento caldo dominante |
+| Volleyball blue/yellow | `#0757a6` + `#f4d21f` (proposta) | Pallina, protagonista cromatico dominante |
 
 **Materiale mappa**
 - Base graphite/minerale con roughness alta e riflessi ampi, non plastica lucida.
@@ -126,11 +126,11 @@ Nessun asset esterno viene incorporato in B1. Licenze, provenienza e compatibili
 
 1. Confermare la direzione **topographic instrument / graphite studio**.
 2. Confermare la mappa come modello topografico sospeso, con coste riconoscibili e rilievi selettivi.
-3. Confermare la pallina blu/gialla tridimensionale come unico accento caldo dominante.
+3. Confermare la pallina blu/gialla tridimensionale come protagonista cromatico dominante.
 4. Confermare il verde acido per dettagli tecnici e impulso d'impatto, non come colore di riempimento della mappa.
 5. Confermare l'inquadratura assonometrica obliqua e la gerarchia pallina > geografia > interfaccia.
 
-**Gate B1:** nessun modello 3D o sistema fisico viene considerato approvato finché questa direzione non è stata revisionata. Le scelte potranno essere corrette prima di B2; non sono un vincolo irreversibile sullo stack tecnico.
+**Gate B1 — SUPERATO:** l'utente ha approvato la direzione topographic instrument / graphite studio e ha aggiornato la scelta cromatica del pallone a blu/giallo. B2 può procedere; il modello e la sua resa restano soggetti a revisione prima di B3.
 
 ## 11. Vincoli tecnici da mantenere nelle fasi successive
 
