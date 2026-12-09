@@ -10,21 +10,21 @@
 </style>
 </head>
 <body><div class="shell">
-<header class="top"><div class="brand">MF <span>/</span> VOLLEYBALL CAREER</div><div class="meta">LIGHT STUDY · CONCEPT 01</div></header>
+<header class="top"><div class="brand">MF <span>/</span> VOLLEYBALL CAREER</div><div class="meta">LAMINAR FLOW · CITY COORDINATES</div></header>
 <main>
 <div class="eyebrow">Prototype / Light — Luminous trajectory</div>
-<div class="heading"><h1>Una traccia di luce.<br><span style="color:var(--acid)">Una geografia in movimento.</span></h1><p>Un fascio luminoso tridimensionale percorre una traiettoria continua sopra il rilievo italiano. Nessuna simulazione di rimbalzo: il movimento è una composizione visiva controllata.</p></div>
+<div class="heading"><h1>Un flusso continuo.<br><span style="color:var(--acid)">Da città a città.</span></h1><p>Filamenti luminosi paralleli seguono in sequenza le coordinate delle città della carriera. Ogni località si accende al passaggio del flusso; il percorso chiude il loop senza un reset visibile.</p></div>
 <section class="stage" id="stage" aria-label="Modello topografico tridimensionale dell'Italia con fascio luminoso animato">
-<div class="stage-label tl">ITALY / NATURAL EARTH 1:50M</div><div class="stage-label tr">GRAPHITE STUDIO · LIGHT STUDY</div><div class="stage-label bl">CONTINUOUS LUMINOUS TRACE</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
+<div class="stage-label tl">ITALY / NATURAL EARTH 1:50M</div><div class="stage-label tr">GRAPHITE STUDIO · LIGHT STUDY</div><div class="stage-label bl">LAMINAR CITY-TO-CITY FLOW</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
 <div class="fallback" id="fallback">Caricamento della scena 3D…</div>
 </section>
-<div class="toolbar"><div class="legend"><span class="key"><i class="swatch"></i> Fascio luminoso verde acido</span><span class="key">Nucleo brillante · alone volumetrico · scia</span></div></div>
+<div class="toolbar"><div class="legend"><span class="key"><i class="swatch"></i> Flusso laminare verde acido</span><span class="key">Filamenti paralleli · scia continua · nodi luminosi</span></div></div>
 <section class="notes">
-<article class="note"><small>01 / TRAIETTORIA</small><h2>Movimento continuo</h2><p>Una curva tridimensionale interpolata attraversa la scena in loop. La velocità è costante lungo il percorso; la continuità del passaggio finale è parte del test.</p></article>
-<article class="note"><small>02 / LUCE</small><h2>Fascio, non cursore</h2><p>Un nucleo sottile e intenso è avvolto da un alone più ampio e da una scia attenuata. Il segnale deve mantenere profondità e volume senza diventare un neon diffuso.</p></article>
-<article class="note"><small>03 / SCENA</small><h2>Topografia immobile</h2><p>Italia, rilievi, camera e fondale restano fermi. Non sono presenti città, tappe biografiche, marker o impulsi d'impatto: questi elementi verranno valutati separatamente.</p></article>
+<article class="note"><small>01 / TRAIETTORIA</small><h2>Movimento continuo</h2><p>Cinque filamenti paralleli attraversano le coordinate reali delle sedi dei club. Il tracciato è interpolato e chiuso per mantenere un flusso continuo anche tra l'ultima e la prima tappa.</p></article>
+<article class="note"><small>02 / LUCE</small><h2>Fascio, non cursore</h2><p>Il flusso è composto da linee sottili, ravvicinate e ordinate. I nodi-città aumentano temporaneamente di intensità quando vengono attraversati.</p></article>
+<article class="note"><small>03 / SCENA</small><h2>Topografia immobile</h2><p>La topografia, la camera e il fondale restano fermi. Le città sono usate come coordinate reali, ma nello studio non compaiono nomi, date, squadre o schede biografiche.</p></article>
 </section>
-<p class="disclaimer">STUDIO VISIVO CONCETTUALE, NON SIMULAZIONE FISICA O OTTICA. La traiettoria è una curva grafica controllata, non un raggio laser che interagisce fisicamente con il terreno. Le geometrie costiere derivano da Natural Earth 1:50M; il rilievo è procedurale e non rappresenta altimetria misurata. Nessun dato di carriera o località reale è codificato nel percorso. Three.js è caricato da CDN esclusivamente in questo prototipo isolato.</p>
+<p class="disclaimer">STUDIO VISIVO CONCETTUALE, NON SIMULAZIONE FISICA O OTTICA. La traiettoria è una curva grafica controllata, non un raggio laser che interagisce fisicamente con il terreno. Le geometrie costiere derivano da Natural Earth 1:50M; il rilievo è procedurale e non rappresenta altimetria misurata. Le coordinate cittadine sono reali e approssimate; l'ordine cronologico è provvisorio e dovrà essere confrontato con la cronologia definitiva dei club. Three.js è caricato da CDN esclusivamente in questo prototipo isolato.</p>
 </main></div>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js";
@@ -79,24 +79,27 @@ try{
  }
  worldPolys.forEach(makeLand);
  
- // A deliberately abstract closed route: no waypoint is labelled or tied to a real career stop.
- const routeGeo=[[8.25,45.7],[9.55,44.9],[11.15,44.1],[12.25,42.9],[13.2,41.4],[14.45,40.5],[15.0,39.2],[14.0,38.2],[12.1,39.4],[10.45,41.0],[9.1,43.0],[8.25,45.7]];
+ // Approximate real coordinates of club cities, ordered chronologically (provisional pending final career-history reconciliation).
+ const routeGeo=[[13.453,43.300],[13.482,43.486],[12.388,43.112],[9.121,39.224],[16.922,40.800],[17.165,40.886],[14.067,42.610],[12.903,41.467],[10.925,44.647],[9.294,45.493],[16.522,39.596],[13.617,41.718],[11.330,43.318],[10.630,44.698],[15.762,40.128],[12.219,45.025],[15.087,37.503],[8.924,39.067],[18.331,39.888]];
  const routePoints=routeGeo.map(([lon,lat],i)=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.66+elev(x,z)+(i===6?.2:0),z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
  const beamGeo=new THREE.TubeGeometry(route,720,.035,10,true);
  const beamMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0},uOpacity:{value:.95}},vertexShader:`varying vec2 vUv; varying vec3 vNormalView; void main(){vUv=uv; vNormalView=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform float uTime; uniform float uOpacity; varying vec2 vUv; varying vec3 vNormalView; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.0018);float tail=exp(-d*22.0);float base=.035;float intensity=base+tail*.20+pulse*.95;float edge=.42+.58*abs(dot(normalize(vNormalView),vec3(0.0,0.0,1.0)));vec3 core=vec3(.78,1.0,.43);gl_FragColor=vec4(core*intensity*edge,clamp((base+tail*.24+pulse)*uOpacity,0.0,1.0));}`});
- const beam=new THREE.Mesh(beamGeo,beamMaterial);scene.add(beam);
+ const filaments=new THREE.Group();scene.add(filaments);[-.055,-.027,0,.027,.055].forEach((offset,i)=>{const filament=new THREE.Mesh(beamGeo,beamMaterial.clone());filament.position.y=offset;filament.scale.setScalar(i===2?1:.985);filaments.add(filament);});
  const haloMaterial=beamMaterial.clone();haloMaterial.uniforms={uTime:{value:0},uOpacity:{value:.28}};
  const halo=new THREE.Mesh(new THREE.TubeGeometry(route,720,.105,10,true),haloMaterial);scene.add(halo);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.075,24,16),new THREE.MeshBasicMaterial({color:0xf0ffc5}));scene.add(head);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.045,20,14),new THREE.MeshBasicMaterial({color:0xf0ffc5}));scene.add(head);
  const headLight=new THREE.PointLight(0xc7ef76,2.4,2.4,2);scene.add(headLight);
+
+ // Unlabelled city nodes: the flow briefly brightens each real-world coordinate as it passes.
+ const cityMarkers=routePoints.map((point,index)=>{const marker=new THREE.Group();marker.position.copy(point);const core=new THREE.Mesh(new THREE.SphereGeometry(.035,14,10),new THREE.MeshBasicMaterial({color:0xe6f5c9}));const glow=new THREE.Mesh(new THREE.SphereGeometry(.12,14,10),new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.08,depthWrite:false,blending:THREE.AdditiveBlending}));marker.add(core,glow);map.add(marker);return {glow,index};});
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
  const resizeLightScene=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
- const renderLightScene=()=>{const t=route.getPointAt(elapsed);head.position.copy(t);headLight.position.copy(t);beamMaterial.uniforms.uTime.value=elapsed;haloMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
+ const renderLightScene=()=>{const t=route.getPointAt(elapsed);head.position.copy(t);headLight.position.copy(t);beamMaterial.uniforms.uTime.value=elapsed;haloMaterial.uniforms.uTime.value=elapsed;cityMarkers.forEach(({glow,index})=>{const d=Math.abs(elapsed-index/routePoints.length);const distance=Math.min(d,1-d);const pulse=Math.exp(-Math.pow(distance*routePoints.length,2)/.055);glow.material.opacity=.06+.72*pulse;glow.scale.setScalar(1+.9*pulse);});renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent="CONTINUOUS LOOP / LIGHT IN MOTION";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;renderLightScene();};animate();}
+ else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
