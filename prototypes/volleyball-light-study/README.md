@@ -23,6 +23,7 @@ The user visually reviewed the current prototype in the local browser on 9 Decem
 - Fixed frontal composition with geographic north upright, south in the foreground and the map tilted backwards around the horizontal axis.
 - Orthographic camera and a fixed geography transform. Do not change the approved camera/map orientation without explicit user approval.
 - One fine acid-green filament with a compact, brighter moving head and a soft wake.
+- At each chronological city arrival, the head briefly brightens and the flow decelerates for a short beat, then resumes its normal pace. This transient accent is driven by the same stop thresholds as the information panel; it adds no marker, node or permanent geometry.
 - The moving head leads the wake. Shader fragments ahead of the head are discarded, so no route preview or residual line is rendered in front of the light.
 - No visible city markers, dots, city labels, decorative route nodes, particles or second beam.
 - `prefers-reduced-motion` leaves a static visible trace.
@@ -48,7 +49,7 @@ The route data is stored in `career-route.json`. Its normalized model separates:
 - `route_stops`: chronological club stints linked by IDs to a club, city and one or more seasons;
 - `candidate_stops`: unresolved candidate affiliations excluded from the active route.
 
-The top-level `cities` array is retained as a **renderer-compatibility projection**: one ordered coordinate vertex per active route stop. It can repeat a physical city when the career returns there (for example Siena in 2020–21). It is not the canonical city catalogue; use `locations` for that. The renderer currently consumes this projection to preserve the approved geometry and animation implementation. The information panel reads the normalized `route_stops`, `clubs`, `locations` and `seasons` records; it does not infer career details from the compatibility array.
+The top-level `cities` array is retained as a **renderer-compatibility projection**: one ordered coordinate vertex per active route stop. It can repeat a physical city when the career returns there (for example Siena in 2020–21). It is not the canonical city catalogue; use `locations` for that. The renderer currently consumes this projection to preserve the approved geometry and animation implementation. The information panel reads the normalized `route_stops`, `clubs`, `locations` and `seasons` records; it does not infer career details from the compatibility array. Every season now has a populated `level`; the Lube 1997–98 and 1998–99 records remain explicitly flagged as category discrepancies rather than being presented as settled facts.
 
 The active chronology runs from Lube Macerata through Sarlux Sarroch (2023–24), then Aurispa Alessano (2024–25). The athlete directly confirmed the club affiliation and that home matches were played in Tricase. The source name Aurispa Links per la Vita Lecce is retained as a documentary alias. Tricase is the route location for the home-match venue; its coordinates are approximate town-centre coordinates, not exact venue coordinates.
 
@@ -81,7 +82,7 @@ Natural Earth 1:10m is generalized cartography, not survey-grade or cadastral da
 ## Next development gate
 
 1. Preserve the approved map, camera, shader clipping and motion style as a visual baseline.
-2. Confirm unresolved season details and the 2024–25 affiliation with primary sources or the athlete's own documentary record.
+2. Resolve the remaining Lube 1997–99 category discrepancy with the athlete's original sporting CV or federation records.
 3. Verify city coordinates against the actual club venues; do not infer them from ambiguous club names.
 4. Only after route data approval, design the next information layer (season, club and category) without introducing permanent visual clutter.
 5. Keep all work on the isolated prototype branch until the user separately approves production integration.
