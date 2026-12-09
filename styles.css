@@ -316,3 +316,20 @@
 .desktop-nav a.wf-nav-active{color:var(--accent)}
 .desktop-nav a.wf-nav-active:after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section-wrap[data-wf-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+/* Workflow simulator — plain-language outcome and optional technical detail */
+.wf-demo-intro{max-width:760px;margin:48px 0 18px}
+.wf-demo-intro h3{font-size:clamp(23px,2.7vw,32px);line-height:1.2;letter-spacing:-.04em;font-weight:500;margin:13px 0 9px}
+.wf-demo-intro p{max-width:650px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.wf-result{padding:16px 0 5px}
+.wf-result-title{font-size:16px;line-height:1.4;margin:0 0 8px;color:var(--wf-accent)}
+.wf-result-summary{max-width:820px;color:var(--wf-text);font-size:13px;line-height:1.8;margin:0 0 12px}
+.wf-result-list{display:grid;gap:7px;list-style:none;padding:0;margin:0}
+.wf-result-list li{position:relative;padding-left:16px;color:var(--wf-muted);font-size:12px;line-height:1.65}
+.wf-result-list li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--wf-success)}
+.wf-technical{border-top:1px solid var(--wf-border);margin-top:12px;padding-top:10px}
+.wf-technical summary{color:var(--wf-muted);font:9px var(--mono);letter-spacing:.04em;cursor:pointer}
+.wf-technical summary:hover,.wf-technical summary:focus-visible{color:var(--wf-accent)}
+.wf-technical .wf-log{font-size:10px}
+@media(max-width:650px){.wf-demo-intro{margin-top:34px}.wf-result-summary{font-size:12px}}
