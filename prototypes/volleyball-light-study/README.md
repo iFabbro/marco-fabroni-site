@@ -16,10 +16,10 @@ Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is requi
 
 ## Current visual scope
 
-- Recognizable Italy outline from the Natural Earth 1:10m Italy country feature, retaining the peninsula, Sicily and Sardinia while excluding detached minor-island fragments.
+- Recognizable Italy outline from the Natural Earth 1:10m Italy country feature, retaining only the mainland, Sicily and Sardinia; the remaining detached minor-island polygons inside the MultiPolygon are removed.
 - Flat graphite top surface with a shallow extruded side wall, to create a suspended object without artificial elevation.
-- Fixed, slight tilt around the horizontal axis; the map and camera do not animate.
-- One continuous acid-green luminous beam with a compact moving intensity pulse and trail.
+- Fixed, more pronounced tilt around the horizontal axis; an orthographic camera keeps the apparent scale consistent from north to south, without perspective enlargement.
+- One continuous acid-green luminous beam with a shorter, narrower moving intensity pulse, a substantially reduced trailing tail and lower overall glow.
 - The beam follows a closed Catmull–Rom curve through provisional city coordinates; no visible markers, dots, city labels or decorative route nodes are rendered.
 - The route is kept slightly above the flat surface in the same geographic coordinate frame.
 - `prefers-reduced-motion` leaves a static visible trace.
