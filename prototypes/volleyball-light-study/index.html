@@ -45,7 +45,7 @@ try{
  const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
  const rim=new THREE.DirectionalLight(0xc7ef76,1.0);rim.position.set(7,5,-8);scene.add(rim);
  // One shared geographic root mirrors longitude to correct east-west screen orientation.
- const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=-0.36;scene.add(geography);
+ const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=-0.36;geography.rotation.z=Math.PI;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
  const topMat=mat(0x66716a,.91,.08),sideMat=mat(0x202a2b,.76,.22);
  const scaleGeo=poly=>poly.map(project);
