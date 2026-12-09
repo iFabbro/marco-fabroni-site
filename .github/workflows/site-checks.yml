@@ -89,3 +89,36 @@ jobs:
               raise SystemExit(1)
           print("PASS: all six legacy offer routes target existing service sections")
           PY
+      - name: Verify workflow simulator assets and accessible results
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          version = "20261209-workflow-fix"
+          pages = {
+              "index.html": f'href="styles.css?v={version}"',
+              "en/index.html": f'href="../styles.css?v={version}"',
+          }
+          css = Path("styles.css").read_text(encoding="utf-8")
+          js = Path("script.js").read_text(encoding="utf-8")
+          errors = []
+          for name, link in pages.items():
+              content = Path(name).read_text(encoding="utf-8")
+              if content.count(link) != 1:
+                  errors.append(f"{name}: versioned stylesheet link missing or duplicated")
+              if content.index('class="service-grid"') > content.index('id="workflow-simulator"'):
+                  errors.append(f"{name}: simulator must follow the three service cards")
+              for required in ('data-result="title"', 'data-result="summary"', 'data-result="list"', 'class="wf-technical"'):
+                  if required not in content:
+                      errors.append(f"{name}: missing user-facing result element {required}")
+          for selector in (".wf-widget", ".wf-tabs", ".wf-tab", ".wf-nodes", ".wf-card", ".wf-console", ".wf-result", ".wf-technical", ".wf-run"):
+              if selector not in css:
+                  errors.append(f"styles.css: required selector missing: {selector}")
+          for phrase in ("resultTitle:", "resultSummary:", "resultList:", "technical:"):
+              if phrase not in js:
+                  errors.append(f"script.js: missing scenario result field {phrase}")
+          if errors:
+              print("\\n".join(errors))
+              raise SystemExit(1)
+          print("PASS: versioned CSS, service-first placement, plain-language results and optional technical detail")
+          PY
