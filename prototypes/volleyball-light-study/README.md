@@ -48,13 +48,13 @@ The route data is stored in `career-route.json`. Its normalized model separates:
 - `route_stops`: chronological club stints linked by IDs to a club, city and one or more seasons;
 - `candidate_stops`: unresolved candidate affiliations excluded from the active route.
 
-The top-level `cities` array is retained as a **renderer-compatibility projection**: one ordered coordinate vertex per active route stop. It can repeat a physical city when the career returns there (for example Siena in 2020–21). It is not the canonical city catalogue; use `locations` for that. The renderer currently consumes this projection to preserve the approved geometry and animation implementation.
+The top-level `cities` array is retained as a **renderer-compatibility projection**: one ordered coordinate vertex per active route stop. It can repeat a physical city when the career returns there (for example Siena in 2020–21). It is not the canonical city catalogue; use `locations` for that. The renderer currently consumes this projection to preserve the approved geometry and animation implementation. The information panel reads the normalized `route_stops`, `clubs`, `locations` and `seasons` records; it does not infer career details from the compatibility array.
 
 The active chronology runs from Lube Macerata through Sarlux Sarroch (2023–24), then Aurispa Alessano (2024–25). The athlete directly confirmed the club affiliation and that home matches were played in Tricase. The source name Aurispa Links per la Vita Lecce is retained as a documentary alias. Tricase is the route location for the home-match venue; its coordinates are approximate town-centre coordinates, not exact venue coordinates.
 
 The Lube 1997–99 categories remain explicitly disputed: the biographical summary describes one season in C and one in B1, while the LegaVolley profile records 1998–99 as Lube Banca Marche Treia A1. Do not silently choose one interpretation.
 
-Coordinates remain approximate, not verified venue coordinates. The route's closed final-to-first segment is an animation-loop device, not a claim about a real-world journey. No city names or markers are rendered.
+Coordinates remain approximate, not verified venue coordinates. The route's closed final-to-first segment is an animation-loop device, not a claim about a real-world journey. No city names or markers are rendered on the map. A compact information strip below the map displays the active club, season, location and category while the luminous head travels through the corresponding route segment. Its progress thresholds are mapped to the curve's arc-length parameter, so the information changes at the geographic stops rather than at equal time intervals. It adds no markers or labels to the map.
 
 The source matrix and evidence notes are maintained in [VERIFICA_FONTI_CARRIERA_2026-12-09.md](../../docs/VERIFICA_FONTI_CARRIERA_2026-12-09.md).
 
