@@ -62,8 +62,8 @@ try{
  
  // Approximate real coordinates of club cities, ordered chronologically (provisional pending final career-history reconciliation).
  const routeGeo=[[13.453,43.300],[13.482,43.486],[12.388,43.112],[9.121,39.224],[16.922,40.800],[17.165,40.886],[14.067,42.610],[12.903,41.467],[10.925,44.647],[9.294,45.493],[16.522,39.596],[13.617,41.718],[11.330,43.318],[10.630,44.698],[15.762,40.128],[12.219,45.025],[15.087,37.503],[8.924,39.067],[18.331,39.888]];
- // Keep each city anchor on the same projected terrain surface, with only a small clearance.
- const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.31,z);});
+ // Keep the route at a constant height, visibly clear of the flat extruded surface.
+ const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.35,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
  const beamGeo=new THREE.TubeGeometry(route,960,.022,10,true);
  const beamMaterial=new THREE.ShaderMaterial({
