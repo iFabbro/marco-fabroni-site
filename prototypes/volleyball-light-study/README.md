@@ -17,11 +17,11 @@ Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is requi
 ## Study goals
 
 - Preserve the graphite studio and suspended 3D Italy terrain.
-- Replace the single luminous beam with five close, parallel filaments suggesting laminar flow.
+- Use one slim luminous laser-like beam with a compact moving light trail.
 - Route the flow through approximate real coordinates of the clubs' cities, in provisional chronological order.
-- Briefly illuminate each unlabelled city node as the flow passes.
+- Do not render separate city markers or luminous dots in this stage.
 - Close the final-to-first segment so the animation loops continuously.
-- Keep the camera and terrain static.
+- Keep the camera and terrain static, with north at the top of the frame.
 - Respect `prefers-reduced-motion` by showing a static trace.
 
 ## Coordinate and chronology caveat
@@ -38,4 +38,4 @@ No production page, navigation, analytics, legal content, hosting, DNS or deploy
 
 ## Cartografia
 
-La sagoma dell'Italia è ricavata dalla geometria GeoJSON **Natural Earth 1:50m, Admin 0 Countries** (`italy-natural-earth-50m.json`), estratta dal feature `Italy` del dataset Natural Earth. La stessa proiezione geografica alimenta costa estrusa, terreno, marker e traiettoria. Natural Earth è distribuito come dato cartografico di pubblico dominio. La geometria è generalizzata a scala 1:50m e non è adatta a misure catastali o navigazione.
+La sagoma dell'Italia è ricavata dalla geometria GeoJSON **Natural Earth 1:50m, Admin 0 Countries** (`italy-natural-earth-50m.json`), estratta dal feature `Italy` del dataset Natural Earth. La stessa proiezione geografica alimenta costa estrusa, terreno e traiettoria. Natural Earth è distribuito come dato cartografico di pubblico dominio. La geometria è generalizzata a scala 1:50m e non è adatta a misure catastali o navigazione.
