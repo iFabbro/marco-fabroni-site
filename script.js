@@ -159,3 +159,31 @@ document.addEventListener('click', event => {
   observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   render();
 })();
+
+/* Progressive section appearance and active section navigation. */
+(() => {
+  const sections=[...document.querySelectorAll(".section-wrap[id]")];
+  const navLinks=[...document.querySelectorAll('.desktop-nav a[href^="#"]')];
+  if(!sections.length)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced && "IntersectionObserver" in window){
+    sections.forEach(section=>section.dataset.wfReveal="");
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("wf-visible");revealObserver.unobserve(entry.target)}});
+    },{threshold:.08,rootMargin:"0px 0px -35px 0px"});
+    sections.forEach(section=>revealObserver.observe(section));
+    document.documentElement.classList.add("wf-motion-ready");
+  }
+  if(navLinks.length && "IntersectionObserver" in window){
+    const linkById=new Map(navLinks.map(link=>[link.getAttribute("href").slice(1),link]));
+    const activeObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        navLinks.forEach(link=>{link.classList.remove("wf-nav-active");link.removeAttribute("aria-current")});
+        const active=linkById.get(entry.target.id);
+        if(active){active.classList.add("wf-nav-active");active.setAttribute("aria-current","location")}
+      });
+    },{rootMargin:"-20% 0px -65% 0px",threshold:0});
+    sections.forEach(section=>activeObserver.observe(section));
+  }
+})();
