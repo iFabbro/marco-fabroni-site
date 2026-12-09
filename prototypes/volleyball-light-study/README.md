@@ -24,9 +24,11 @@ Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is requi
 - The route is kept slightly above the flat surface in the same geographic coordinate frame.
 - `prefers-reduced-motion` leaves a static visible trace.
 
-## Coordinate and chronology caveat
+## Route data and chronology caveat
 
-The route retains approximate coordinates from the previous study for Macerata, Osimo, Perugia, Cagliari, Gioia del Colle, Castellana Grotte, Pineto, Latina, Modena, Segrate, Corigliano, Sora, Siena, Reggio Emilia, Lagonegro, Porto Viro, Catania, Sarroch and Alessano. This sequence remains provisional. It is not an authoritative career timeline and must be reconciled against the user's definitive career record before any production integration. City names are not rendered in the scene.
+The provisional route is stored separately in `career-route.json`, rather than embedded in the renderer. Each entry has a stable ID, display name, sequence index and longitude/latitude pair. The renderer validates the coordinate structure before creating the curve. This separates career data from visual code and makes a later chronology correction possible without editing the Three.js scene.
+
+The file currently retains approximate coordinates from the previous study for Macerata, Osimo, Perugia, Cagliari, Gioia del Colle, Castellana Grotte, Pineto, Latina, Modena, Segrate, Corigliano, Sora, Siena, Reggio Emilia, Lagonegro, Porto Viro, Catania, Sarroch and Alessano. The order and membership remain provisional; this is not an authoritative career timeline and must be reconciled against the user's definitive career record before any production integration. City names are data only and are not rendered in the scene.
 
 The closed final-to-first segment is only a visual device to make the animation loop continuously; it is not a claim about a real-world journey.
 
