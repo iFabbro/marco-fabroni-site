@@ -70,27 +70,23 @@ La Fase B è suddivisa in cinque passaggi sequenziali. Ogni passaggio ha un obie
 
 #### B1 — Direzione artistica
 
-**Scopo:** fissare una direzione visiva concreta prima di costruire geometrie, shader o simulazioni.
+**Stato: approvata dall'utente il 9 dicembre 2026.**
 
-Deliverable:
-- studio della sagoma geografica italiana, con coste riconoscibili e una resa da modello topografico tridimensionale sospeso;
-- palette graphite/antracite coerente con il sito, dettagli topografici e accenti verde acido dosati;
-- pallina da pallavolo blu/gialla come protagonista assoluta, con pannelli, cuciture, materiale e riflessi credibili;
-- schema di illuminazione, prospettiva, camera, profondità, ombre e gerarchia della composizione;
-- definizione del segnale d'impatto: impulso luminoso sottile che si propaga sulla superficie e lascia una traccia puntuale;
-- tavole o scena statica di riferimento sufficienti a valutare il linguaggio visivo prima di implementare la fisica.
+Direzione: **topographic instrument / graphite studio**. Italia sospesa in prospettiva obliqua, coste riconoscibili, rilievi selettivi, materiale graphite/minerale, luce radente e accento verde acido limitato ai dettagli tecnici.
 
-**Fuori scope B1:** timeline reale, città e squadre, fisica completa, integrazione nel sito. Il risultato deve essere approvato prima di B2.
+Il pallone è **blu e giallo**, tridimensionale, con pannelli curvi e cuciture credibili. Non deve contenere logo, nome Mikasa, scritte o marchi. La scelta cromatica blu/giallo sostituisce la proposta iniziale rossa del primo studio.
 
 #### B2 — Modello 3D
 
-- costruire una superficie italiana tridimensionale con profilo geografico riconoscibile, profondità e dettagli topografici;
-- modellare una pallina da pallavolo tridimensionale con pannelli e cuciture;
-- impostare materiali, luci, camera e ombre coerenti con la direzione approvata in B1;
-- mantenere la scena isolata e predisporre un fallback statico;
-- valutare librerie e asset in base a qualità, licenza, peso, compatibilità e manutenzione.
+- usare geometrie geografiche documentate per il profilo italiano, includendo penisola, Sicilia e Sardegna; registrare fonte, scala e limiti cartografici;
+- costruire volume estruso, pareti laterali, superficie topografica e curve di livello con resa credibile;
+- distinguere i dati geografici reali dal rilievo procedurale o artistico: non presentare una stilizzazione come altimetria misurata;
+- modellare un pallone blu/giallo con pannelli curvi, scanalature e cuciture, senza loghi, scritte o marchi;
+- impostare materiali, luci, camera e ombre coerenti con B1;
+- mantenere la scena isolata dal sito pubblico e predisporre un fallback statico;
+- documentare dipendenze, licenze, peso, compatibilità e performance sul target hardware.
 
-**Gate:** approvazione della resa 3D e della leggibilità della mappa prima di B3.
+**Gate:** approvazione della resa 3D, della riconoscibilità geografica e del pallone blu/giallo prima di B3.
 
 #### B3 — Fisica
 
