@@ -69,7 +69,6 @@ Il campo `cities` resta temporaneamente come proiezione ordinata compatibile con
 20. [Volleybox — Aurispa Lecce–BCC Castellana Grotte (22 dicembre 2024)](https://volleybox.net/aurispa-libellula-lecce-new-mater-volley-c258772) — scheda partita con Fabroni in rosa e Palazzetto dello Sport, Tricase, come impianto.
 21. [FIPAV — impianti di gioco, Tricase](https://finalinazionali.federvolley.it/pagina-resp.aspx?PId=33427) — riscontro istituzionale dell'indirizzo del Palazzetto dello Sport di Tricase (Strada Provinciale Lucugnano). Non sostituisce la verifica di coordinate puntuali.
 22. [LegaVolley — pagina statistiche atleta](https://www.legavolley.it/statistiche/?TipoStat=2.3&Serie=2&AnnoInizio=2000&Fase=100&AnnoFine=2026&Atleta=FAB-MAR-81&Atleta=FAB-MAR-81) — URL fornito dall'atleta; il contenuto non è stato leggibile durante questa verifica. Non vengono quindi riportati numeri statistici ricavati da questa pagina.
-16. [LegaVolley — pagina statistiche atleta](https://www.legavolley.it/statistiche/?TipoStat=2.3&Serie=2&AnnoInizio=2000&Fase=100&AnnoFine=2026&Atleta=FAB-MAR-81&Atleta=FAB-MAR-81) — URL fornito dall'atleta; il contenuto non è stato leggibile durante questa verifica. Non vengono quindi riportati numeri statistici ricavati da questa pagina.
 
 ## 4. Decisioni di riconciliazione
 
