@@ -89,3 +89,31 @@ jobs:
               raise SystemExit(1)
           print("PASS: all six legacy offer routes target existing service sections")
           PY
+      - name: Verify workflow simulator stylesheet delivery
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          version = "20261209-workflow-fix"
+          pages = {
+              "index.html": f'href="styles.css?v={version}"',
+              "en/index.html": f'href="../styles.css?v={version}"',
+          }
+          css = Path("styles.css").read_text(encoding="utf-8")
+          required_selectors = (
+              ".wf-widget", ".wf-tabs", ".wf-tab", ".wf-nodes",
+              ".wf-card", ".wf-console", ".wf-run",
+          )
+          errors = []
+          for name, link in pages.items():
+              content = Path(name).read_text(encoding="utf-8")
+              if content.count(link) != 1:
+                  errors.append(f"{name}: versioned stylesheet link missing or duplicated")
+          for selector in required_selectors:
+              if selector not in css:
+                  errors.append(f"styles.css: required simulator selector missing: {selector}")
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print("PASS: IT/EN pages request the versioned simulator stylesheet and all required CSS selectors exist")
+          PY
