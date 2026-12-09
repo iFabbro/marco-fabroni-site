@@ -75,12 +75,14 @@ try{
  // Route coordinates and sequence live in a separate provisional data file; no city markers or labels are rendered.
  const routePoints=ROUTE.cities.map(city=>{const [x,z]=project(city.coordinates);return new THREE.Vector3(x,.35,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
- const beamGeo=new THREE.TubeGeometry(route,960,.018,8,true);
+ // A single fine filament carries a soft, directional wake and a compact luminous head.
+ // The light packet travels along the route; no extra tubes, markers or particles are added.
+ const beamGeo=new THREE.TubeGeometry(route,1200,.012,8,true);
  const beamMaterial=new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-  uniforms:{uTime:{value:0},uOpacity:{value:.78}},
+  uniforms:{uTime:{value:0},uOpacity:{value:.72}},
   vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.00022);float tail=exp(-d*95.0);float intensity=.12+tail*.12+pulse*.65;vec3 acid=vec3(.78,1.0,.43);gl_FragColor=vec4(acid*intensity,clamp((.10+tail*.15+pulse*.62)*uOpacity,0.0,1.0));}'
+  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=fract(phase-vUv.x+1.0);float ahead=fract(vUv.x-phase+1.0);float head=exp(-(ahead*ahead)/0.00055);float wake=exp(-behind*20.0);float body=0.035+wake*0.22+head*1.05;vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*.82,0.0,1.0));float alpha=clamp(.055+wake*.26+head*.72,0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
  });
  const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
 
@@ -90,7 +92,7 @@ try{
  const renderLightScene=()=>{beamMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;renderLightScene();};animate();}
+ else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.038)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
