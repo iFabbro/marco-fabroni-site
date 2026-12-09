@@ -307,3 +307,12 @@
 @media(max-width:850px){.wf-header{align-items:flex-start;flex-direction:column}.wf-nodes{gap:10px}.wf-card{padding:13px}.wf-svg{opacity:.35}}
 @media(max-width:650px){.wf-nodes{grid-template-columns:1fr;gap:10px}.wf-svg{display:none}.wf-card{padding:16px}.wf-actions{align-items:flex-start;flex-direction:column}.wf-tabs{width:100%}.wf-tab{flex:1;padding-inline:5px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.wf-card,.wf-tab,.wf-run{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Subtle section reveal and active navigation — Phase 4 */
+@media(prefers-reduced-motion:no-preference){
+  html.wf-motion-ready .section-wrap[data-wf-reveal]{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  html.wf-motion-ready .section-wrap[data-wf-reveal].wf-visible{opacity:1;transform:none}
+}
+.desktop-nav a.wf-nav-active{color:var(--accent)}
+.desktop-nav a.wf-nav-active:after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section-wrap[data-wf-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
