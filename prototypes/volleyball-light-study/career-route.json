@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "status": "provisional",
+  "description": "Approximate club-city coordinates retained from the previous visual study. Order and membership are not an authoritative career chronology.",
+  "coordinate_order": [
+    "longitude",
+    "latitude"
+  ],
+  "cities": [
+    {
+      "id": "macerata",
+      "name": "Macerata",
+      "order": 1,
+      "coordinates": [
+        13.453,
+        43.3
+      ]
+    },
+    {
+      "id": "osimo",
+      "name": "Osimo",
+      "order": 2,
+      "coordinates": [
+        13.482,
+        43.486
+      ]
+    },
+    {
+      "id": "perugia",
+      "name": "Perugia",
+      "order": 3,
+      "coordinates": [
+        12.388,
+        43.112
+      ]
+    },
+    {
+      "id": "cagliari",
+      "name": "Cagliari",
+      "order": 4,
+      "coordinates": [
+        9.121,
+        39.224
+      ]
+    },
+    {
+      "id": "gioia-del-colle",
+      "name": "Gioia del Colle",
+      "order": 5,
+      "coordinates": [
+        16.922,
+        40.8
+      ]
+    },
+    {
+      "id": "castellana-grotte",
+      "name": "Castellana Grotte",
+      "order": 6,
+      "coordinates": [
+        17.165,
+        40.886
+      ]
+    },
+    {
+      "id": "pineto",
+      "name": "Pineto",
+      "order": 7,
+      "coordinates": [
+        14.067,
+        42.61
+      ]
+    },
+    {
+      "id": "latina",
+      "name": "Latina",
+      "order": 8,
+      "coordinates": [
+        12.903,
+        41.467
+      ]
+    },
+    {
+      "id": "modena",
+      "name": "Modena",
+      "order": 9,
+      "coordinates": [
+        10.925,
+        44.647
+      ]
+    },
+    {
+      "id": "segrate",
+      "name": "Segrate",
+      "order": 10,
+      "coordinates": [
+        9.294,
+        45.493
+      ]
+    },
+    {
+      "id": "corigliano",
+      "name": "Corigliano",
+      "order": 11,
+      "coordinates": [
+        16.522,
+        39.596
+      ]
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "order": 12,
+      "coordinates": [
+        13.617,
+        41.718
+      ]
+    },
+    {
+      "id": "siena",
+      "name": "Siena",
+      "order": 13,
+      "coordinates": [
+        11.33,
+        43.318
+      ]
+    },
+    {
+      "id": "reggio-emilia",
+      "name": "Reggio Emilia",
+      "order": 14,
+      "coordinates": [
+        10.63,
+        44.698
+      ]
+    },
+    {
+      "id": "lagonegro",
+      "name": "Lagonegro",
+      "order": 15,
+      "coordinates": [
+        15.762,
+        40.128
+      ]
+    },
+    {
+      "id": "porto-viro",
+      "name": "Porto Viro",
+      "order": 16,
+      "coordinates": [
+        12.219,
+        45.025
+      ]
+    },
+    {
+      "id": "catania",
+      "name": "Catania",
+      "order": 17,
+      "coordinates": [
+        15.087,
+        37.503
+      ]
+    },
+    {
+      "id": "sarroch",
+      "name": "Sarroch",
+      "order": 18,
+      "coordinates": [
+        8.924,
+        39.067
+      ]
+    },
+    {
+      "id": "alessano",
+      "name": "Alessano",
+      "order": 19,
+      "coordinates": [
+        18.331,
+        39.888
+      ]
+    }
+  ]
+}
