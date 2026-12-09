@@ -65,27 +65,68 @@ try{
  camera.position.set(0,15,0);
  camera.lookAt(0,0,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
- scene.add(new THREE.HemisphereLight(0xcbd5ce,0x0d1213,.95));
- const key=new THREE.DirectionalLight(0xe5eadf,1.65);key.position.set(-6,11,7);scene.add(key);
- const rim=new THREE.DirectionalLight(0xc7ef76,.62);rim.position.set(7,5,-8);scene.add(rim);
+ scene.add(new THREE.HemisphereLight(0xd5ddd7,0x080d10,1.08));
+ const key=new THREE.DirectionalLight(0xe8eee8,1.9);key.position.set(-6,11,7);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xc7ef76,.42);rim.position.set(7,5,-8);scene.add(rim);
  // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
  const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
- const topMat=mat(0x3b4741,.82,.14),sideMat=mat(0x111819,.88,.12);
- const coastMaterial=new THREE.LineBasicMaterial({color:0x9aa99b,transparent:true,opacity:.48});
+ const topMat=mat(0x252e30,.74,.2),sideMat=mat(0x0b1115,.82,.24);
+ const coastMaterial=new THREE.LineBasicMaterial({color:0xa8b8ad,transparent:true,opacity:.58});
+ const contourMaterial=new THREE.LineBasicMaterial({color:0x91a69a,transparent:true,opacity:.2,depthWrite:false});
  const scaleGeo=poly=>poly.map(project);
  const worldPolys=LAND.features.flatMap(feature=>{const geometry=feature.geometry;if(geometry.type==="Polygon")return [geometry.coordinates.map(scaleGeo)];if(geometry.type==="MultiPolygon")return geometry.coordinates.map(polygon=>polygon.map(scaleGeo));return [];});
  function makeLand(rings){
   const outer=rings[0],holes=rings.slice(1);
   const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
   for(const hole of holes){const path=new THREE.Path();path.moveTo(hole[0][0],-hole[0][1]);for(let i=1;i<hole.length;i++)path.lineTo(hole[i][0],-hole[i][1]);path.closePath();shape.holes.push(path);}
-  // Refined satin graphite land: a restrained edge replaces the heavy block-like extrusion.
+  // Satin graphite silhouette with a restrained, precise extrusion.
   const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.012}),[topMat,sideMat]);
   base.rotation.x=-Math.PI/2;base.position.y=.143;map.add(base);
-  // Fine coastline definition gives the silhouette a crisp cartographic finish.
-  const coastGeometry=new THREE.BufferGeometry().setFromPoints(outer.map(([x,z])=>new THREE.Vector3(x,-z,0)));
+  const outer2=outer.map(([x,z])=>new THREE.Vector2(x,-z));
+  const holes2=holes.map(ring=>ring.map(([x,z])=>new THREE.Vector2(x,-z)));
+  const coastGeometry=new THREE.BufferGeometry().setFromPoints(outer2.map(point=>new THREE.Vector3(point.x,point.y,0)));
   const coast=new THREE.LineLoop(coastGeometry,coastMaterial);
   coast.rotation.x=-Math.PI/2;coast.position.y=.316;map.add(coast);
+
+  // Procedural cartographic isolines: visual linework only, not measured elevation data.
+  const allPoints=outer2.flatMap(point=>[point]);
+  const minX=Math.min(...allPoints.map(point=>point.x)),maxX=Math.max(...allPoints.map(point=>point.x));
+  const minY=Math.min(...allPoints.map(point=>point.y)),maxY=Math.max(...allPoints.map(point=>point.y));
+  const insideLand=point=>THREE.ShapeUtils.isPointInsidePolygon(point,outer2)&&!holes2.some(hole=>THREE.ShapeUtils.isPointInsidePolygon(point,hole));
+  const field=(x,y)=>Math.sin(x*1.12+Math.sin(y*.82)*.72)*.24+Math.cos(y*1.48-x*.38)*.2+Math.sin((x+y)*2.15)*.08;
+  const step=.105,levels=[-.34,-.22,-.1,.02,.14,.26,.38],segments=[];
+  for(let y=minY;y<maxY;y+=step){
+   for(let x=minX;x<maxX;x+=step){
+    const p=[new THREE.Vector2(x,y),new THREE.Vector2(x+step,y),new THREE.Vector2(x+step,y+step),new THREE.Vector2(x,y+step)];
+    const v=p.map(point=>field(point.x,point.y));
+    for(const level of levels){
+     const hits=[];
+     for(let edge=0;edge<4;edge++){
+      const next=(edge+1)%4,a=v[edge]-level,b=v[next]-level;
+      if((a<0&&b>=0)||(b<0&&a>=0)){
+       const t=a/(a-b);
+       hits.push(new THREE.Vector2(p[edge].x+(p[next].x-p[edge].x)*t,p[edge].y+(p[next].y-p[edge].y)*t));
+      }
+     }
+     if(hits.length===2){
+      const mid=new THREE.Vector2((hits[0].x+hits[1].x)/2,(hits[0].y+hits[1].y)/2);
+      if(insideLand(mid)){segments.push(new THREE.Vector3(hits[0].x,hits[0].y,0),new THREE.Vector3(hits[1].x,hits[1].y,0));}
+     }else if(hits.length===4){
+      const pairs=field(x+step*.5,y+step*.5)>=level?[[0,1],[2,3]]:[[0,3],[1,2]];
+      for(const [a,b] of pairs){
+       const mid=new THREE.Vector2((hits[a].x+hits[b].x)/2,(hits[a].y+hits[b].y)/2);
+       if(insideLand(mid))segments.push(new THREE.Vector3(hits[a].x,hits[a].y,0),new THREE.Vector3(hits[b].x,hits[b].y,0));
+      }
+     }
+    }
+   }
+  }
+  if(segments.length){
+   const contourGeometry=new THREE.BufferGeometry().setFromPoints(segments);
+   const contours=new THREE.LineSegments(contourGeometry,contourMaterial);
+   contours.rotation.x=-Math.PI/2;contours.position.y=.319;map.add(contours);
+  }
  }
  worldPolys.forEach(makeLand);
  
