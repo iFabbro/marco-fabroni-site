@@ -93,8 +93,7 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
-
+          
           version = "20261209-workflow-fix"
           pages = {
               "index.html": f'href="styles.css?v={version}"',
@@ -114,6 +113,6 @@ jobs:
               if selector not in css:
                   errors.append(f"styles.css: required simulator selector missing: {selector}")
           if errors:
-              raise SystemExit("\\n".join(errors))
+              raise SystemExit("\n".join(errors))
           print("PASS: IT/EN pages request the versioned simulator stylesheet and all required CSS selectors exist")
           PY
