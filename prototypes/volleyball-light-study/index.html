@@ -116,11 +116,12 @@ try{
   if(!Array.isArray(stop.season_ids)||stop.season_ids.length===0||stop.season_ids.some(id=>!seasonById.has(id)))throw new Error("Career stop "+(index+1)+" has an unresolved season reference");
  }
  const stopUi={count:document.querySelector("#stop-count"),club:document.querySelector("#stop-club"),season:document.querySelector("#stop-season"),city:document.querySelector("#stop-city"),level:document.querySelector("#stop-level")};
- let displayedStop=-1;
+ let displayedStop=-1,arrivalPulse=0,arrivalBrake=0;
  function updateCareerInfo(phase){
   let index=0;
   for(let i=1;i<routeProgress.length;i++){if(phase>=routeProgress[i])index=i;else break;}
   if(index===displayedStop)return;
+  if(displayedStop>=0){arrivalPulse=1;arrivalBrake=.20;}
   displayedStop=index;
   const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id);
   const seasons=stop.season_ids.map(id=>seasonById.get(id)).filter(Boolean);
@@ -144,19 +145,19 @@ try{
  const beamGeo=new THREE.TubeGeometry(route,1200,.012,8,true);
  const beamMaterial=new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-  uniforms:{uTime:{value:0},uOpacity:{value:.72}},
+  uniforms:{uTime:{value:0},uOpacity:{value:.72},uArrival:{value:0}},
   vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=mod(phase-vUv.x+1.0,1.0);if(behind>0.22)discard;float head=exp(-(behind*behind)/0.00055);float wake=exp(-behind*20.0);float body=wake*0.22+head*1.05;vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*.82,0.0,1.0));float alpha=clamp(wake*.26+head*.72,0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
+  fragmentShader:'uniform float uTime;uniform float uOpacity;uniform float uArrival;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=mod(phase-vUv.x+1.0,1.0);if(behind>0.22)discard;float head=exp(-(behind*behind)/0.00055);float wake=exp(-behind*20.0);float arrival=clamp(uArrival,0.0,1.0);float body=(wake*0.22+head*1.05)*(1.0+arrival*0.65);vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*(.82+arrival*.28),0.0,1.0));float alpha=clamp(wake*.26+head*(.72+arrival*.18),0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
  });
  const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
 
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
  const resizeLightScene=()=>{const r=stage.getBoundingClientRect();const aspect=r.width/r.height;const viewHeight=Math.max(8.6,6.9/aspect);camera.left=-viewHeight*aspect/2;camera.right=viewHeight*aspect/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
- const renderLightScene=()=>{beamMaterial.uniforms.uTime.value=elapsed;updateCareerInfo(elapsed);renderer.render(scene,camera);};
+ const renderLightScene=()=>{updateCareerInfo(elapsed);beamMaterial.uniforms.uTime.value=elapsed;beamMaterial.uniforms.uArrival.value=arrivalPulse;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.038)%1;renderLightScene();};animate();}
+ else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
