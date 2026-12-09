@@ -27,6 +27,8 @@ The site has no mandatory frontend framework or build step. Check the current wo
 ## Active project documentation
 
 - [Unified refactoring roadmap](docs/ROADMAP_REFACTORING.md) — current scope, priorities, phases, acceptance criteria and operational checkpoint.
+- [Volleyball career prototype checkpoint](docs/PROTOTYPE_CARRIERA_STATO_2026-12-09.md) — approved visual baseline, verification status and next data-validation gate.
+- [Volleyball career source audit](docs/VERIFICA_FONTI_CARRIERA_2026-12-09.md) — preliminary season-by-season evidence and unresolved 2024–25 affiliation.
 - [Technical baseline, 8 December 2026](docs/BASELINE_TECNICA_SITO_2026-12-08.md) — historical technical snapshot; verify against current `main` before relying on it.
 - [Post-launch roadmap archive](docs/ROADMAP_POST_LANCIO.md) — superseded by the unified roadmap.
 - [Visual redesign roadmap archive](docs/ROADMAP_VISUAL_REDESIGN.md) — historical and cancelled workstream; not an active specification.

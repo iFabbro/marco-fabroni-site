@@ -1,5 +1,14 @@
 # Roadmap — sezione carriera pallavolistica
 
+> **Aggiornamento stato — 9 dicembre 2026**
+>
+> La direzione visiva iniziale descritta nelle sezioni seguenti (pallone bianco, rilievi topografici, fisica e impulsi d'impatto) è una specifica storica e non rappresenta più il concept attivo. È stata sostituita da un prototipo geografico essenziale con mappa italiana piatta graphite e un unico flusso luminoso verde acido. L'utente ha verificato e approvato visivamente la versione corrente, inclusa l'assenza di qualsiasi traccia davanti alla punta luminosa.
+>
+> La baseline approvata, le verifiche effettivamente svolte, i limiti e il prossimo gate sono registrati in [PROTOTYPE_CARRIERA_STATO_2026-12-09.md](PROTOTYPE_CARRIERA_STATO_2026-12-09.md). Il prototipo resta isolato nel branch `prototype/volleyball-laminar-city-flow` e nella [PR #64](https://github.com/iFabbro/marco-fabroni-site/pull/64): nessun merge, modifica a `main` o deploy è autorizzato.
+>
+> **Prossimo passaggio attivo:** riconciliare il CV completo, le città, le stagioni e le coordinate. Le specifiche precedenti restano nel documento per tracciabilità storica, ma non devono guidare nuove implementazioni estetiche o fisiche senza una nuova approvazione.
+
+
 - **Repository:** `iFabbro/marco-fabroni-site`
 - **Data documento:** 9 dicembre 2026
 - **Baseline:** `main` — `d353e4902a744e02802ecd3f13d48ee7e96400dc` (post PR #55)

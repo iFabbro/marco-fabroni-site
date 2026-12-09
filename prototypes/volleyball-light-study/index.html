@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101416">
+<title>Marco Fabroni — Carriera pallavolistica</title>
+<meta name="description" content="La carriera pallavolistica di Marco Fabroni raccontata attraverso una mappa tridimensionale dell’Italia e il percorso tra le città.">
+<style>
+:root{color-scheme:dark;--bg:#101416;--panel:#171d1f;--panel2:#1d2526;--text:#eef1eb;--muted:#a0aaa4;--dim:#8f9b94;--accent:#c7ef76;--acid:var(--accent);--line:rgba(230,239,229,.13);--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}body{overflow-x:hidden}.shell{width:min(1280px,calc(100% - 64px));margin:auto}.top{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand,.meta,.eyebrow,.stage-label,.legend,.note small,.disclaimer{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}.brand{font-size:11px}.brand span{color:var(--acid)}.meta{font-size:9px;color:var(--dim)}main{padding:52px 0 42px}.eyebrow{font-size:10px;color:var(--acid)}.career-hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:30px}.career-copy{min-width:0;padding:24px 0}.heading{display:block;margin-top:16px}.heading h1{font-size:clamp(34px,4.1vw,56px);font-weight:500;letter-spacing:-.06em;line-height:1.04;margin:0}.heading p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.85;margin:20px 0 0}.career-intro{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.career-intro span,.map-caption>span{font:9px var(--mono);letter-spacing:.12em;color:var(--acid)}.career-intro p,.map-caption p{max-width:440px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.85}.skill-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.skill-proof span{border:1px solid var(--line);padding:7px 9px;color:var(--muted);font:9px var(--mono);letter-spacing:.05em}.career-visual{min-width:0}.stage{position:relative;margin-top:0;height:min(66vh,680px);min-height:500px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.018),transparent 65%),var(--panel2);overflow:hidden}.stage:before{content:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.stage-label{position:absolute;z-index:2;pointer-events:none;font-size:9px;color:var(--dim)}.tl{top:20px;left:22px}.tr{top:20px;right:22px;text-align:right}.bl{bottom:20px;left:22px}.br{bottom:20px;right:22px;text-align:right}.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted);font:12px/1.8 var(--mono)}.toolbar{display:flex;align-items:center;gap:18px;margin-top:15px;flex-wrap:wrap}.career-info{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"index index" "main meta";column-gap:24px;row-gap:16px;align-items:end;margin-top:16px;padding:17px 20px;border:1px solid var(--line);background:var(--panel)}.career-info-index{grid-area:index;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.career-info-index span,.career-info-meta span{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.career-info-index span:first-child{color:var(--acid)}.career-info-main{grid-area:main;min-width:0}.career-info-main h2{margin:0;font-size:clamp(14px,1.35vw,18px);font-weight:500;letter-spacing:-.025em;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.career-info-main p{margin:7px 0 0;color:var(--muted);font:10px var(--mono);letter-spacing:.06em}.career-info-meta{grid-area:meta;display:flex;flex-direction:column;align-items:flex-end;gap:7px;min-width:0;text-align:right}.career-info-meta span{display:block;max-width:100%;overflow-wrap:anywhere}.career-info-meta span[hidden]{display:none}.career-info-meta span:first-child{color:var(--muted);font:10px var(--sans);letter-spacing:0;text-transform:none}.career-info-meta span:first-child::before{content:"LOCALITÀ · ";font:8px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}.career-info-meta span:last-child{color:var(--acid);font:10px var(--sans);letter-spacing:0;text-transform:none}.career-info-meta span:last-child::before{content:"CATEGORIA · ";font:8px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}.legend{display:flex;align-items:center;gap:18px;font-size:9px;color:var(--dim)}.key{display:inline-flex;align-items:center;gap:8px}.swatch{width:18px;height:3px;border-radius:4px;display:inline-block;background:var(--acid);box-shadow:0 0 10px rgba(199,239,118,.55)}.controls{display:flex;gap:8px;margin-left:auto}.controls button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 13px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.controls button:hover,.controls button:focus-visible{border-color:var(--acid);color:var(--acid);outline:none}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}.note{background:var(--bg);padding:22px 24px}.note small{font-size:9px;color:var(--acid)}.note h2{font-size:15px;font-weight:500;margin:10px 0 7px}.note p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.disclaimer{font-size:9px;line-height:1.8;color:var(--dim);margin-top:20px;letter-spacing:.06em;text-transform:none}@media(max-width:760px){.shell{width:calc(100% - 36px)}.top{height:66px}.meta{font-size:8px}.career-hero{grid-template-columns:1fr;gap:18px;margin-top:18px}.career-copy{padding:8px 0 0}.heading{display:block}.heading h1{font-size:clamp(36px,9vw,52px)}.heading p{margin-top:16px}.career-intro{margin-top:22px;padding-top:16px}.career-intro p{max-width:unset}.skill-proof{margin-top:18px}.stage{height:66vh;min-height:480px;margin-top:0}.stage-label{font-size:8px}.tl,.bl{left:13px}.tr,.br{right:13px}.map-caption{display:block}.map-caption p{margin-top:8px}.toolbar{align-items:flex-start}.legend{flex-wrap:wrap}.controls{width:100%;margin:4px 0 0}.controls button{flex:1}.career-info{grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:13px;padding:15px}.career-info-index{grid-column:1/-1}.career-info-meta{align-items:flex-end;text-align:right}.notes{grid-template-columns:1fr}.note{padding:18px 20px}}@media(prefers-reduced-motion:reduce){.stage:after{content:"MOVIMENTO RIDOTTO";position:absolute;right:14px;bottom:14px;font:9px var(--mono);color:var(--dim)}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><div class="brand">MF <span>/</span> MARCO FABRONI</div><div class="meta">CARRIERA PALLAVOLISTICA · ITALIA</div></header>
+<main>
+<section class="career-hero" aria-label="Introduzione e visualizzazione della carriera">
+<div class="career-copy">
+<div class="eyebrow">PALLEGGIATORE · CARRIERA PALLAVOLISTICA</div>
+<div class="heading"><h1>Una carriera.<br><span style="color:var(--acid)">Città dopo città.</span></h1><p>Dal settore giovanile alle stagioni da professionista, la pallavolo mi ha portato in diverse parti d’Italia. Ogni squadra ha lasciato una tappa nel mio percorso.</p></div>
+<div class="career-intro"><span>LA CARTINA ACCANTO RACCONTA IL PERCORSO</span><p>La mappa collega le 21 tappe della mia carriera: ogni tratto luminoso attraversa una città in cui ho giocato. Il pannello segue il flusso e mostra, passo dopo passo, squadra, stagione e località.</p></div>
+<div class="skill-proof" aria-label="Tecnologie e competenze dimostrate"><span>THREE.JS</span><span>WEBGL</span><span>JAVASCRIPT</span><span>DATA-DRIVEN VISUALIZATION</span></div>
+</div>
+<div class="career-visual">
+<section class="stage" id="stage" aria-label="Modello tridimensionale piatto dell'Italia con flusso luminoso animato">
+<div class="stage-label tl">IL MIO PERCORSO · ITALIA</div><div class="stage-label tr">CARRIERA PALLAVOLISTICA</div><div class="stage-label bl">CITTÀ COLLEGATE DAL PERCORSO</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
+<div class="fallback" id="fallback">Caricamento della scena 3D…</div>
+</section>
+<section class="career-info" aria-label="Tappa corrente del percorso">
+ <div class="career-info-index"><span id="stop-count">TAPPA 01 / 21</span><span>IN EVIDENZA</span></div>
+ <div class="career-info-main"><h2 id="stop-club">Lube Macerata</h2><p id="stop-season">1997–98 · 1998–99</p></div>
+ <div class="career-info-meta"><span id="stop-city">Macerata</span><span id="stop-level">Categoria da verificare</span></div>
+</section>
+<div class="map-caption"><span>IL PERCORSO</span><p>Ogni passaggio luminoso rappresenta una tappa geografica della carriera. Il pannello segue la punta e mostra la tappa attiva.</p></div>
+<div class="toolbar"><div class="legend"><span class="key"><i class="swatch"></i> Traccia del percorso</span><span class="key">Un filo continuo tra le città</span></div></div>
+</div>
+</section>
+<section class="notes">
+<article class="note"><small>01 / LE ORIGINI</small><h2>Le prime tappe</h2><p>Dalle prime esperienze alle stagioni in Serie A.</p></article>
+<article class="note"><small>02 / LE TAPPE</small><h2>Squadre e città</h2><p>La mappa collega le città della carriera. Il pannello segue il flusso e presenta società, stagioni e categoria della tappa corrente.</p></article>
+<article class="note"><small>03 / IL FILO CONDUTTORE</small><h2>Il percorso</h2><p>Il flusso luminoso collega le città in una traccia continua.</p></article>
+</section>
+<p class="disclaimer">PROTOTIPO VISIVO. Le tappe sono ricostruite da fonti con livelli di certezza differenti; categorie controverse o non disponibili sono indicate esplicitamente.</p>
+</main></div>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js";
+
+const stage=document.querySelector("#stage"),fallback=document.querySelector("#fallback"),status=document.querySelector("#status");
+
+const project=([lon,lat])=>[(lon-12.65)*Math.cos(42.3*Math.PI/180)*.72,(lat-42.25)*.72];
+const mat=(color,roughness=.8,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+try{
+ const [italyResponse,routeResponse]=await Promise.all([
+  fetch(new URL("./italy-natural-earth-10m.json",import.meta.url)),
+  fetch(new URL("./career-route.json",import.meta.url))
+ ]);
+ if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
+ if(!routeResponse.ok)throw new Error("Career route data unavailable");
+ const LAND=await italyResponse.json();
+ const ROUTE=await routeResponse.json();
+ if(!Array.isArray(ROUTE.cities)||ROUTE.cities.length<4||ROUTE.cities.some(city=>!Array.isArray(city.coordinates)||city.coordinates.length!==2||!city.coordinates.every(Number.isFinite)))throw new Error("Career route data is invalid");
+ const scene=new THREE.Scene();
+ // The camera is on the map's south side (+Y), with geographic north kept vertical on screen (+Z).
+ // No Z/yaw rotation or lateral camera offset: this is a centered frontal view.
+ const camera=new THREE.OrthographicCamera(-4.5,4.5,4.5,-4.5,.1,100);
+ camera.up.set(0,0,1);
+ camera.position.set(0,15,0);
+ camera.lookAt(0,0,0);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
+ scene.add(new THREE.HemisphereLight(0xd7e1d8,0x111718,1.35));
+ const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xc7ef76,1.0);rim.position.set(7,5,-8);scene.add(rim);
+ // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
+ const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
+ const map=new THREE.Group();geography.add(map);
+ const topMat=mat(0x66716a,.91,.08),sideMat=mat(0x202a2b,.76,.22);
+ const scaleGeo=poly=>poly.map(project);
+ const worldPolys=LAND.features.flatMap(feature=>{const geometry=feature.geometry;if(geometry.type==="Polygon")return [geometry.coordinates.map(scaleGeo)];if(geometry.type==="MultiPolygon")return geometry.coordinates.map(polygon=>polygon.map(scaleGeo));return [];});
+ function makeLand(rings){
+  const outer=rings[0],holes=rings.slice(1);
+  const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
+  for(const hole of holes){const path=new THREE.Path();path.moveTo(hole[0][0],-hole[0][1]);for(let i=1;i<hole.length;i++)path.lineTo(hole[i][0],-hole[i][1]);path.closePath();shape.holes.push(path);}
+  // Flat graphite land surface with a shallow extruded edge, now oriented toward the southern foreground.
+  const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.045,bevelThickness:.055}),[topMat,sideMat]);
+  base.rotation.x=-Math.PI/2;base.position.y=-.12;map.add(base);
+ }
+ worldPolys.forEach(makeLand);
+ 
+ // Route coordinates and sequence live in a separate provisional data file; no city markers or labels are rendered.
+ const routePoints=ROUTE.cities.map(city=>{const [x,z]=project(city.coordinates);return new THREE.Vector3(x,.35,z);});
+ const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
+ // Resolve each stop at its exact Catmull-Rom control-point parameter, then
+ // convert that parameter to the same arc-length domain used by TubeGeometry.
+ // Every route segment receives an equal number of lookup subdivisions, so
+ // repeated cities remain distinct chronological stops rather than nearest-point matches.
+ const stopCount=ROUTE.route_stops.length;
+ if(stopCount!==routePoints.length||stopCount===0)throw new Error("Career stop sequence is not aligned with renderer vertices");
+ const subdivisionsPerStop=1200;
+ route.arcLengthDivisions=routePoints.length*subdivisionsPerStop;
+ const routeLengths=route.getLengths();
+ const totalRouteLength=routeLengths[routeLengths.length-1];
+ if(!Number.isFinite(totalRouteLength)||totalRouteLength<=0)throw new Error("Career route has an invalid arc length");
+ const routeProgress=routePoints.map((point,index)=>{
+  const sampleIndex=index*subdivisionsPerStop;
+  const progress=routeLengths[sampleIndex]/totalRouteLength;
+  if(!Number.isFinite(progress))throw new Error("Career stop has an invalid route progress");
+  return progress;
+ });
+ if(routeProgress.some((progress,index)=>index>0&&progress<=routeProgress[index-1]))throw new Error("Career stop progress is not strictly increasing");
+ const clubById=new Map(ROUTE.clubs.map(club=>[club.id,club]));
+ const seasonById=new Map(ROUTE.seasons.map(season=>[season.id,season]));
+ const locationById=new Map(ROUTE.locations.map(location=>[location.id,location]));
+ // Fail closed if the normalized career records and renderer vertices drift apart.
+ for(let index=0;index<stopCount;index++){
+  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id),vertex=ROUTE.cities[index];
+  if(stop.order!==index+1||!club||!location||!vertex)throw new Error("Career stop "+(index+1)+" has an unresolved ordered reference");
+  if(location.coordinates.length!==vertex.coordinates.length||location.coordinates.some((value,axis)=>value!==vertex.coordinates[axis]))throw new Error("Career stop "+(index+1)+" does not match its renderer coordinate");
+  if(!Array.isArray(stop.season_ids)||stop.season_ids.length===0||stop.season_ids.some(id=>!seasonById.has(id)))throw new Error("Career stop "+(index+1)+" has an unresolved season reference");
+ }
+ const stopUi={count:document.querySelector("#stop-count"),club:document.querySelector("#stop-club"),season:document.querySelector("#stop-season"),city:document.querySelector("#stop-city"),level:document.querySelector("#stop-level")};
+ let displayedStop=-1,arrivalPulse=0,arrivalBrake=0;
+ const promotionSeasonIds=new Set(["2002-2003","2004-2005","2015-2016","2017-2018","2022-2023"]);
+ function updateCareerInfo(phase){
+  let index=0;
+  for(let i=1;i<routeProgress.length;i++){if(phase>=routeProgress[i])index=i;else break;}
+  if(index===displayedStop)return;
+  if(displayedStop>=0){
+   arrivalPulse=1;arrivalBrake=.20;cityPulse=1;
+   const [x,z]=project(ROUTE.cities[index].coordinates);
+   cityPulseMesh.position.set(x,.335,z);cityPulseMesh.visible=true;
+  }
+  displayedStop=index;
+  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id);
+  const seasons=stop.season_ids.map(id=>seasonById.get(id)).filter(Boolean);
+  const labels=seasons.map(season=>season.label);
+  const uncertain=seasons.some(season=>season.status==="category_discrepancy");
+  const levels=[...new Set(seasons.map(season=>season.level?.replace(/;?\s*promozione\s+in\s+(?:A[123]|Superlega)/gi,"").trim()).filter(Boolean))];
+  const rawLevelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
+  const levelLabel=stop.season_ids.some(id=>promotionSeasonIds.has(id))?(rawLevelLabel+" 🥇").trim():rawLevelLabel;
+  stopUi.count.textContent="TAPPA "+String(index+1).padStart(2,"0")+" / "+String(stopCount).padStart(2,"0");
+  stopUi.club.textContent=club?.name||"Società non disponibile";
+  stopUi.season.textContent=labels.length?labels.join(" · "):"Stagione non disponibile";
+  const cityName=location?.name||"Località non disponibile";
+  const normalizedClub=(club?.name||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("it");
+  const normalizedCity=cityName.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("it");
+  const cityAlreadyInClub=normalizedCity!=="localita non disponibile"&&normalizedClub.includes(normalizedCity);
+  stopUi.city.textContent=cityName;
+  stopUi.city.hidden=cityAlreadyInClub;
+  stopUi.level.textContent=levelLabel;
+ }
+ // A single fine filament carries a soft, directional wake and a compact luminous head.
+ // The light packet travels along the route; no extra tubes, markers or particles are added.
+ const beamGeo=new THREE.TubeGeometry(route,1200,.012,8,true);
+ const beamMaterial=new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uTime:{value:0},uOpacity:{value:.72},uArrival:{value:0}},
+  vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'uniform float uTime;uniform float uOpacity;uniform float uArrival;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=mod(phase-vUv.x+1.0,1.0);if(behind>0.22)discard;float head=exp(-(behind*behind)/0.00055);float wake=exp(-behind*20.0);float arrival=clamp(uArrival,0.0,1.0);float body=(wake*0.22+head*1.05)*(1.0+arrival*0.65);vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*(.82+arrival*.28),0.0,1.0));float alpha=clamp(wake*.26+head*(.72+arrival*.18),0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
+ });
+ const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
+ // One reusable surface ring marks the city reached by the moving light.
+ // It is repositioned for every chronological stop, including return visits.
+ let cityPulse=0;
+ const cityPulseGeometry=new THREE.RingGeometry(.78,1,48);
+ const cityPulseMaterial=new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+ const cityPulseMesh=new THREE.Mesh(cityPulseGeometry,cityPulseMaterial);
+ cityPulseMesh.rotation.x=-Math.PI/2;cityPulseMesh.position.y=.335;cityPulseMesh.visible=false;
+ geography.add(cityPulseMesh);
+
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const clock=new THREE.Clock();let elapsed=0;
+ const resizeLightScene=()=>{const r=stage.getBoundingClientRect();const aspect=r.width/r.height;const viewHeight=Math.max(8.6,6.9/aspect);camera.left=-viewHeight*aspect/2;camera.right=viewHeight*aspect/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
+ const renderLightScene=()=>{updateCareerInfo(elapsed);beamMaterial.uniforms.uTime.value=elapsed;beamMaterial.uniforms.uArrival.value=arrivalPulse;renderer.render(scene,camera);};
+ const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
+ if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
+ else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;if(cityPulse<=0)cityPulseMesh.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
+ window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
+}catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
+</script></body></html>
