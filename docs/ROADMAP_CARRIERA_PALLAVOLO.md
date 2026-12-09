@@ -2,7 +2,7 @@
 
 - **Repository:** `iFabbro/marco-fabroni-site`
 - **Data documento:** 9 dicembre 2026
-- **Baseline:** `main` — `c0c31d98e409ed9c4c21f830d85a74bfe7641785` (post PR #54)
+- **Baseline:** `main` — `d353e4902a744e02802ecd3f13d48ee7e96400dc` (post PR #55)
 - **Stato:** pianificazione e raccolta informazioni; nessun codice del sito modificato.
 
 ## 1. Obiettivo e direzione narrativa
@@ -56,37 +56,74 @@ Attività:
 
 **Gate:** nessuna timeline completa viene pubblicata finché le esperienze e le stagioni non sono state riconciliate con il CV e le fonti disponibili.
 
-### Fase B — Prototipo visivo e fisico della pallina
+### Fase B — Direzione artistica e prototipo 3D/fisico
 
-**È il prossimo passo previsto dopo questa PR.** Non integrare ancora l'intera carriera, le squadre o le stagioni.
+La Fase B è suddivisa in cinque passaggi sequenziali. Ogni passaggio ha un obiettivo e un gate di revisione autonomo. Il prototipo resta isolato: nessuna integrazione nella homepage o nel sito pubblicato e nessun dato reale della carriera finché l'esperienza visiva e fisica non è stata approvata.
 
-Scopo: valutare esclusivamente il comportamento visivo e fisico dell'elemento narrativo sulla mappa italiana.
+| Passaggio | Obiettivo |
+|---|---|
+| **B1 — Direzione artistica** | Definire mappa, materiali, luci, pallina e composizione coerenti con il sito. |
+| **B2 — Modello 3D** | Realizzare una cartina italiana tridimensionale e una vera pallina da pallavolo. |
+| **B3 — Fisica** | Implementare gravità, collisioni, rimbalzi, rotazione e deformazione. |
+| **B4 — Segnale d'impatto** | Realizzare l'impulso luminoso topografico. |
+| **B5 — Verifica** | Valutare qualità visiva, fluidità, performance e comportamento su desktop e mobile. |
 
-Perimetro:
-- una sagoma dell'Italia;
-- una pallina rossa;
-- pochi punti di rimbalzo dimostrativi, non associati a una carriera reale;
-- movimento continuo in loop;
-- prospettiva, profondità, ombra, impatto e rimbalzo;
-- comportamento responsive e fluidità.
+#### B1 — Direzione artistica
 
-Non includere in questa fase:
-- elenco completo delle squadre;
-- date o stagioni reali;
-- testi biografici definitivi;
-- statistiche o risultati sportivi;
-- integrazione nella homepage o nel sito pubblicato.
+**Scopo:** fissare una direzione visiva concreta prima di costruire geometrie, shader o simulazioni.
 
-Criteri di valutazione:
-- il punto di contatto appare coerente con la posizione sulla mappa;
-- la pallina mantiene dimensione e prospettiva credibili;
-- accelerazione, impatto e rimbalzo sono leggibili e naturali;
-- gli spostamenti lunghi non producono teletrasporti o accelerazioni innaturali;
-- il loop è continuo e non mostra uno stacco evidente;
-- l'animazione è fluida su desktop e mobile, senza consumo eccessivo di risorse;
-- la composizione mantiene leggibilità e gerarchia visiva.
+Deliverable:
+- studio della sagoma geografica italiana, con coste riconoscibili e una resa da modello topografico tridimensionale sospeso;
+- palette graphite/antracite coerente con il sito, dettagli topografici e accenti verde acido dosati;
+- pallina da pallavolo rossa come protagonista assoluta, con pannelli, cuciture, materiale e riflessi credibili;
+- schema di illuminazione, prospettiva, camera, profondità, ombre e gerarchia della composizione;
+- definizione del segnale d'impatto: impulso luminoso sottile che si propaga sulla superficie e lascia una traccia puntuale;
+- tavole o scena statica di riferimento sufficienti a valutare il linguaggio visivo prima di implementare la fisica.
 
-**Gate:** l'utente valuta il prototipo e ne conferma la qualità prima di passare all'integrazione dei dati.
+**Fuori scope B1:** timeline reale, città e squadre, fisica completa, integrazione nel sito. Il risultato deve essere approvato prima di B2.
+
+#### B2 — Modello 3D
+
+- costruire una superficie italiana tridimensionale con profilo geografico riconoscibile, profondità e dettagli topografici;
+- modellare una pallina da pallavolo tridimensionale con pannelli e cuciture;
+- impostare materiali, luci, camera e ombre coerenti con la direzione approvata in B1;
+- mantenere la scena isolata e predisporre un fallback statico;
+- valutare librerie e asset in base a qualità, licenza, peso, compatibilità e manutenzione.
+
+**Gate:** approvazione della resa 3D e della leggibilità della mappa prima di B3.
+
+#### B3 — Fisica
+
+- implementare gravità e integrazione temporale stabile;
+- rilevare le collisioni tra pallina e superficie della mappa;
+- calcolare rimbalzi con restituzione e dissipazione dell'energia;
+- collegare rotazione e velocità al moto;
+- applicare una deformazione visiva controllata in prossimità dell'impatto, distinguendola dalla simulazione del corpo rigido;
+- governare i trasferimenti tra punti geograficamente distanti con impulsi direzionali controllati, senza fingere che la sola gravità produca lo spostamento;
+- mantenere ombra e prospettiva coerenti con l'altezza della pallina.
+
+**Gate:** moto credibile, stabile e continuo, senza scatti o teletrasporti evidenti.
+
+#### B4 — Segnale d'impatto
+
+- generare a ogni contatto un impulso luminoso topografico;
+- propagare l'onda sulla superficie in modo coerente con la geometria della mappa;
+- lasciare un punto di traccia discreto dopo il passaggio;
+- evitare effetti eccessivi che competano con la pallina o riducano la leggibilità.
+
+**Gate:** effetto riconoscibile, sincronizzato con il contatto e visivamente subordinato alla pallina.
+
+#### B5 — Verifica
+
+- valutare qualità visiva complessiva e coerenza con il sito;
+- controllare fluidità, stabilità temporale e continuità del loop;
+- misurare prestazioni e consumo di risorse su desktop e mobile;
+- verificare comportamento su dispositivi meno recenti, responsive e fallback;
+- rispettare `prefers-reduced-motion` e mantenere una modalità statica consultabile;
+- verificare tastiera, focus, contrasto e leggibilità delle informazioni;
+- documentare limiti, dipendenze, licenze e risultati dei test.
+
+**Gate finale:** l'utente approva esplicitamente il prototipo prima di passare alla Fase C e prima di integrare dati reali della carriera.
 
 ### Fase C — Modello dati e timeline completa
 
@@ -268,6 +305,6 @@ Le fonti seguenti sono punti di partenza e hanno peso diverso. Le informazioni d
 
 ## 9. Prossima attività autorizzata
 
-Dopo la revisione e il merge di questa PR, avviare **Fase B — prototipo visivo e fisico della pallina sulla mappa italiana**.
+Il prossimo passaggio è **B1 — Direzione artistica**. Definire e far approvare il linguaggio visivo prima di costruire il modello 3D.
 
 Il prototipo deve isolare la qualità del movimento e della resa geografica. I dati della carriera reale saranno integrati solo dopo l'approvazione del prototipo e il completamento della riconciliazione documentale.
