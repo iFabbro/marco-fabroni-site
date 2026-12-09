@@ -111,51 +111,201 @@ document.addEventListener('click', event => {
   }
 });
 
-/* Workflow simulator — deterministic visual demonstration only. */
+/* Workflow simulator — illustrative, non-executing demonstration. */
 (() => {
-  const root=document.querySelector('[data-wf-widget]');
-  if(!root)return;
-  const data={
-    it:{
-      docs:{inTitle:"PDF, email e allegati sparsi",inList:["Fatture e contratti in formati eterogenei","Copia-incolla manuale su fogli Excel","Rischio di errori e dati mancanti"],midTitle:"Parsing strutturato e validazione",midList:["Estrazione campi con schema definito","Controllo importi e deduplica","Log verificabile delle eccezioni"],outTitle:"Archivio SQLite / CSV normalizzato",outList:["Record strutturati per gestionale o BI","Riferimento al file sorgente","Elaborazione ripetibile"],log:'extract_docs(batch="fatture_q4")\nvalidated_records: 48/48 [DEMO]'},
-      report:{inTitle:"Esportazioni CSV multi-piattaforma",inList:["File da CRM, advertising e vendite","Date e valute non allineate","Ricostruzione manuale dei report"],midTitle:"ETL Python deterministico",midList:["Pulizia, join e normalizzazione","Calcolo KPI su regole condivise","Controlli su anomalie"],outTitle:"Report operativo e sintesi",outList:["Tabella consolidata e grafici","Riepilogo dei punti di attenzione","Output ripetibile"],log:'build_weekly_etl(sources=4)\nanomalies: 0 [DEMO]'},
-      finance:{inTitle:"Storici prezzi e posizioni",inList:["Serie storiche OHLCV e movimenti","Valutazioni non testate oggettivamente","Difficoltà nel misurare il rischio"],midTitle:"Backtest e risk engine",midList:["Regole deterministiche e sizing","Controlli out-of-sample","Verifiche anti-lookahead"],outTitle:"Report quantitativo replicabile",outList:["Metriche di rischio e drawdown","Log degli ordini simulati","Limiti e assunzioni documentati"],log:'run_risk_audit(window="5Y")\nchecks: illustrative only [DEMO]'}
+  const root = document.querySelector('[data-wf-widget]');
+  if (!root) return;
+
+  const data = {
+    it: {
+      docs: {
+        inTitle: "PDF, email e allegati sparsi",
+        inList: ["Fatture e contratti in formati diversi", "Copia e incolla manuale nei fogli di calcolo", "Dati mancanti o ripetuti"],
+        midTitle: "Estrazione e controlli automatici",
+        midList: ["Lettura dei campi utili, come data e importo", "Verifica dei dati e segnalazione delle anomalie", "Collegamento di ogni voce al documento originale"],
+        outTitle: "Archivio ordinato e consultabile",
+        outList: ["Informazioni raccolte in un formato uniforme", "Possibili duplicati e dati mancanti evidenziati", "Dati pronti per un gestionale o un report"],
+        resultTitle: "Un archivio ordinato, pronto da consultare",
+        resultSummary: "Le informazioni principali di fatture e contratti vengono raccolte in un formato uniforme, invece di restare sparse tra PDF, email e fogli di calcolo.",
+        resultList: ["Campi come data, fornitore e importo organizzati in modo coerente", "Possibili duplicati e dati mancanti messi in evidenza", "Ogni voce collegata al documento da cui proviene"],
+        technical: 'extract_docs(source="invoices_and_contracts")\nvalidate_fields()\nflag_duplicates()  # illustrative example'
+      },
+      report: {
+        inTitle: "Dati provenienti da strumenti diversi",
+        inList: ["Esportazioni da vendite, CRM e campagne", "Date, valute e colonne non uniformi", "Report ricostruiti manualmente"],
+        midTitle: "Pulizia e confronto dei dati",
+        midList: ["Uniformazione di date e formati", "Unione delle informazioni e calcolo degli indicatori", "Controlli su valori mancanti o incoerenti"],
+        outTitle: "Un report unico e aggiornabile",
+        outList: ["Tabelle e grafici in un formato condiviso", "Indicatori confrontabili nel tempo", "Anomalie da verificare chiaramente segnalate"],
+        resultTitle: "Un report unico, più facile da leggere",
+        resultSummary: "Le informazioni provenienti da strumenti diversi vengono riunite e rese confrontabili, riducendo il lavoro manuale necessario per preparare i report.",
+        resultList: ["Dati organizzati con criteri uniformi", "Indicatori e andamenti presentati in tabelle e grafici", "Valori anomali o incompleti segnalati per una verifica"],
+        technical: 'combine_sources(["sales", "CRM", "campaigns"])\nnormalise_dates_and_values()\ncalculate_kpis()  # illustrative example'
+      },
+      finance: {
+        inTitle: "Storici e composizione del portafoglio",
+        inList: ["Prezzi storici e movimenti", "Dati da controllare e rendere coerenti", "Difficoltà nel confrontare rischio e risultati"],
+        midTitle: "Analisi quantitativa e controlli",
+        midList: ["Calcolo di indicatori e drawdown", "Confronto con regole e parametri definiti", "Verifica dei limiti e delle assunzioni"],
+        outTitle: "Un report per valutare il rischio",
+        outList: ["Indicatori di rischio e andamento", "Confronti basati sui dati disponibili", "Limiti e ipotesi dichiarati"],
+        resultTitle: "Una lettura più chiara di rischio e risultati",
+        resultSummary: "Dati storici e regole definite vengono analizzati per produrre indicatori e confronti. L'obiettivo è capire meglio il comportamento di un portafoglio, non prevedere il mercato.",
+        resultList: ["Indicatori come volatilità e perdita massima", "Confronti tra periodi o scenari definiti", "Assunzioni, limiti e dati mancanti messi in evidenza"],
+        technical: 'run_risk_analysis(period="selected_history")\ncalculate_drawdown()\nreport_assumptions()  # illustrative example'
+      }
     },
-    en:{
-      docs:{inTitle:"Scattered PDFs, emails and attachments",inList:["Invoices and contracts in mixed formats","Manual copy-and-paste into spreadsheets","Risk of errors and missing data"],midTitle:"Structured parsing and validation",midList:["Field extraction against a defined schema","Amount checks and deduplication","Traceable exception log"],outTitle:"Normalized SQLite / CSV archive",outList:["Structured records for business tools or BI","Reference to the source file","Repeatable processing"],log:'extract_docs(batch="invoices_q4")\nvalidated_records: 48/48 [DEMO]'},
-      report:{inTitle:"Multi-platform CSV exports",inList:["CRM, advertising and sales files","Inconsistent dates and currencies","Manual report reconstruction"],midTitle:"Deterministic Python ETL",midList:["Cleaning, joins and normalization","KPI calculation against shared rules","Anomaly checks"],outTitle:"Operational report and summary",outList:["Consolidated tables and charts","Summary of items requiring attention","Repeatable output"],log:'build_weekly_etl(sources=4)\nanomalies: 0 [DEMO]'},
-      finance:{inTitle:"Price history and portfolio positions",inList:["OHLCV series and portfolio movements","Decisions without objective testing","Difficulty measuring risk"],midTitle:"Backtest and risk engine",midList:["Deterministic rules and position sizing","Out-of-sample checks","Look-ahead bias controls"],outTitle:"Reproducible quantitative report",outList:["Risk and drawdown metrics","Simulated order log","Documented limits and assumptions"],log:'run_risk_audit(window="5Y")\nchecks: illustrative only [DEMO]'}
+    en: {
+      docs: {
+        inTitle: "Scattered PDFs, emails and attachments",
+        inList: ["Invoices and contracts in different formats", "Manual copying into spreadsheets", "Missing or duplicated information"],
+        midTitle: "Data extraction and automated checks",
+        midList: ["Reading useful fields such as dates and amounts", "Checking data and flagging anomalies", "Linking each record to its source document"],
+        outTitle: "An organised, searchable archive",
+        outList: ["Information collected in a consistent format", "Possible duplicates and missing data highlighted", "Data ready for business tools or reports"],
+        resultTitle: "An organised archive that is easy to search",
+        resultSummary: "Key information from invoices and contracts is collected in a consistent format instead of remaining scattered across PDFs, emails and spreadsheets.",
+        resultList: ["Fields such as date, supplier and amount organised consistently", "Possible duplicates and missing information highlighted", "Each record linked to its original document"],
+        technical: 'extract_docs(source="invoices_and_contracts")\nvalidate_fields()\nflag_duplicates()  # illustrative example'
+      },
+      report: {
+        inTitle: "Data from different tools",
+        inList: ["Exports from sales, CRM and campaigns", "Inconsistent dates, currencies and columns", "Reports rebuilt manually"],
+        midTitle: "Data cleaning and comparison",
+        midList: ["Consistent dates and formats", "Combining information and calculating indicators", "Checks for missing or inconsistent values"],
+        outTitle: "One report that is easy to update",
+        outList: ["Tables and charts in a shared format", "Indicators that can be compared over time", "Anomalies clearly flagged for review"],
+        resultTitle: "One report that is easier to understand",
+        resultSummary: "Information from different tools is brought together and made comparable, reducing the manual work needed to prepare reports.",
+        resultList: ["Data organised using consistent rules", "Indicators and trends shown in tables and charts", "Unusual or incomplete values flagged for review"],
+        technical: 'combine_sources(["sales", "CRM", "campaigns"])\nnormalise_dates_and_values()\ncalculate_kpis()  # illustrative example'
+      },
+      finance: {
+        inTitle: "Historical data and portfolio holdings",
+        inList: ["Historical prices and transactions", "Data that needs checking and alignment", "Difficulty comparing risk and performance"],
+        midTitle: "Quantitative analysis and checks",
+        midList: ["Calculation of indicators and drawdowns", "Comparison against defined rules and parameters", "Review of limits and assumptions"],
+        outTitle: "A report to assess risk",
+        outList: ["Risk and performance indicators", "Comparisons based on available data", "Documented limits and assumptions"],
+        resultTitle: "A clearer view of risk and performance",
+        resultSummary: "Historical data and defined rules are analysed to produce indicators and comparisons. The aim is to better understand portfolio behaviour, not to predict markets.",
+        resultList: ["Indicators such as volatility and maximum loss", "Comparisons across defined periods or scenarios", "Assumptions, limitations and missing data made visible"],
+        technical: 'run_risk_analysis(period="selected_history")\ncalculate_drawdown()\nreport_assumptions()  # illustrative example'
+      }
     }
   };
-  const labels={it:{ready:"PRONTO",running:"IN ELABORAZIONE",done:"SIMULAZIONE COMPLETATA",start:"Seleziona uno scenario e avvia la simulazione.",run:"Esegui flusso ↻"},en:{ready:"READY",running:"PROCESSING",done:"SIMULATION COMPLETE",start:"Select a scenario and run the simulation.",run:"Run workflow ↻"}};
-  let scenario="docs",busy=false,timer=null;
-  const $=s=>root.querySelector(s);
-  function language(){return document.documentElement.lang.toLowerCase().startsWith("en")?"en":"it"}
-  function render(){
-    const lang=language(),item=data[lang][scenario];
-    const ui={it:{kicker:"SIMULAZIONE FLUSSO OPERATIVO",title:"Dal dato grezzo all’output verificato",intro:"Tre esempi di workflow, con passaggi e controlli espliciti.",tabs:["Estrazione documenti","Reportistica dati","Analisi portafoglio"],badges:["01 / INPUT GREZZO","02 / PIPELINE PYTHON + AI","03 / OUTPUT VERIFICATO"],console:"LOG DEL WORKFLOW",disclaimer:"Demo visuale: testi, log e risultati sono esempi predefiniti. Non vengono eseguiti codice Python, modelli AI, ETL, query o backtest reali."},en:{kicker:"OPERATIONAL WORKFLOW SIMULATION",title:"From raw input to verified output",intro:"Three workflow examples, with explicit steps and checks.",tabs:["Document extraction","Data reporting","Portfolio analytics"],badges:["01 / RAW INPUT","02 / PYTHON + AI PIPELINE","03 / VERIFIED OUTPUT"],console:"WORKFLOW LOG",disclaimer:"Visual demo: text, logs and results are predefined examples. No Python code, AI models, ETL, queries or real backtests are executed."}}[lang];
-    $('[data-wf="kicker"]').textContent=ui.kicker;$(".wf-title").textContent=ui.title;$(".wf-intro").textContent=ui.intro;
-    root.querySelectorAll(".wf-tab").forEach((button,index)=>button.textContent=ui.tabs[index]);
-    root.querySelectorAll(".wf-badge").forEach((badge,index)=>badge.textContent=ui.badges[index]);
-    $('[data-wf="console"]').textContent=ui.console;$(".wf-disclaimer").textContent=ui.disclaimer;
-    $(".wf-tabs").setAttribute("aria-label",lang==="it"?"Scenari di automazione":"Automation scenarios");
-    ["inTitle","midTitle","outTitle"].forEach((key,i)=>{$('[data-field="'+key+'"]').textContent=item[key]});
-    ["inList","midList","outList"].forEach((key)=>{const list=$('[data-field="'+key+'"]');list.replaceChildren(...item[key].map(value=>{const li=document.createElement("li");li.textContent=value;return li}))});
-    root.querySelectorAll("[data-scenario]").forEach(button=>{const active=button.dataset.scenario===scenario;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
-    $(".wf-status").textContent=labels[lang].ready;$(".wf-log").textContent=labels[lang].start;$(".wf-run").textContent=labels[lang].run;
-    root.querySelectorAll(".wf-card").forEach(card=>card.classList.remove("is-processing","is-done"));
+
+  const labels = {
+    it: {ready:"PRONTO", running:"PREPARAZIONE DELL'ESEMPIO", done:"ESEMPIO COMPLETATO", run:"Esegui esempio ↻", startTitle:"Il risultato che puoi ottenere", startSummary:"Avvia l'esempio per vedere come potrebbe essere organizzato il risultato.", console:"RISULTATO DELL'ESEMPIO", technical:"Dettaglio tecnico (facoltativo)", disclaimer:"Esempio dimostrativo: non vengono elaborati documenti o dati reali e non vengono eseguiti codice Python, modelli AI o backtest."},
+    en: {ready:"READY", running:"PREPARING EXAMPLE", done:"EXAMPLE COMPLETE", run:"Run example ↻", startTitle:"What the workflow can deliver", startSummary:"Run the example to see how the outcome could be organised.", console:"EXAMPLE RESULT", technical:"Technical details (optional)", disclaimer:"Illustrative example: no real documents or data are processed, and no Python code, AI models or backtests are executed."}
+  };
+
+  let scenario = "docs";
+  let busy = false;
+  let timer = null;
+  const $ = selector => root.querySelector(selector);
+  const language = () => document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "it";
+
+  function render() {
+    const lang = language();
+    const item = data[lang][scenario];
+    const ui = {
+      it: {kicker:"ESEMPIO PRATICO",title:"Dal lavoro manuale a un processo più ordinato",intro:"Scegli uno scenario per vedere il problema, i passaggi e il risultato possibile.",tabs:["Documenti","Report","Portafoglio"],badges:["01 / DA DOVE SI PARTE","02 / COSA SUCCEDE","03 / COSA SI OTTIENE"],disclaimer:labels.it.disclaimer},
+      en: {kicker:"PRACTICAL EXAMPLE",title:"From manual work to a more organised process",intro:"Choose a scenario to see the problem, the steps and a possible outcome.",tabs:["Documents","Reporting","Portfolio"],badges:["01 / STARTING POINT","02 / WHAT HAPPENS","03 / WHAT YOU GET"],disclaimer:labels.en.disclaimer}
+    }[lang];
+
+    $('[data-wf="kicker"]').textContent = ui.kicker;
+    $(".wf-title").textContent = ui.title;
+    $(".wf-intro").textContent = ui.intro;
+    root.querySelectorAll(".wf-tab").forEach((button,index) => {
+      button.textContent = ui.tabs[index];
+      const active = button.dataset.scenario === scenario;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    root.querySelectorAll(".wf-badge").forEach((badge,index) => badge.textContent = ui.badges[index]);
+    $(".wf-tabs").setAttribute("aria-label", lang === "it" ? "Scegli un esempio" : "Choose an example");
+    ["inTitle","midTitle","outTitle"].forEach(key => $('[data-field="'+key+'"]').textContent = item[key]);
+    ["inList","midList","outList"].forEach(key => {
+      const list = $('[data-field="'+key+'"]');
+      list.replaceChildren(...item[key].map(value => {
+        const li = document.createElement("li");
+        li.textContent = value;
+        return li;
+      }));
+    });
+    $('[data-wf="console"]').textContent = labels[lang].console;
+    $('[data-wf="technical"]').textContent = labels[lang].technical;
+    $(".wf-disclaimer").textContent = ui.disclaimer;
+    $('[data-result="title"]').textContent = labels[lang].startTitle;
+    $('[data-result="summary"]').textContent = labels[lang].startSummary;
+    $('[data-result="list"]').replaceChildren();
+    $(".wf-log").textContent = "";
+    $(".wf-status").textContent = labels[lang].ready;
+    $(".wf-run").textContent = labels[lang].run;
+    $(".wf-run").disabled = false;
+    $(".wf-technical").open = false;
+    root.querySelectorAll(".wf-card").forEach(card => card.classList.remove("is-processing","is-done"));
   }
-  root.querySelectorAll("[data-scenario]").forEach(button=>button.addEventListener("click",()=>{if(busy)return;scenario=button.dataset.scenario;render()}));
-  $(".wf-run").addEventListener("click",()=>{
-    if(busy)return;busy=true;const lang=language(),cards=[...root.querySelectorAll(".wf-card")],pulse=[...root.querySelectorAll(".wf-pulse")],reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    $(".wf-run").disabled=true;$(".wf-status").textContent=labels[lang].running;$(".wf-log").textContent="> "+(lang==="it"?"Avvio simulazione...":"Starting simulation...");
-    cards.forEach(card=>card.classList.remove("is-done","is-processing"));
-    let step=0;
-    const finish=()=>{cards.forEach(card=>{card.classList.remove("is-processing");card.classList.add("is-done")});$(".wf-log").textContent="> "+data[language()][scenario].log;$(".wf-status").textContent=labels[language()].done;$(".wf-run").disabled=false;busy=false;timer=null};
-    if(reduced){finish();return}
-    timer=window.setInterval(()=>{if(step>0)cards[step-1].classList.replace("is-processing","is-done");if(step<3){cards[step].classList.add("is-processing");pulse.forEach((dot,i)=>dot.setAttribute("cx",String(160+step*150+i*300)));step++;return}window.clearInterval(timer);finish()},520);
+
+  root.querySelectorAll("[data-scenario]").forEach(button => button.addEventListener("click", () => {
+    if (busy) return;
+    scenario = button.dataset.scenario;
+    render();
+  }));
+
+  $(".wf-run").addEventListener("click", () => {
+    if (busy) return;
+    busy = true;
+    const lang = language();
+    const cards = [...root.querySelectorAll(".wf-card")];
+    const pulse = [...root.querySelectorAll(".wf-pulse")];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $(".wf-run").disabled = true;
+    $(".wf-status").textContent = labels[lang].running;
+    cards.forEach(card => card.classList.remove("is-done","is-processing"));
+    let step = 0;
+
+    const finish = () => {
+      cards.forEach(card => {
+        card.classList.remove("is-processing");
+        card.classList.add("is-done");
+      });
+      const item = data[language()][scenario];
+      $('[data-result="title"]').textContent = item.resultTitle;
+      $('[data-result="summary"]').textContent = item.resultSummary;
+      $('[data-result="list"]').replaceChildren(...item.resultList.map(value => {
+        const li = document.createElement("li");
+        li.textContent = value;
+        return li;
+      }));
+      $(".wf-log").textContent = item.technical;
+      $(".wf-status").textContent = labels[language()].done;
+      $(".wf-run").disabled = false;
+      busy = false;
+      timer = null;
+    };
+
+    if (reduced) {
+      finish();
+      return;
+    }
+    timer = window.setInterval(() => {
+      if (step > 0) cards[step - 1].classList.replace("is-processing","is-done");
+      if (step < 3) {
+        cards[step].classList.add("is-processing");
+        pulse.forEach((dot,index) => dot.setAttribute("cx", String(160 + step * 150 + index * 300)));
+        step++;
+        return;
+      }
+      window.clearInterval(timer);
+      finish();
+    }, 520);
   });
-  const observer=new MutationObserver(()=>{if(!busy)render()});
+
+  const observer = new MutationObserver(() => {
+    if (!busy) render();
+  });
   observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   render();
 })();
