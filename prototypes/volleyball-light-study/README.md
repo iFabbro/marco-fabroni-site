@@ -1,6 +1,6 @@
-# Volleyball Career — Laminar City Flow Study
+# Volleyball Career — Flat Italy / Luminous Flow
 
-Standalone visual experiment for the volleyball-career concept. This branch extends the isolated light study and remains outside the production site.
+Standalone visual prototype for the volleyball-career concept. This branch continues the luminous-flow work from PR #63 and #64, while removing the rejected procedural/DEM relief experiments. It remains isolated from the production site.
 
 ## Preview
 
@@ -14,30 +14,32 @@ Open `http://127.0.0.1:8765/prototypes/volleyball-light-study/`.
 
 Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is required; internet access and WebGL are needed.
 
-## Study goals
+## Current visual scope
 
-- Preserve the graphite studio and suspended 3D Italy terrain.
-- Use one slim luminous laser-like beam with a compact moving light trail.
-- Route the flow through approximate real coordinates of the clubs' cities, in provisional chronological order.
-- Do not render separate city markers or luminous dots in this stage.
-- Close the final-to-first segment so the animation loops continuously.
-- Keep the camera and terrain static, with a slight horizontal-axis tilt.
-- Respect `prefers-reduced-motion` by showing a static trace.
+- Recognizable Italy outline from the Natural Earth 1:10m Italy country feature, retaining only the mainland, Sicily and Sardinia; the remaining detached minor-island polygons inside the MultiPolygon are removed.
+- Flat graphite top surface with a shallow extruded side wall, to create a suspended object without artificial elevation.
+- Fixed, more pronounced tilt around the horizontal axis; an orthographic camera keeps the apparent scale consistent from north to south, without perspective enlargement.
+- One continuous acid-green luminous beam with a shorter, narrower moving intensity pulse, a substantially reduced trailing tail and lower overall glow.
+- The beam follows a closed Catmull–Rom curve through provisional city coordinates; no visible markers, dots, city labels or decorative route nodes are rendered.
+- The route is kept slightly above the flat surface in the same geographic coordinate frame.
+- `prefers-reduced-motion` leaves a static visible trace.
 
 ## Coordinate and chronology caveat
 
-The route uses approximate city coordinates for Macerata, Osimo, Perugia, Cagliari, Gioia del Colle, Castellana Grotte, Pineto, Latina, Modena, Segrate, Corigliano, Sora, Siena, Reggio Emilia, Lagonegro, Porto Viro, Catania, Sarroch and Alessano. This is a visual prototype, not an authoritative career timeline. The city sequence and club-season mapping must be reconciled against the user's definitive career record before any production integration. City names are kept out of the rendered scene.
+The route retains approximate coordinates from the previous study for Macerata, Osimo, Perugia, Cagliari, Gioia del Colle, Castellana Grotte, Pineto, Latina, Modena, Segrate, Corigliano, Sora, Siena, Reggio Emilia, Lagonegro, Porto Viro, Catania, Sarroch and Alessano. This sequence remains provisional. It is not an authoritative career timeline and must be reconciled against the user's definitive career record before any production integration. City names are not rendered in the scene.
 
-The closed last-to-first segment is a visual continuity device, not a claim about a real-world journey.
+The closed final-to-first segment is only a visual device to make the animation loop continuously; it is not a claim about a real-world journey.
 
-## Important limits
+## Explicit exclusions
 
-This is a visual composition, not a fluid-dynamics or optical simulation. The filaments are parallel tube meshes; no Navier–Stokes flow, physical diffusion, reflection, refraction or terrain interaction is modelled. Natural Earth 1:10M is generalized cartography; terrain elevation is procedural, not measured. Performance has not been benchmarked on the target iMac or mobile devices. No frame-rate guarantee is made.
+- No volleyball, ball physics, impacts or impact waves.
+- No DEM, procedural elevation, terrain mesh, mountains or contour lines.
+- No visible city markers, dots, labels or route nodes.
+- No animated map, camera movement, orbit controls or zoom controls.
+- No production page, navigation, analytics, legal content, hosting, DNS or deploy configuration changes.
 
-No production page, navigation, analytics, legal content, hosting, DNS or deploy configuration is changed.
+## Technical limits and verification
 
-## Cartografia
+This is a controlled visual composition, not a fluid-dynamics or optical simulation. The beam shader animates light intensity along a tube mesh; it does not simulate laser propagation, reflection, refraction or physical interaction with the surface.
 
-La geometria combina il feature Italia di **Natural Earth 1:10m, Admin 0 Countries** con 49 feature aggiuntive di **Natural Earth 1:10m, Minor Islands**, filtrate nell'area geografica italiana. Include quindi la penisola, Sicilia, Sardegna e le isole minori rappresentate dal dataset. La stessa proiezione geografica alimenta costa estrusa, terreno e traiettoria: è una proiezione equirettangolare locale con correzione longitudinale tramite il coseno della latitudine centrale (42,3°), senza compressioni arbitrarie Nord-Sud. La scena geografica è inclinata leggermente sull'asse orizzontale.
-
-La costa e le isole sono più dettagliate rispetto alla precedente fonte 1:50m, ma Natural Earth 1:10m resta cartografia generalizzata, non un rilievo catastale o topografico. L'altimetria mostrata è ancora procedurale e illustrativa: non rappresenta quote misurate di Alpi, Appennini o isole. Per ottenere un rilievo geograficamente accurato servirà una successiva integrazione di un modello digitale del terreno (DEM) con risoluzione e licenza adeguate. I dati Natural Earth sono di pubblico dominio.
+Natural Earth 1:10m is generalized cartography, not survey-grade or cadastral data. The separate minor-island point features have been excluded to avoid detached specks and misplaced-looking fragments. The shallow extrusion is a presentation treatment, not geographic elevation. Browser rendering, projection proportions, island visibility, reduced-motion behavior and performance still require local visual review on the target Intel iMac and a mobile viewport. No browser-render or performance pass is claimed by this commit.
