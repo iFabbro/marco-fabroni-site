@@ -101,6 +101,13 @@ try{
  const clubById=new Map(ROUTE.clubs.map(club=>[club.id,club]));
  const seasonById=new Map(ROUTE.seasons.map(season=>[season.id,season]));
  const locationById=new Map(ROUTE.locations.map(location=>[location.id,location]));
+ // Fail closed if the normalized career records and renderer vertices drift apart.
+ for(let index=0;index<stopCount;index++){
+  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id),vertex=ROUTE.cities[index];
+  if(stop.order!==index+1||!club||!location||!vertex)throw new Error("Career stop "+(index+1)+" has an unresolved ordered reference");
+  if(location.coordinates.length!==vertex.coordinates.length||location.coordinates.some((value,axis)=>value!==vertex.coordinates[axis]))throw new Error("Career stop "+(index+1)+" does not match its renderer coordinate");
+  if(!Array.isArray(stop.season_ids)||stop.season_ids.length===0||stop.season_ids.some(id=>!seasonById.has(id)))throw new Error("Career stop "+(index+1)+" has an unresolved season reference");
+ }
  const stopUi={count:document.querySelector("#stop-count"),club:document.querySelector("#stop-club"),season:document.querySelector("#stop-season"),city:document.querySelector("#stop-city"),level:document.querySelector("#stop-level")};
  let displayedStop=-1;
  function updateCareerInfo(phase){
