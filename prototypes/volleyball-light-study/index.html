@@ -117,6 +117,7 @@ try{
  }
  const stopUi={count:document.querySelector("#stop-count"),club:document.querySelector("#stop-club"),season:document.querySelector("#stop-season"),city:document.querySelector("#stop-city"),level:document.querySelector("#stop-level")};
  let displayedStop=-1,arrivalPulse=0,arrivalBrake=0;
+ const promotionSeasonIds=new Set(["2002-2003","2004-2005","2015-2016","2017-2018","2022-2023"]);
  function updateCareerInfo(phase){
   let index=0;
   for(let i=1;i<routeProgress.length;i++){if(phase>=routeProgress[i])index=i;else break;}
@@ -129,7 +130,8 @@ try{
   const uncertain=seasons.some(season=>season.status==="category_discrepancy");
   const levels=[...new Set(seasons.map(season=>season.level).filter(Boolean))];
   const rawLevelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
-  const levelLabel=rawLevelLabel.replace(/promozione\s+in\s+(?:A[123]|Superlega)/gi,"🥇");
+  const cleanLevelLabel=rawLevelLabel.replace(/;?\s*promozione\s+in\s+(?:A[123]|Superlega)/gi,"");
+  const levelLabel=stop.season_ids.some(id=>promotionSeasonIds.has(id))?(cleanLevelLabel+" 🥇").trim():cleanLevelLabel;
   stopUi.count.textContent="TAPPA "+String(index+1).padStart(2,"0")+" / "+String(stopCount).padStart(2,"0");
   stopUi.club.textContent=club?.name||"Società non disponibile";
   stopUi.season.textContent=labels.length?labels.join(" · "):"Stagione non disponibile";
