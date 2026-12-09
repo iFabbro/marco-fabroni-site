@@ -39,13 +39,13 @@ try{
  const italyResponse=await fetch(new URL("./italy-natural-earth-10m.json",import.meta.url));
  if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
  const LAND=await italyResponse.json();
- const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,4.8);camera.lookAt(0,.3,0);
+ const scene=new THREE.Scene();const camera=new THREE.OrthographicCamera(-4.5,4.5,4.5,-4.5,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,4.8);camera.lookAt(0,.3,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
  scene.add(new THREE.HemisphereLight(0xd7e1d8,0x111718,1.35));
  const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
  const rim=new THREE.DirectionalLight(0xc7ef76,1.0);rim.position.set(7,5,-8);scene.add(rim);
  // One shared geographic root mirrors longitude to correct east-west screen orientation.
- const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=-0.18;scene.add(geography);
+ const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=-0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
  const topMat=mat(0x66716a,.91,.08),sideMat=mat(0x202a2b,.76,.22);
  const scaleGeo=poly=>poly.map(project);
@@ -65,18 +65,18 @@ try{
  // Keep the route at a constant height, visibly clear of the flat extruded surface.
  const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.35,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
- const beamGeo=new THREE.TubeGeometry(route,960,.022,10,true);
+ const beamGeo=new THREE.TubeGeometry(route,960,.018,8,true);
  const beamMaterial=new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-  uniforms:{uTime:{value:0},uOpacity:{value:.92}},
+  uniforms:{uTime:{value:0},uOpacity:{value:.78}},
   vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.00055);float tail=exp(-d*42.0);float intensity=.16+tail*.34+pulse*.85;vec3 acid=vec3(.78,1.0,.43);gl_FragColor=vec4(acid*intensity,clamp((.12+tail*.42+pulse*.7)*uOpacity,0.0,1.0));}'
+  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.00022);float tail=exp(-d*95.0);float intensity=.12+tail*.12+pulse*.65;vec3 acid=vec3(.78,1.0,.43);gl_FragColor=vec4(acid*intensity,clamp((.10+tail*.15+pulse*.62)*uOpacity,0.0,1.0));}'
  });
  const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
 
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
- const resizeLightScene=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
+ const resizeLightScene=()=>{const r=stage.getBoundingClientRect();const aspect=r.width/r.height;const viewHeight=Math.max(8.6,6.9/aspect);camera.left=-viewHeight*aspect/2;camera.right=viewHeight*aspect/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
  const renderLightScene=()=>{beamMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
