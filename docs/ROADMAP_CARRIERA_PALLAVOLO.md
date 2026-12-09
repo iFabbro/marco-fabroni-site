@@ -73,35 +73,37 @@ La Fase B è suddivisa in cinque passaggi sequenziali. Ogni passaggio ha un obie
 
 Direzione: **topographic instrument / graphite studio**. Italia sospesa in prospettiva obliqua, coste riconoscibili, rilievi selettivi, materiale graphite/minerale, luce radente e accento verde acido limitato ai dettagli tecnici.
 
-Il pallone è **blu e giallo**, tridimensionale, con pannelli curvi e cuciture credibili. Non deve contenere logo, nome Mikasa, scritte o marchi. La scelta cromatica bianco sostituisce la proposta iniziale rossa del primo studio.
+Il pallone è **bianco**, tridimensionale, con pannelli sferici, cuciture grigio chiaro e superficie leggermente materica. Non deve contenere logo, scritte o marchi. La scelta del bianco sostituisce la precedente proposta blu/gialla.
 
 #### B2 — Modello 3D
 
 - usare geometrie geografiche documentate per il profilo italiano, includendo penisola, Sicilia e Sardegna; registrare fonte, scala e limiti cartografici;
 - costruire volume estruso, pareti laterali, superficie topografica e curve di livello con resa credibile;
 - distinguere i dati geografici reali dal rilievo procedurale o artistico: non presentare una stilizzazione come altimetria misurata;
-- modellare un pallone con la grafica curva blu/gialla del livrea classica bianca: guscio bianco avorio, pannelli sferici, cuciture grigio chiaro e micro-texture; nessun logo, scritta o marchio;
-- considerare il livrea classica bianca un riferimento visivo, non una replica esatta o certificata;
+- modellare un pallone classico bianco: guscio avorio, pannelli sferici, cuciture grigio chiaro e micro-texture; nessun logo, scritta o marchio;
+- non riprodurre un prodotto o un marchio specifico;
 - mantenere Italia e camera fisse; il pallone è anch'esso immobile in B2;
 - eliminare ombre, rotazioni a vuoto, oscillazioni decorative, controlli orbit/zoom e ogni animazione ambientale;
 - mantenere la scena isolata dal sito pubblico e predisporre un fallback statico;
 - documentare dipendenze, licenze, peso, compatibilità e performance sul target hardware.
 
-**Gate:** approvazione della resa 3D, della riconoscibilità geografica e del pallone bianco prima di B3.
+**Gate:** B2 fornisce la geometria italiana e il pallone bianco statico; la verifica visiva locale resta necessaria per approvare la resa prima dell'integrazione.
 
 #### B3 — Fisica
 
 B3 riguarda esclusivamente la fisica del pallone. La geografia e la camera restano immobili e non ricevono animazioni.
 
-- implementare gravità e integrazione temporale stabile sul solo pallone;
-- rilevare le collisioni tra pallone e superficie della mappa;
-- calcolare rimbalzi con restituzione e dissipazione dell'energia;
-- collegare l'eventuale rotazione alla velocità e alle collisioni: nessuno spin autonomo o decorativo;
-- applicare una deformazione visiva controllata in prossimità dell'impatto, distinguendola dalla simulazione del corpo rigido;
-- governare i trasferimenti tra punti geograficamente distanti con impulsi direzionali controllati, senza fingere che la sola gravità produca lo spostamento;
-- non introdurre ombre, animazioni della mappa, movimenti di camera o altri elementi in movimento.
+Implementazione prototipale:
+- gravità con integrazione temporale e delta-time limitato;
+- collisione del pallone con la superficie procedurale, attiva solo sopra la geometria dell'Italia;
+- restituzione e dissipazione dell'energia all'impatto;
+- impulsi direzionali tra waypoint dimostrativi per verificare il trasferimento, senza attribuire loro città o tappe reali;
+- rotazione derivata dalla velocità di traslazione, senza spin autonomo;
+- squash/stretch breve e contenuto all'impatto, separato dalla dinamica del corpo rigido.
 
-**Gate:** moto credibile, stabile e continuo, senza scatti o teletrasporti evidenti.
+Esclusioni B3: nessuna animazione della mappa, movimento della camera, ombre, onda luminosa, marker geografici o dati reali della carriera.
+
+**Gate:** verificare localmente che i rimbalzi siano credibili, che il pallone resti sulla geografia, che la traiettoria sia continua e che non compaiano scatti o cadute fuori mappa.
 
 #### B4 — Segnale d'impatto
 
@@ -304,6 +306,6 @@ Le fonti seguenti sono punti di partenza e hanno peso diverso. Le informazioni d
 
 ## 9. Prossima attività autorizzata
 
-B1 è approvata. B2 è in revisione visiva con un modello originale ispirato alla grafica livrea classica bianca e una scena completamente statica. Dopo l'approvazione esplicita dell'utente, B3 potrà iniziare e dovrà concentrarsi esclusivamente sulla fisica del pallone in movimento, mantenendo Italia e camera fisse.
+B1 è approvata. B2 usa un pallone classico bianco e una scena statica. B3 è in sviluppo su un branch separato e introduce esclusivamente la fisica del pallone; Italia e camera restano fisse. I waypoint sono dimostrativi e non rappresentano la carriera reale.
 
 I dati della carriera reale saranno integrati solo dopo l'approvazione dell'intero prototipo e il completamento della riconciliazione documentale.
