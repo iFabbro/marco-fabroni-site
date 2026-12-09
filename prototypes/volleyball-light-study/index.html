@@ -36,9 +36,15 @@ const stage=document.querySelector("#stage"),fallback=document.querySelector("#f
 const project=([lon,lat])=>[(lon-12.65)*Math.cos(42.3*Math.PI/180)*.72,(lat-42.25)*.72];
 const mat=(color,roughness=.8,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 try{
- const italyResponse=await fetch(new URL("./italy-natural-earth-10m.json",import.meta.url));
+ const [italyResponse,routeResponse]=await Promise.all([
+  fetch(new URL("./italy-natural-earth-10m.json",import.meta.url)),
+  fetch(new URL("./career-route.json",import.meta.url))
+ ]);
  if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
+ if(!routeResponse.ok)throw new Error("Career route data unavailable");
  const LAND=await italyResponse.json();
+ const ROUTE=await routeResponse.json();
+ if(!Array.isArray(ROUTE.cities)||ROUTE.cities.length<4||ROUTE.cities.some(city=>!Array.isArray(city.coordinates)||city.coordinates.length!==2||!city.coordinates.every(Number.isFinite)))throw new Error("Career route data is invalid");
  const scene=new THREE.Scene();
  // The camera is on the map's south side (+Y), with geographic north kept vertical on screen (+Z).
  // No Z/yaw rotation or lateral camera offset: this is a centered frontal view.
@@ -66,10 +72,8 @@ try{
  }
  worldPolys.forEach(makeLand);
  
- // Approximate real coordinates of club cities, ordered chronologically (provisional pending final career-history reconciliation).
- const routeGeo=[[13.453,43.300],[13.482,43.486],[12.388,43.112],[9.121,39.224],[16.922,40.800],[17.165,40.886],[14.067,42.610],[12.903,41.467],[10.925,44.647],[9.294,45.493],[16.522,39.596],[13.617,41.718],[11.330,43.318],[10.630,44.698],[15.762,40.128],[12.219,45.025],[15.087,37.503],[8.924,39.067],[18.331,39.888]];
- // Keep the route at a constant height, visibly clear of the flat extruded surface.
- const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.35,z);});
+ // Route coordinates and sequence live in a separate provisional data file; no city markers or labels are rendered.
+ const routePoints=ROUTE.cities.map(city=>{const [x,z]=project(city.coordinates);return new THREE.Vector3(x,.35,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
  const beamGeo=new THREE.TubeGeometry(route,960,.018,8,true);
  const beamMaterial=new THREE.ShaderMaterial({
