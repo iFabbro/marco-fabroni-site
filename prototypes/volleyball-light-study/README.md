@@ -38,6 +38,14 @@ if(behind>0.22)discard;
 
 This is a hard visibility boundary, not merely a reduction in opacity. Preserve this behavior: do not reintroduce a faint full-route tube or a glow ahead of the head.
 
+## City arrival beat
+
+The filament now eases its travel speed as it approaches each chronological city stop and briefly increases the head's brightness at the stop itself. The effect is derived from the same arc-length stop thresholds used by the information panel. It adds no geometry, markers, particles, extra beams or route preview; the approved map transform, route curve, clipping boundary and stop synchronization remain unchanged. The effect is disabled with the animation when `prefers-reduced-motion` is active.
+
+## Category reconciliation — 9 December 2026
+
+Seven previously empty season levels were filled and their evidence URLs/titles stored directly on the season records in `career-route.json`: Modena 2010–11 (A1), Segrate 2011–12 (A2), Corigliano 2012–13 and 2013–14 (A2), Sora 2014–15 and 2015–16 (A2, with promotion to SuperLega in 2015–16), and Aurispa Alessano 2024–25 (A3). The Corigliano season classifications are retained as secondary-source evidence. The two Lube seasons (1997–98 and 1998–99) remain marked as disputed and must not be collapsed into a single asserted category.
+
 ## Route data model — schema version 2
 
 The route data is stored in `career-route.json`. Its normalized model separates:

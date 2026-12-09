@@ -461,38 +461,50 @@
     {
       "id": "2010-2011",
       "label": "2010–11",
-      "level": null,
-      "status": "club_documented_level_not_recorded_here"
+      "level": "A1",
+      "status": "documented",
+      "level_source_url": "https://ww2.legavolley.it/NewsLeggi.asp?ID=29982&tipo=3",
+      "level_source_title": "Lega Pallavolo Serie A — rosa Trenkwalder Modena 2010/11 e partecipanti al campionato A1"
     },
     {
       "id": "2011-2012",
       "label": "2011–12",
-      "level": null,
-      "status": "secondary_source"
+      "level": "A2",
+      "status": "documented",
+      "level_source_url": "https://ww2.legavolley.it/NewsLeggi.asp?ID=35500&tipo=3",
+      "level_source_title": "Lega Pallavolo Serie A — calendario ufficiale Serie A2 2011/12 con Volley Segrate"
     },
     {
       "id": "2012-2013",
       "label": "2012–13",
-      "level": null,
-      "status": "secondary_source"
+      "level": "A2",
+      "status": "secondary_source",
+      "level_source_url": "https://it.wikipedia.org/wiki/Corigliano_Volley_2012-2013",
+      "level_source_title": "Corigliano Volley 2012/13 — classificazione Serie A2"
     },
     {
       "id": "2013-2014",
       "label": "2013–14",
-      "level": null,
-      "status": "secondary_source"
+      "level": "A2",
+      "status": "secondary_source",
+      "level_source_url": "https://it.wikipedia.org/wiki/Corigliano_Volley_2013-2014",
+      "level_source_title": "Corigliano Volley 2013/14 — classificazione Serie A2"
     },
     {
       "id": "2014-2015",
       "label": "2014–15",
-      "level": null,
-      "status": "club_documented"
+      "level": "A2",
+      "status": "documented",
+      "level_source_url": "https://ww2.legavolley.it/upload/51059-Cartella%20Stampa%20Presentazione%20Campionato%202014-15.pdf",
+      "level_source_title": "Lega Pallavolo Serie A — cartella stampa ufficiale 2014/15, elenco squadre Serie A2"
     },
     {
       "id": "2015-2016",
       "label": "2015–16",
-      "level": null,
-      "status": "promotion_documented"
+      "level": "A2; promozione in SuperLega",
+      "status": "promotion_documented",
+      "level_source_url": "https://www.bpf.it/siamo-in-superlega-la-globo-bpf-sora-conquista-la-storica-finale-e-accede-alla-massima-serie-d1/",
+      "level_source_title": "Banca Popolare del Frusinate — promozione Sora in SuperLega dopo sei stagioni in A2"
     },
     {
       "id": "2016-2017",
@@ -545,8 +557,10 @@
     {
       "id": "2024-2025",
       "label": "2024–25",
-      "level": null,
-      "status": "user_confirmed_club_and_home_venue"
+      "level": "A3",
+      "status": "user_confirmed_club_and_home_venue",
+      "level_source_url": "https://www.dallarivolley.com/it-it/volley-maschile-campionato-italiano-campionato-italiano-serie-a3-20242025.aspx",
+      "level_source_title": "Dallarivolley — calendario Serie A3 2024/25, Aurispa Links per la vita Lecce"
     }
   ],
   "route_stops": [
