@@ -19,7 +19,7 @@ Three.js 0.169.0 is loaded as an ES module from jsDelivr. No build step is requi
 - Recognizable Italy outline from the Natural Earth 1:10m Italy country feature, retaining only the mainland, Sicily and Sardinia; the remaining detached minor-island polygons inside the MultiPolygon are removed.
 - Flat graphite top surface with a shallow extruded side wall, to create a suspended object without artificial elevation.
 - Fixed, more pronounced tilt around the horizontal axis; an orthographic camera keeps the apparent scale consistent from north to south, without perspective enlargement.
-- One continuous acid-green luminous beam with a shorter, narrower moving intensity pulse, a substantially reduced trailing tail and lower overall glow.
+- One fine acid-green filament with a compact, brighter moving head and a soft directional wake; the wake fades progressively behind the head instead of reading as a second beam or a moving dot. The animation speed and overall intensity are restrained.
 - The beam follows a closed Catmull–Rom curve through provisional city coordinates; no visible markers, dots, city labels or decorative route nodes are rendered.
 - The route is kept slightly above the flat surface in the same geographic coordinate frame.
 - `prefers-reduced-motion` leaves a static visible trace.
