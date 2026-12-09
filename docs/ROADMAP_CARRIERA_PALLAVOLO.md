@@ -221,7 +221,7 @@ Non pubblicare formule come “25 anni da professionista” finché il perimetro
 
 Le fonti seguenti sono punti di partenza e hanno peso diverso. Le informazioni dichiarate direttamente dall'utente restano distinte dalle verifiche pubbliche.
 
-1. **Lega Pallavolo — statistiche individuali:** [LegaVolley](https://www.legavolley.it/player/FAB-MAR-81) — pagina consultata il 9 dicembre 2026; riporta statistiche A1, A2 e A3 e la nota sui dati omologati. Verificare che il profilo e il collegamento restino corretti prima della pubblicazione.
+1. **Lega Pallavolo — statistiche individuali:** [LegaVolley](https://www.legavolley.it/) — pagina consultata il 9 dicembre 2026; riporta statistiche A1, A2 e A3 e la nota sui dati omologati. Verificare che il profilo e il collegamento restino corretti prima della pubblicazione.
 2. **Volley News — annuncio Sarroch, 21 giugno 2023:** [Volley News](https://www.volleynews.it/) — riporta il percorso recente, le stagioni di categoria dichiarate dal club e il riferimento alla promozione A3 con Catania. Recuperare l'articolo esatto prima di citare pubblicamente i dettagli.
 3. **Corriere dello Sport — promozione Siena, 10 giugno 2018:** [Corriere dello Sport](https://www.corrieredellosport.it/) — articolo consultato durante la ricerca, con riferimenti alle promozioni in SuperLega con Perugia, Cagliari, Sora e Siena. Recuperare il permalink esatto prima di pubblicarlo.
 4. **Volley News — promozione Siena, 10 giugno 2018:** [Volley News](https://www.volleynews.it/) — fonte di settore consultata per la promozione Siena e il percorso A1/A2. Recuperare il permalink esatto.
