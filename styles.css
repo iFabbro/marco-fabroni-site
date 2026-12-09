@@ -257,3 +257,31 @@
 .profile-links a{color:var(--accent);text-decoration:none}
 .profile-links a:hover{text-decoration:underline;text-underline-offset:3px}
 .profile-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+
+/* Collapsed finance archive on the homepage */
+.finance-archive{padding-top:54px}
+.finance-archive-details>summary{
+  position:relative;
+  display:block;
+  padding:20px 46px 20px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  cursor:pointer;
+  list-style:none;
+}
+.finance-archive-details>summary::-webkit-details-marker{display:none}
+.finance-archive-details>summary:after{
+  content:"+";
+  position:absolute;
+  right:8px;
+  top:12px;
+  color:var(--accent);
+  font:24px var(--mono);
+}
+.finance-archive-details[open]>summary:after{content:"−"}
+.finance-archive-details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.finance-archive-details[open] .finance-heading{margin-top:28px}
