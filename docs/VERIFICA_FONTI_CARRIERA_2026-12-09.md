@@ -4,7 +4,7 @@
 - **Repository:** `iFabbro/marco-fabroni-site`
 - **Branch:** `prototype/volleyball-laminar-city-flow`
 - **Uso:** base documentale provvisoria per `prototypes/volleyball-light-study/career-route.json`
-- **Stato complessivo:** cronologia ricostruita fino a Sarroch 2023–24; per il 2024–25 emergono riscontri convergenti su Aurispa Links per la Vita Lecce, con gare casalinghe a Tricase. La categoria Lube 1997–99 e le coordinate delle sedi restano da verificare.
+- **Stato complessivo:** cronologia ricostruita fino al 2024–25; l'atleta conferma l'affiliazione ad Aurispa Alessano e le gare casalinghe a Tricase. La categoria Lube 1997–99 e le coordinate puntuali degli impianti restano da verificare.
 
 ## 1. Modello dei dati
 
@@ -43,7 +43,7 @@ Il campo `cities` resta temporaneamente come proiezione ordinata compatibile con
 | 2021–22 | Delta Volley Porto Viro | Porto Viro | A2 | Annuncio 7 giugno 2021 |
 | 2022–23 | Saturnia / Farmitalia Catania | Aci Castello | A3; promozione in A2 | Annuncio 15 giugno 2022 e cronaca promozione 21 maggio 2023 |
 | 2023–24 | Sarlux Sarroch | Sarroch | A3 | Annuncio 21 giugno 2023 e roster/tabellino LegaVolley |
-| 2024–25 | Aurispa Links per la Vita Lecce (riscontro convergente; da confermare dall'atleta) | Tricase per le gare casalinghe documentate | Serie A3 | Roster Volleybox 2024–25 e resoconti contemporanei di gara indicano Fabroni in rosa/in campo; le schede partita riportano Palazzetto dello Sport di Tricase. Azzurra Alessano non è supportata dalle fonti di gara consultate. Tappa non ancora inserita nel percorso attivo in attesa di conferma dell'atleta e verifica della sede/coordinate |
+| 2024–25 | Aurispa Alessano (conferma diretta dell'atleta; nelle fonti compare anche Aurispa Links per la Vita Lecce) | Tricase, sede delle gare casalinghe confermata dall'atleta | Serie A3 | Roster Volleybox 2024–25 e resoconti contemporanei di gara indicano Fabroni in rosa/in campo; le schede partita riportano Palazzetto dello Sport di Tricase. Azzurra Alessano non è supportata dalle fonti di gara consultate. Tappa non ancora inserita nel percorso attivo in attesa di conferma dell'atleta e verifica della sede/coordinate |
 
 ## 3. Fonti e peso probatorio
 
@@ -77,7 +77,7 @@ Il campo `cities` resta temporaneamente come proiezione ordinata compatibile con
 - **Pineto:** 2007–08 A2 e 2008–09 A1.
 - **2020–21:** due route stop nella stessa stagione: prima Lagonegro, poi ritorno a Siena a dicembre. Siena ricompare come tappa geografica perché il trasferimento è reale.
 - **Catania / Aci Castello:** club denominato anche Farmitalia Catania, ma il luogo della tappa è modellato come Aci Castello, non come centro di Catania.
-- **2024–25:** le fonti di gara consultate convergono su Aurispa Links per la Vita Lecce: Fabroni è indicato nello starting six del 3 febbraio 2025 e nel roster della stagione. Le schede delle gare casalinghe individuano Tricase come impianto. L'indicazione Azzurra Alessano presente su Wikipedia non è corroborata dalle fonti di gara. Prima di attivare la tappa, ottenere conferma dell'atleta e verificare la sede effettiva e le coordinate da usare nel percorso.
+- **2024–25:** le fonti di gara consultate convergono su Aurispa Links per la Vita Lecce: Fabroni è indicato nello starting six del 3 febbraio 2025 e nel roster della stagione. Le schede delle gare casalinghe individuano Tricase come impianto. L'indicazione Azzurra Alessano presente su Wikipedia non è corroborata dalle fonti di gara. La conferma diretta dell'atleta attiva la tappa; il modello usa coordinate approssimate del centro urbano di Tricase, non del palazzetto.
 - **Categorie non esplicitamente verificate:** restano `null`; non sono inferite dal nome del club o dalla stagione.
 
 ## 5. Limiti ancora aperti
@@ -88,4 +88,9 @@ Il campo `cities` resta temporaneamente come proiezione ordinata compatibile con
 - La stagione 2024–25 è documentata da fonti di gara con Aurispa Links per la Vita Lecce; resta da acquisire conferma dell'atleta e verificare se Tricase è la sede da associare alla tappa per l'intera stagione.
 - Le promozioni e i risultati non vanno generalizzati: la promozione di Pineto, ad esempio, non va descritta automaticamente come promozione sportiva se la fonte biografica la definisce ripescaggio.
 
-**Regola di pubblicazione:** la traccia attiva continua ad arrivare a Sarroch 2023–24. La tappa 2024–25 è ora documentata con riscontri convergenti su Aurispa Links per la Vita Lecce e Tricase, ma resta candidata e non viene renderizzata fino alla conferma dell'atleta e alla verifica delle coordinate della sede effettiva.
+**Regola di pubblicazione:** la traccia attiva arriva ora ad Aurispa Alessano 2024–25, con Tricase come sede delle gare casalinghe confermata dall'atleta. Le coordinate sono approssimate al centro urbano, non certificate per il palazzetto.
+
+
+## 6. Conferma diretta dell'atleta — aggiornamento 9 dicembre 2026
+
+L'atleta conferma di aver giocato nella stagione 2024–25 per **Aurispa Alessano** e di aver disputato le partite casalinghe a **Tricase**. Il modello mantiene `Aurispa Links per la Vita Lecce` come alias documentale presente nelle fonti di gara, senza confondere la denominazione della squadra con la sede geografica della tappa. La società resta associata ad Alessano; `route_stops` usa Tricase come località della tappa perché identifica la sede delle gare casalinghe. Le coordinate `[18.35421, 39.93018]` sono un riferimento approssimato al centro urbano di Tricase, non coordinate puntuali del Palazzetto dello Sport. Il Comune di Tricase descrive il palazzetto presso la S.P. 75 e ne documenta l'uso per le partite casalinghe della Pallavolo Azzurra Aurispa Alessano; FIPAV riporta l'indirizzo Strada Provinciale Lucugnano–Tricase. Fonti: [Comune di Tricase](https://comunetricase.tuttogare.it/gare/dettaglio.php?codice=6), [FIPAV](https://finalinazionali.federvolley.it/pagina-resp.aspx?PId=33427), [coordinate del centro urbano](https://www.geonames.org/2522857/tricase.html).
