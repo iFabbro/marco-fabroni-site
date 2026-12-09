@@ -73,21 +73,21 @@ La Fase B è suddivisa in cinque passaggi sequenziali. Ogni passaggio ha un obie
 
 Direzione: **topographic instrument / graphite studio**. Italia sospesa in prospettiva obliqua, coste riconoscibili, rilievi selettivi, materiale graphite/minerale, luce radente e accento verde acido limitato ai dettagli tecnici.
 
-Il pallone è **blu e giallo**, tridimensionale, con pannelli curvi e cuciture credibili. Non deve contenere logo, nome Mikasa, scritte o marchi. La scelta cromatica bianco sostituisce la proposta iniziale rossa del primo studio.
+Il pallone è **bianco**, tridimensionale, con pannelli sferici, cuciture grigio chiaro e superficie leggermente materica. Non deve contenere logo, scritte o marchi. La scelta del bianco sostituisce la precedente proposta blu/gialla.
 
 #### B2 — Modello 3D
 
 - usare geometrie geografiche documentate per il profilo italiano, includendo penisola, Sicilia e Sardegna; registrare fonte, scala e limiti cartografici;
 - costruire volume estruso, pareti laterali, superficie topografica e curve di livello con resa credibile;
 - distinguere i dati geografici reali dal rilievo procedurale o artistico: non presentare una stilizzazione come altimetria misurata;
-- modellare un pallone con la grafica curva blu/gialla del livrea classica bianca: guscio bianco avorio, pannelli sferici, cuciture grigio chiaro e micro-texture; nessun logo, scritta o marchio;
-- considerare il livrea classica bianca un riferimento visivo, non una replica esatta o certificata;
+- modellare un pallone classico bianco: guscio avorio, pannelli sferici, cuciture grigio chiaro e micro-texture; nessun logo, scritta o marchio;
+- non riprodurre un prodotto o un marchio specifico;
 - mantenere Italia e camera fisse; il pallone è anch'esso immobile in B2;
 - eliminare ombre, rotazioni a vuoto, oscillazioni decorative, controlli orbit/zoom e ogni animazione ambientale;
 - mantenere la scena isolata dal sito pubblico e predisporre un fallback statico;
 - documentare dipendenze, licenze, peso, compatibilità e performance sul target hardware.
 
-**Gate:** approvazione della resa 3D, della riconoscibilità geografica e del pallone bianco prima di B3.
+**Gate:** B2 fornisce la geometria italiana e il pallone bianco statico; la verifica visiva locale resta necessaria per approvare la resa prima dell'integrazione.
 
 #### B3 — Fisica
 
