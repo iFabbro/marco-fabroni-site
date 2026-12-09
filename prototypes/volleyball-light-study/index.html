@@ -117,18 +117,24 @@ try{
  }
  const stopUi={count:document.querySelector("#stop-count"),club:document.querySelector("#stop-club"),season:document.querySelector("#stop-season"),city:document.querySelector("#stop-city"),level:document.querySelector("#stop-level")};
  let displayedStop=-1,arrivalPulse=0,arrivalBrake=0;
+ const promotionSeasonIds=new Set(["2002-2003","2004-2005","2015-2016","2017-2018","2022-2023"]);
  function updateCareerInfo(phase){
   let index=0;
   for(let i=1;i<routeProgress.length;i++){if(phase>=routeProgress[i])index=i;else break;}
   if(index===displayedStop)return;
-  if(displayedStop>=0){arrivalPulse=1;arrivalBrake=.20;}
+  if(displayedStop>=0){
+   arrivalPulse=1;arrivalBrake=.20;cityPulse=1;
+   const [x,z]=project(ROUTE.cities[index].coordinates);
+   cityPulseMesh.position.set(x,.335,z);cityPulseMesh.visible=true;
+  }
   displayedStop=index;
   const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id);
   const seasons=stop.season_ids.map(id=>seasonById.get(id)).filter(Boolean);
   const labels=seasons.map(season=>season.label);
   const uncertain=seasons.some(season=>season.status==="category_discrepancy");
-  const levels=[...new Set(seasons.map(season=>season.level).filter(Boolean))];
-  const levelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
+  const levels=[...new Set(seasons.map(season=>season.level?.replace(/;?\s*promozione\s+in\s+(?:A[123]|Superlega)/gi,"").trim()).filter(Boolean))];
+  const rawLevelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
+  const levelLabel=stop.season_ids.some(id=>promotionSeasonIds.has(id))?(rawLevelLabel+" 🥇").trim():rawLevelLabel;
   stopUi.count.textContent="TAPPA "+String(index+1).padStart(2,"0")+" / "+String(stopCount).padStart(2,"0");
   stopUi.club.textContent=club?.name||"Società non disponibile";
   stopUi.season.textContent=labels.length?labels.join(" · "):"Stagione non disponibile";
@@ -150,6 +156,14 @@ try{
   fragmentShader:'uniform float uTime;uniform float uOpacity;uniform float uArrival;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=mod(phase-vUv.x+1.0,1.0);if(behind>0.22)discard;float head=exp(-(behind*behind)/0.00055);float wake=exp(-behind*20.0);float arrival=clamp(uArrival,0.0,1.0);float body=(wake*0.22+head*1.05)*(1.0+arrival*0.65);vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*(.82+arrival*.28),0.0,1.0));float alpha=clamp(wake*.26+head*(.72+arrival*.18),0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
  });
  const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
+ // One reusable surface ring marks the city reached by the moving light.
+ // It is repositioned for every chronological stop, including return visits.
+ let cityPulse=0;
+ const cityPulseGeometry=new THREE.RingGeometry(.78,1,48);
+ const cityPulseMaterial=new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+ const cityPulseMesh=new THREE.Mesh(cityPulseGeometry,cityPulseMaterial);
+ cityPulseMesh.rotation.x=-Math.PI/2;cityPulseMesh.position.y=.335;cityPulseMesh.visible=false;
+ geography.add(cityPulseMesh);
 
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
@@ -157,7 +171,7 @@ try{
  const renderLightScene=()=>{updateCareerInfo(elapsed);beamMaterial.uniforms.uTime.value=elapsed;beamMaterial.uniforms.uArrival.value=arrivalPulse;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
+ else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;if(cityPulse<=0)cityPulseMesh.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
