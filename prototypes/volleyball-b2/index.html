@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101416">
 <title>Volleyball Career — B3 Ball Physics</title>
-<meta name="description" content="Prototipo isolato B2: modello topografico tridimensionale dell'Italia e pallone classico bianco da pallavolo.">
+<meta name="description" content="Prototipo isolato B3: fisica del pallone classico bianco su un modello topografico statico dell’Italia.">
 <style>
 :root{color-scheme:dark;--bg:#101416;--panel:#171d1f;--text:#eef1eb;--muted:#a0aaa4;--dim:#8f9b94;--acid:#c7ef76;--blue:#0757a6;--yellow:#f4d21f;--line:rgba(230,239,229,.13);--mono:"DM Mono",monospace;--sans:"Manrope",Arial,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}body{overflow-x:hidden}.shell{width:min(1280px,calc(100% - 64px));margin:auto}.top{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand,.meta,.eyebrow,.stage-label,.legend,.note small,.disclaimer{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase}.brand{font-size:11px}.brand span{color:var(--acid)}.meta{font-size:9px;color:var(--dim)}main{padding:52px 0 42px}.eyebrow{font-size:10px;color:var(--acid)}.heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-top:16px}.heading h1{font-size:clamp(34px,4.8vw,60px);font-weight:500;letter-spacing:-.06em;line-height:1.04;margin:0}.heading p{max-width:380px;color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 4px}.stage{position:relative;margin-top:34px;height:min(70vh,760px);min-height:580px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 46%,#202929 0%,#151c1d 48%,#101416 82%);overflow:hidden}.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(230,239,229,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(230,239,229,.025) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(transparent,black 13%,black 87%,transparent);pointer-events:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.stage-label{position:absolute;z-index:2;pointer-events:none;font-size:9px;color:var(--dim)}.tl{top:20px;left:22px}.tr{top:20px;right:22px;text-align:right}.bl{bottom:20px;left:22px}.br{bottom:20px;right:22px;text-align:right}.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted);font:12px/1.8 var(--mono)}.toolbar{display:flex;align-items:center;gap:18px;margin-top:15px;flex-wrap:wrap}.legend{display:flex;align-items:center;gap:18px;font-size:9px;color:var(--dim)}.key{display:inline-flex;align-items:center;gap:8px}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block}.blue{background:var(--blue)}.yellow{background:var(--yellow)}.acid{width:18px;height:1px;background:var(--acid);display:inline-block}.controls{display:flex;gap:8px;margin-left:auto}.controls button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 13px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.controls button:hover,.controls button:focus-visible{border-color:var(--acid);color:var(--acid);outline:none}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}.note{background:var(--bg);padding:22px 24px}.note small{font-size:9px;color:var(--acid)}.note h2{font-size:15px;font-weight:500;margin:10px 0 7px}.note p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.disclaimer{font-size:9px;line-height:1.8;color:var(--dim);margin-top:20px;letter-spacing:.06em;text-transform:none}@media(max-width:760px){.shell{width:calc(100% - 36px)}.top{height:66px}.meta{font-size:8px}.heading{display:block}.heading p{margin-top:16px}.stage{height:66vh;min-height:520px;margin-top:25px}.stage-label{font-size:8px}.tl,.bl{left:13px}.tr,.br{right:13px}.toolbar{align-items:flex-start}.legend{flex-wrap:wrap}.controls{width:100%;margin:4px 0 0}.controls button{flex:1}.notes{grid-template-columns:1fr}.note{padding:18px 20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -125,6 +125,7 @@ try{
     ballGroup.position.y=ground+radius;
     const impactSpeed=-velocity.y;
     velocity.y=impactSpeed*restitution;
+    if(impactSpeed<3.1)velocity.y+=1.25; // Controlled transfer impulse offsets dissipated energy.
     velocity.x*=horizontalDamping;velocity.z*=horizontalDamping;
     impactPulse=1;
     let target=route[waypointIndex%route.length];
@@ -139,7 +140,7 @@ try{
     const impulse=1.25;
     velocity.x=dx/distance*impulse;
     velocity.z=dz/distance*impulse;
-    velocity.y=Math.max(velocity.y,3.35);
+
    }
    // Rotation follows translational velocity; there is no independent idle spin.
    ballGroup.rotation.z+=velocity.x/radius*dt;
