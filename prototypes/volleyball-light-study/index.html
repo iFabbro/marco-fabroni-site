@@ -38,23 +38,23 @@ const project=([lon,lat])=>[(lon-12.65)*Math.cos(42.3*Math.PI/180)*.72,(lat-42.2
 const elev=(x,z)=>{const g=(cx,cz,sx,sz,h)=>h*Math.exp(-(((x-cx)/sx)**2+((z-cz)/sz)**2));return .08+g(-.15,3.0,1.7,.52,.52)+g(-.8,1.1,.48,2.4,.28)+g(.25,-.35,.35,1.75,.22)+g(-1.6,2.2,.35,.7,.14)+g(2.1,-3.15,.22,.35,.18);};
 const mat=(color,roughness=.8,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 try{
- const italyResponse=await fetch(new URL("./italy-natural-earth-50m.json",import.meta.url));
+ const italyResponse=await fetch(new URL("./italy-natural-earth-10m.json",import.meta.url));
  if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
- const LAND=(await italyResponse.json()).coordinates;
+ const LAND=await italyResponse.json();
  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.up.set(0,0,1);camera.position.set(0,15,4.8);camera.lookAt(0,.3,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
  scene.add(new THREE.HemisphereLight(0xd7e1d8,0x111718,1.35));
  const key=new THREE.DirectionalLight(0xe5eadf,2.4);key.position.set(-6,11,7);scene.add(key);
  const rim=new THREE.DirectionalLight(0xc7ef76,1.0);rim.position.set(7,5,-8);scene.add(rim);
  // One shared geographic root mirrors longitude to correct east-west screen orientation.
- const geography=new THREE.Group();geography.scale.x=-1;scene.add(geography);
+ const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=-0.18;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
  const topMat=mat(0x66716a,.91,.08),sideMat=mat(0x202a2b,.76,.22);
  const scaleGeo=poly=>poly.map(project);
  const terrainMat=new THREE.MeshStandardMaterial({color:0x879087,roughness:.92,metalness:.06,vertexColors:true});
  const contourMat=new THREE.LineBasicMaterial({color:0xb1bcb0,transparent:true,opacity:.28});
  const accentMat=new THREE.LineBasicMaterial({color:0xc7ef76,transparent:true,opacity:.38});
- const worldPolys=LAND.map(polygon=>polygon.map(scaleGeo));
+ const worldPolys=LAND.features.flatMap(feature=>{const geometry=feature.geometry;if(geometry.type==="Polygon")return [geometry.coordinates.map(scaleGeo)];if(geometry.type==="MultiPolygon")return geometry.coordinates.map(polygon=>polygon.map(scaleGeo));return [];});
  function makeLand(rings){
   const outer=rings[0],holes=rings.slice(1);
   const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
