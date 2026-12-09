@@ -14,8 +14,8 @@
 <main>
 <div class="eyebrow">PALLEGGIATORE · CARRIERA PALLAVOLISTICA</div>
 <div class="heading"><h1>Marco Fabroni.<br><span style="color:var(--acid)">La mia carriera in pallavolo.</span></h1><p>Il mio percorso sportivo, raccontato attraverso le città e le squadre in cui ho giocato.</p></div>
-<div class="career-intro"><span>UN PERCORSO ATTRAVERSO L’ITALIA</span><p>Una rappresentazione geografica delle tappe della carriera. Il flusso luminoso le collega in un percorso continuo.</p></div>
-<section class="stage" id="stage" aria-label="Modello topografico tridimensionale dell'Italia con fascio luminoso animato">
+<div class="career-intro"><span>UN PERCORSO ATTRAVERSO L’ITALIA</span><p>Una rappresentazione geografica delle tappe della carriera. Un unico flusso luminoso le collega in un percorso continuo.</p></div>
+<section class="stage" id="stage" aria-label="Modello tridimensionale piatto dell'Italia con flusso luminoso animato">
 <div class="stage-label tl">IL MIO PERCORSO · ITALIA</div><div class="stage-label tr">CARRIERA PALLAVOLISTICA</div><div class="stage-label bl">CITTÀ COLLEGATE DAL PERCORSO</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
 <div class="fallback" id="fallback">Caricamento della scena 3D…</div>
 </section>
@@ -33,9 +33,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.m
 
 const stage=document.querySelector("#stage"),fallback=document.querySelector("#fallback"),status=document.querySelector("#status");
 
-const pointIn=(p,poly)=>{let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[1]>p[1])!==(b[1]>p[1]))&&(p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]))inside=!inside;}return inside;};
 const project=([lon,lat])=>[(lon-12.65)*Math.cos(42.3*Math.PI/180)*.72,(lat-42.25)*.72];
-const elev=(x,z)=>{const g=(cx,cz,sx,sz,h)=>h*Math.exp(-(((x-cx)/sx)**2+((z-cz)/sz)**2));return .08+g(-.15,3.0,1.7,.52,.52)+g(-.8,1.1,.48,2.4,.28)+g(.25,-.35,.35,1.75,.22)+g(-1.6,2.2,.35,.7,.14)+g(2.1,-3.15,.22,.35,.18);};
 const mat=(color,roughness=.8,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 try{
  const italyResponse=await fetch(new URL("./italy-natural-earth-10m.json",import.meta.url));
@@ -51,51 +49,35 @@ try{
  const map=new THREE.Group();geography.add(map);
  const topMat=mat(0x66716a,.91,.08),sideMat=mat(0x202a2b,.76,.22);
  const scaleGeo=poly=>poly.map(project);
- const terrainMat=new THREE.MeshStandardMaterial({color:0x879087,roughness:.92,metalness:.06,vertexColors:true});
- const contourMat=new THREE.LineBasicMaterial({color:0xb1bcb0,transparent:true,opacity:.28});
- const accentMat=new THREE.LineBasicMaterial({color:0xc7ef76,transparent:true,opacity:.38});
  const worldPolys=LAND.features.flatMap(feature=>{const geometry=feature.geometry;if(geometry.type==="Polygon")return [geometry.coordinates.map(scaleGeo)];if(geometry.type==="MultiPolygon")return geometry.coordinates.map(polygon=>polygon.map(scaleGeo));return [];});
  function makeLand(rings){
   const outer=rings[0],holes=rings.slice(1);
   const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
   for(const hole of holes){const path=new THREE.Path();path.moveTo(hole[0][0],-hole[0][1]);for(let i=1;i<hole.length;i++)path.lineTo(hole[i][0],-hole[i][1]);path.closePath();shape.holes.push(path);}
-  const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.045,bevelThickness:.055}),[topMat,sideMat]);base.rotation.x=-Math.PI/2;base.position.y=-.12;map.add(base);
-  const minX=Math.min(...outer.map(p=>p[0])),maxX=Math.max(...outer.map(p=>p[0])),minZ=Math.min(...outer.map(p=>p[1])),maxZ=Math.max(...outer.map(p=>p[1]));
-  const step=.075,positions=[],colors=[],indices=[];
-  const insideLand=p=>pointIn(p,outer)&&!holes.some(hole=>pointIn(p,hole));
-  for(let z=minZ;z<maxZ;z+=step)for(let x=minX;x<maxX;x+=step){
-   const c=[x+step*.5,z+step*.5];if(!insideLand(c))continue;
-   const corners=[[x,z],[x+step,z],[x+step,z+step],[x,z+step]],start=positions.length/3;
-   for(const [px,pz] of corners){const h=elev(px,pz);positions.push(px,.265+h,pz);const shade=.38+h*.7;colors.push(shade*.9,shade,shade*.9);}
-   indices.push(start,start+1,start+2,start,start+2,start+3);
-  }
-  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();
-  const terrain=new THREE.Mesh(geo,terrainMat);map.add(terrain);
-  for(let level=0;level<4;level++){
-   const h=.16+level*.105,rx=.65+level*.22,rz=.55+level*.3;
-   for(const [cx,cz] of [[-.15,3.0],[-.8,1.1],[.25,-.35]]){
-    const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,p=[cx+Math.cos(a)*rx,cz+Math.sin(a)*rz];if(insideLand(p))pts.push(new THREE.Vector3(p[0],.28+elev(p[0],p[1]),p[1]));}
-    if(pts.length>12){const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),level===3?accentMat:contourMat);map.add(line);}
-   }
-  }
+  // Flat graphite land surface with a shallow extruded edge; no elevation mesh or contour decoration.
+  const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.045,bevelThickness:.055}),[topMat,sideMat]);
+  base.rotation.x=-Math.PI/2;base.position.y=-.12;map.add(base);
  }
  worldPolys.forEach(makeLand);
  
  // Approximate real coordinates of club cities, ordered chronologically (provisional pending final career-history reconciliation).
  const routeGeo=[[13.453,43.300],[13.482,43.486],[12.388,43.112],[9.121,39.224],[16.922,40.800],[17.165,40.886],[14.067,42.610],[12.903,41.467],[10.925,44.647],[9.294,45.493],[16.522,39.596],[13.617,41.718],[11.330,43.318],[10.630,44.698],[15.762,40.128],[12.219,45.025],[15.087,37.503],[8.924,39.067],[18.331,39.888]];
  // Keep each city anchor on the same projected terrain surface, with only a small clearance.
- const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.265+elev(x,z)+.055,z);});
+ const routePoints=routeGeo.map(([lon,lat])=>{const [x,z]=project([lon,lat]);return new THREE.Vector3(x,.31,z);});
  const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
- const beamGeo=new THREE.TubeGeometry(route,960,.018,8,true);
- const beamMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0},uOpacity:{value:.95}},vertexShader:`varying vec2 vUv; varying vec3 vNormalView; void main(){vUv=uv; vNormalView=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform float uTime; uniform float uOpacity; varying vec2 vUv; varying vec3 vNormalView; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.0008);float tail=exp(-d*55.0);float base=.012;float intensity=base+tail*.14+pulse*.95;float edge=.42+.58*abs(dot(normalize(vNormalView),vec3(0.0,0.0,1.0)));vec3 core=vec3(.78,1.0,.43);gl_FragColor=vec4(core*intensity*edge,clamp((base+tail*.16+pulse)*uOpacity,0.0,1.0));}`});
- const filaments=new THREE.Group();geography.add(filaments);const filamentMaterials=[beamMaterial];[-.022,-.011,.011,.022].forEach((offset,i)=>{const filamentMaterial=beamMaterial.clone();filamentMaterials.push(filamentMaterial);const filament=new THREE.Mesh(beamGeo,filamentMaterial);filament.position.y=offset;filament.scale.setScalar(i===1?1:.985);filaments.add(filament);});
- const haloMaterial=beamMaterial.clone();haloMaterial.uniforms={uTime:{value:0},uOpacity:{value:.28}};
- const halo=new THREE.Mesh(new THREE.TubeGeometry(route,960,.048,8,true),haloMaterial);geography.add(halo);
+ const beamGeo=new THREE.TubeGeometry(route,960,.022,10,true);
+ const beamMaterial=new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uTime:{value:0},uOpacity:{value:.92}},
+  vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'uniform float uTime;uniform float uOpacity;varying vec2 vUv; void main(){float phase=fract(uTime);float d=abs(vUv.x-phase);d=min(d,1.0-d);float pulse=exp(-d*d/0.00055);float tail=exp(-d*42.0);float intensity=.16+tail*.34+pulse*.85;vec3 acid=vec3(.78,1.0,.43);gl_FragColor=vec4(acid*intensity,clamp((.12+tail*.42+pulse*.7)*uOpacity,0.0,1.0));}'
+ });
+ const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
 
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const clock=new THREE.Clock();let elapsed=0;
  const resizeLightScene=()=>{const r=stage.getBoundingClientRect();camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
- const renderLightScene=()=>{filamentMaterials.forEach(material=>material.uniforms.uTime.value=elapsed);haloMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
+ const renderLightScene=()=>{beamMaterial.uniforms.uTime.value=elapsed;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
  else{status.textContent="LAMINAR FLOW / CITY SEQUENCE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed=(elapsed+dt*.055)%1;renderLightScene();};animate();}
