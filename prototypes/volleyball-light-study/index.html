@@ -128,10 +128,9 @@ try{
   const seasons=stop.season_ids.map(id=>seasonById.get(id)).filter(Boolean);
   const labels=seasons.map(season=>season.label);
   const uncertain=seasons.some(season=>season.status==="category_discrepancy");
-  const levels=[...new Set(seasons.map(season=>season.level).filter(Boolean))];
+  const levels=[...new Set(seasons.map(season=>season.level?.replace(/;?\s*promozione\s+in\s+(?:A[123]|Superlega)/gi,"").trim()).filter(Boolean))];
   const rawLevelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
-  const cleanLevelLabel=rawLevelLabel.replace(/;?\s*promozione\s+in\s+(?:A[123]|Superlega)/gi,"");
-  const levelLabel=stop.season_ids.some(id=>promotionSeasonIds.has(id))?(cleanLevelLabel+" 🥇").trim():cleanLevelLabel;
+  const levelLabel=stop.season_ids.some(id=>promotionSeasonIds.has(id))?(rawLevelLabel+" 🥇").trim():rawLevelLabel;
   stopUi.count.textContent="TAPPA "+String(index+1).padStart(2,"0")+" / "+String(stopCount).padStart(2,"0");
   stopUi.club.textContent=club?.name||"Società non disponibile";
   stopUi.season.textContent=labels.length?labels.join(" · "):"Stagione non disponibile";
