@@ -82,6 +82,34 @@
 <section class="delivery section-wrap" aria-label="How an engagement takes shape"><div class="section-kicker"><span>03</span><span>HOW I WORK</span></div><div class="delivery-grid"><article><span>01</span><h3>Analysis</h3><p>Goals, current workflow, bottlenecks and constraints.</p></article><article><span>02</span><h3>Scope and criteria</h3><p>Priorities, feasibility, deliverables and criteria for checking the outcome.</p></article><article><span>03</span><h3>Implementation</h3><p>A focused prototype or phased development, with interim checks.</p></article><article><span>04</span><h3>Verification and handover</h3><p>Tests, known limitations, documentation and operational handover.</p></article></div></section>
 <section class="services section-wrap" id="services">
 <div class="section-heading services-heading"><div><div class="section-kicker"><span>04</span><span>WHAT I DO</span></div><h2>I have organised my services into three fields for addressing practical needs with digital solutions.</h2></div><p>I work on AI workflows, software development and data tools. I start with the problem, define a realistic scope and agree how to verify the outcome.</p></div>
+<section class="wf-widget" id="workflow-simulator" aria-labelledby="wf-title" data-wf-widget>
+  <div class="wf-header">
+    <div><span class="wf-kicker" data-wf="kicker">OPERATIONAL WORKFLOW SIMULATION</span>
+      <h3 class="wf-title" id="wf-title">From raw input to verified output</h3>
+      <p class="wf-intro">Three workflow examples, with explicit steps and checks.</p>
+    </div>
+    <div class="wf-tabs" role="group" aria-label="Automation scenarios">
+      <button class="wf-tab is-active" type="button" data-scenario="docs" aria-pressed="true">Document extraction</button>
+      <button class="wf-tab" type="button" data-scenario="report" aria-pressed="false">Data reporting</button>
+      <button class="wf-tab" type="button" data-scenario="finance" aria-pressed="false">Portfolio analytics</button>
+    </div>
+  </div>
+  <div class="wf-stage">
+    <svg class="wf-svg" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="wf-grad-line" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#64748b" stop-opacity=".35"/><stop offset="50%" stop-color="#38bdf8" stop-opacity=".9"/><stop offset="100%" stop-color="#10b981" stop-opacity=".9"/></linearGradient></defs>
+      <path class="wf-track" d="M160 110 C240 110 260 110 340 110"/><path class="wf-track" d="M460 110 C540 110 560 110 640 110"/>
+      <path class="wf-track wf-track-active" d="M160 110 C240 110 260 110 340 110 M460 110 C540 110 560 110 640 110"/>
+      <circle class="wf-pulse" r="5" cx="160" cy="110"/><circle class="wf-pulse wf-pulse-out" r="5" cx="460" cy="110"/>
+    </svg>
+    <div class="wf-nodes">
+      <article class="wf-card" data-node="0"><div class="wf-card-top"><span class="wf-badge wf-badge-raw">01 / RAW INPUT</span></div><h4 class="wf-card-title" data-field="inTitle"></h4><ul class="wf-list" data-field="inList"></ul></article>
+      <article class="wf-card" data-node="1"><div class="wf-card-top"><span class="wf-badge wf-badge-ai">02 / PYTHON + AI PIPELINE</span></div><h4 class="wf-card-title" data-field="midTitle"></h4><ul class="wf-list" data-field="midList"></ul></article>
+      <article class="wf-card" data-node="2"><div class="wf-card-top"><span class="wf-badge wf-badge-ok">03 / VERIFIED OUTPUT</span></div><h4 class="wf-card-title" data-field="outTitle"></h4><ul class="wf-list" data-field="outList"></ul></article>
+    </div>
+  </div>
+  <div class="wf-console"><div class="wf-console-head"><span data-wf="console">WORKFLOW LOG</span><span class="wf-status" aria-live="polite">READY</span></div><pre class="wf-log" aria-live="polite">Select a scenario and run the simulation.</pre></div>
+  <div class="wf-actions"><button class="wf-run" type="button">Run workflow ↻</button><p class="wf-disclaimer">Visual demo: text, logs and results are predefined examples. No Python code, AI models, ETL, queries or real backtests are executed.</p></div>
+</section>
 <div class="service-grid">
 <article class="service-card"><div class="service-top"><span>01 / AI · WORKFLOW</span><span class="service-symbol">✳</span></div><h3>AI Workflows &amp; Process Automation</h3><p>Design of AI workflows and automations for research, document handling and repetitive tasks. I define inputs, outputs, checks and handoffs between tools, retaining human oversight where needed.</p><div class="tags"><span>AI workflows</span><span>Prompt design</span><span>Python · API</span></div><p class="service-case-link"><a href="../case-studies/stmaa.html">Case study: STMAA ↗</a></p><p class="service-more"><a href="services.html#ai-workflow">Service details ↗</a></p></article>
 <article class="service-card"><div class="service-top"><span>02 / SOFTWARE · WEB · DATA</span><span class="service-symbol">⌘</span></div><h3>Software, Web &amp; Data Tools</h3><p>Websites and interfaces, Python applications, APIs, databases and tools for processing data. Requirements, tests and documentation are part of the work; complexity and integrations are assessed before scope is agreed.</p><div class="tags"><span>Python</span><span>HTML · CSS · JavaScript</span><span>SQL · pandas</span></div><p class="service-case-link"><a href="../case-studies/personal-website.html">iFabbroDEV ↗</a><a href="../case-studies/caronno-volley.html">Caronno Volley concept ↗</a><a href="../case-studies/stmaa.html">STMAA ↗</a></p><p class="service-more"><a href="services.html#web-development">Web</a> · <a href="services.html#custom-software">Software</a> · <a href="services.html#data-analysis">Data tools</a></p></article>
