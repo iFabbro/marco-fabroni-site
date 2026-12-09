@@ -139,5 +139,5 @@ Nessun asset esterno viene incorporato in B1. Licenze, provenienza e compatibili
 - Prevedere qualità adattiva, limite al pixel ratio, ombre contenute e fallback quando WebGL non è disponibile.
 - Valutare Three.js e Rapier solo in B2/B3, con test di compatibilità e costo reale; B1 non li rende dipendenze obbligatorie.
 - Rispettare `prefers-reduced-motion`; la scena deve avere una presentazione statica comprensibile.
-- Nessuna chiamata di rete, analytics o dipendenza remota necessaria per visualizzare il prototipo.
+- Il prototipo B1/B2 carica Three.js da CDN e richiede una connessione; non effettua altre chiamate di rete e non integra analytics o servizi remoti.
 - Nessuna modifica alle pagine pubbliche, alla navigazione, al deploy, a DNS, analytics o contenuti legali.
