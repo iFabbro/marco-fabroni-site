@@ -1,13 +1,34 @@
 (() => {
   const galleries = '.detail-gallery-grid, .case-gallery';
+  const isItalian = document.documentElement.lang.toLowerCase().startsWith('it');
   const dialog = document.createElement('dialog');
   dialog.className = 'gallery-lightbox';
-  dialog.setAttribute('aria-label', 'Image preview');
-  dialog.innerHTML = '<img class="gallery-lightbox-image" alt=""><p class="gallery-lightbox-caption"></p>';
+  dialog.setAttribute('aria-labelledby', 'gallery-lightbox-title');
+  dialog.setAttribute('aria-describedby', 'gallery-lightbox-caption');
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'gallery-lightbox-close';
+  closeButton.textContent = isItalian ? 'Chiudi' : 'Close';
+  closeButton.setAttribute('aria-label', isItalian ? 'Chiudi anteprima immagine' : 'Close image preview');
+
+  const title = document.createElement('h2');
+  title.id = 'gallery-lightbox-title';
+  title.className = 'gallery-lightbox-title';
+  title.textContent = isItalian ? 'Anteprima immagine' : 'Image preview';
+
+  const image = document.createElement('img');
+  image.className = 'gallery-lightbox-image';
+  image.alt = '';
+
+  const caption = document.createElement('p');
+  caption.id = 'gallery-lightbox-caption';
+  caption.className = 'gallery-lightbox-caption';
+
+  dialog.append(closeButton, title, image, caption);
   document.body.append(dialog);
 
-  const image = dialog.querySelector('.gallery-lightbox-image');
-  const caption = dialog.querySelector('.gallery-lightbox-caption');
+  let returnFocusElement = null;
 
   function closeLightbox() {
     if (!dialog.open || dialog.dataset.closing === 'true') return;
@@ -26,15 +47,17 @@
     if (!thumbnail) return;
 
     event.preventDefault();
+    returnFocusElement = link;
     image.removeAttribute('hidden');
     image.alt = thumbnail.alt;
     image.src = thumbnail.currentSrc || link.href;
     caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent.trim() || thumbnail.alt;
     dialog.showModal();
+    closeButton.focus();
     requestAnimationFrame(() => dialog.classList.add('is-visible'));
   });
 
-  image.addEventListener('click', closeLightbox);
+  closeButton.addEventListener('click', closeLightbox);
   dialog.addEventListener('click', event => {
     if (event.target === dialog) closeLightbox();
   });
@@ -42,5 +65,7 @@
     dialog.classList.remove('is-visible');
     image.removeAttribute('src');
     delete dialog.dataset.closing;
+    if (returnFocusElement?.isConnected) returnFocusElement.focus();
+    returnFocusElement = null;
   });
 })();
