@@ -1,9 +1,9 @@
 # Roadmap — sezione carriera pallavolistica
 
-**Repository:** `iFabbro/marco-fabroni-site`  
-**Data documento:** 9 dicembre 2026  
-**Baseline:** `main` — `c0c31d98e409ed9c4c21f830d85a74bfe7641785` (post PR #54)  
-**Stato:** pianificazione e raccolta informazioni; nessun codice del sito modificato.
+- **Repository:** `iFabbro/marco-fabroni-site`
+- **Data documento:** 9 dicembre 2026
+- **Baseline:** `main` — `c0c31d98e409ed9c4c21f830d85a74bfe7641785` (post PR #54)
+- **Stato:** pianificazione e raccolta informazioni; nessun codice del sito modificato.
 
 ## 1. Obiettivo e direzione narrativa
 
