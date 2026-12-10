@@ -183,7 +183,7 @@ The behavior is ready for implementation review only when all of the following a
 
 These decisions are intentionally deferred until the interaction design is approved and the renderer is prototyped:
 
-- Whether the final object remains SVG with enhanced depth or moves to Three.js.
+- Renderer selection is resolved: Three.js is the primary renderer, following the user's visual confirmation that it provides a perceptible improvement in core quality and depth. SVG remains the fallback/reference.
 - Exact hit-area geometry and how the semantic button overlays the rendered core.
 - Final timings and easing curves after device testing.
 - Exact route architecture for the public landing and existing homepage.
@@ -192,3 +192,12 @@ These decisions are intentionally deferred until the interaction design is appro
 ## 12. Design status
 
 This document defines the proposed behavior and transition. It does not claim that the interaction has been implemented or tested. The existing v0.1 visual prototype remains unchanged and is the reference for the next implementation phase.
+
+
+## 13. Renderer selection — 10 December 2026
+
+The user reviewed the side-by-side technical proof and confirmed that Three.js gives a perceptible improvement in the quality of the nucleus and the sense of depth.
+
+The final object will therefore use Three.js as its primary renderer. This selection is based on visual judgment, not on a claim that Three.js is faster or more performant. The existing SVG prototype remains the visual baseline and fallback reference.
+
+The final Three.js scene must be refined beyond the rough comparison geometry and must preserve the approved architectural language. The interaction state machine remains renderer-independent. Performance, reduced-motion behavior, WebGL failure handling and mobile rendering remain mandatory validation gates.
