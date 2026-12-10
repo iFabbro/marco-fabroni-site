@@ -20,7 +20,7 @@
 <div class="skill-proof" aria-label="Tecnologie e competenze dimostrate"><span>THREE.JS</span><span>WEBGL</span><span>JAVASCRIPT</span><span>DATA-DRIVEN VISUALIZATION</span></div>
 </div>
 <div class="career-visual">
-<section class="stage" id="stage" aria-label="Modello tridimensionale dell'Italia con rilievo altimetrico e flusso luminoso animato">
+<section class="stage" id="stage" aria-label="Cartina tecnica dell'Italia con superficie uniforme e flusso luminoso animato">
 <div class="stage-label tl">IL MIO PERCORSO · ITALIA</div><div class="stage-label tr">CARRIERA PALLAVOLISTICA</div><div class="stage-label bl">CITTÀ COLLEGATE DAL PERCORSO</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
 <div class="fallback" id="fallback">Caricamento della scena 3D…</div>
 </section>
@@ -119,14 +119,7 @@ function elevationAt(lon,lat,cache){
  const b=read(x0,y1)*(1-fx)+read(x1,y1)*fx;
  return a*(1-fy)+b*fy;
 }
-function colorForHeight(metres){
- const t=Math.max(0,Math.min(1,metres/4200));
- const stops=[[0,[.18,.23,.22]],[.16,[.24,.30,.27]],[.38,[.32,.37,.32]],[.65,[.43,.46,.39]],[.84,[.56,.57,.49]],[1,[.70,.69,.60]]];
- let a=stops[0],b=stops[stops.length-1];
- for(let i=0;i<stops.length-1;i++)if(t>=stops[i][0]&&t<=stops[i+1][0]){a=stops[i];b=stops[i+1];break;}
- const q=(t-a[0])/(b[0]-a[0]||1);
- return a[1].map((v,i)=>v+(b[1][i]-v)*q);
-}
+// Uniform planar graphite-sage surface; the luminous route is the primary visual focus.
 function ringIntervals(latitude,ring){
  const crossings=[];
  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
@@ -142,11 +135,11 @@ function intervalContains(longitude,intervals){
  for(const [west,east] of intervals)if(longitude>=west&&longitude<=east)return true;
  return false;
 }
-function makeTerrainMesh(polygon,cache,map,terrainMaterial){
+function makeTerrainMesh(polygon,map,terrainMaterial){
  const outer=polygon.rings[0],lons=outer.map(p=>p[0]),lats=outer.map(p=>p[1]);
  const minLon=Math.min(...lons),maxLon=Math.max(...lons),minLat=Math.min(...lats),maxLat=Math.max(...lats);
  if((maxLon-minLon)*(maxLat-minLat)<.035)return 0;
- const positions=[],colors=[],indices=[];let cells=0;
+ const positions=[],indices=[];let cells=0;
  const cols=Math.ceil((maxLon-minLon)/GRID_STEP),rows=Math.ceil((maxLat-minLat)/GRID_STEP);
  for(let row=0;row<rows;row++){
   const lat0=minLat+row*GRID_STEP,lat1=Math.min(maxLat,lat0+GRID_STEP),latMid=(lat0+lat1)/2;
@@ -157,13 +150,10 @@ function makeTerrainMesh(polygon,cache,map,terrainMaterial){
    const lon0=minLon+col*GRID_STEP,lon1=Math.min(maxLon,lon0+GRID_STEP),lonMid=(lon0+lon1)/2;
    if(!intervalContains(lonMid,outerIntervals)||holeIntervals.some(intervals=>intervalContains(lonMid,intervals)))continue;
    const samples=[[lon0,lat0],[lon1,lat0],[lon1,lat1],[lon0,lat1]];
-   const heights=samples.map(p=>elevationAt(p[0],p[1],cache));
-   if(heights.some(h=>h===null))continue;
    const start=positions.length/3;
    for(let i=0;i<4;i++){
-    const [x,z]=project([samples[i][0],samples[i][1]]),h=Math.max(-20,heights[i]);
-    positions.push(x,BASE_Y+h*HEIGHT_SCALE,z);
-    colors.push(...colorForHeight(h));
+    const [x,z]=project([samples[i][0],samples[i][1]]);
+    positions.push(x,BASE_Y,z);
    }
    indices.push(start,start+2,start+1,start,start+3,start+2);cells++;
   }
@@ -171,7 +161,6 @@ function makeTerrainMesh(polygon,cache,map,terrainMaterial){
  if(!cells)return 0;
  const geometry=new THREE.BufferGeometry();
  geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
- geometry.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
  geometry.setIndex(indices);geometry.computeVertexNormals();
  const mesh=new THREE.Mesh(geometry,terrainMaterial);mesh.frustumCulled=true;map.add(mesh);
  return cells;
@@ -189,10 +178,8 @@ try{
  const ROUTE=await routeResponse.json();
  const rawLandPolygons=polygonsFromGeoJSON(LAND);
  if(!rawLandPolygons.length)throw new Error("Italy geometry contains no valid polygons");
- const terrainTileKeys=tilesForPolygons(rawLandPolygons);
- status.textContent="CARICAMENTO RILIEVO · "+terrainTileKeys.length+" TILE";
- const terrainCache=await loadTerrainTiles(terrainTileKeys);
- const terrainAvailable=terrainTileKeys.length>0&&terrainCache.size===terrainTileKeys.length;
+ // The map is intentionally planar: no elevation tiles or mountain relief are loaded.
+ // No DEM data is requested or used by this renderer.
  if(!Array.isArray(ROUTE.cities)||ROUTE.cities.length<4||ROUTE.cities.some(city=>!Array.isArray(city.coordinates)||city.coordinates.length!==2||!city.coordinates.every(Number.isFinite)))throw new Error("Career route data is invalid");
  const scene=new THREE.Scene();
  // The camera is on the map's south side (+Y), with geographic north kept vertical on screen (+Z).
@@ -201,26 +188,37 @@ try{
  camera.up.set(0,0,1);
  camera.position.set(0,15,0);
  camera.lookAt(0,0,0);
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
- scene.add(new THREE.HemisphereLight(0xd5ddd7,0x080d10,1.08));
- const key=new THREE.DirectionalLight(0xe8eee8,1.9);key.position.set(-6,11,7);scene.add(key);
- const rim=new THREE.DirectionalLight(0xc7ef76,.42);rim.position.set(7,5,-8);scene.add(rim);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;stage.appendChild(renderer.domElement);fallback.remove();
+ scene.add(new THREE.HemisphereLight(0xdce6d5,0x655344,.78));
+ const key=new THREE.DirectionalLight(0xc5cec7,1.18);key.position.set(-6,11,7);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9eae9f,.16);rim.position.set(7,5,-8);scene.add(rim);
  // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
  const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
- const topMat=mat(0x1b2525,.9,.08),sideMat=mat(0x080e11,.82,.24);
- const coastMaterial=new THREE.LineBasicMaterial({color:0xb4c2b8,transparent:true,opacity:.48});
- const terrainMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:.02,vertexColors:true,side:THREE.DoubleSide,depthWrite:false});
+ const topMat=mat(0x303a38,.76,.18),sideMat=mat(0x151d1f,.84,.12);
+ const coastMaterial=new THREE.LineBasicMaterial({color:0x91a19a,transparent:true,opacity:.30,depthWrite:false});
+ const terrainMaterial=new THREE.MeshStandardMaterial({color:0x77847e,roughness:.74,metalness:.20,side:THREE.DoubleSide,depthWrite:true});
+ terrainMaterial.onBeforeCompile=shader=>{
+  shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <begin_vertex>","#include <begin_vertex>\nvFabTerrainPosition=position;");
+  shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <color_fragment>",[
+   "#include <color_fragment>",
+   "vec2 fabGrid=abs(fract(vFabTerrainPosition.xz*150.0)-0.5);",
+   "float fabGridLine=1.0-smoothstep(0.492,0.5,min(fabGrid.x,fabGrid.y));",
+   "float fabGrain=sin(vFabTerrainPosition.x*410.0+sin(vFabTerrainPosition.z*270.0))*0.5+0.5;",
+   "diffuseColor.rgb*=1.0-fabGridLine*0.009-fabGrain*0.006;"
+  ].join("\n"));
+ };
+ terrainMaterial.customProgramCacheKey=()=>"fab-flat-graphite-satin-v1";
  const scaleGeo=poly=>poly.map(project);
  const worldPolys=rawLandPolygons.map(polygon=>polygon.rings.map(scaleGeo));
  function makeLand(rings,rawPolygon){
   const outer=rings[0],holes=rings.slice(1);
   const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
   for(const hole of holes){const path=new THREE.Path();path.moveTo(hole[0][0],-hole[0][1]);for(let i=1;i<hole.length;i++)path.lineTo(hole[i][0],-hole[i][1]);path.closePath();shape.holes.push(path);}
-  // Satin graphite silhouette with a restrained, precise extrusion.
+  // Graphite base silhouette with a restrained, precise extrusion.
   const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.012}),[topMat,sideMat]);
   base.rotation.x=-Math.PI/2;base.position.y=.143;map.add(base);
-  if(terrainAvailable)makeTerrainMesh(rawPolygon,terrainCache,map,terrainMaterial);
+  makeTerrainMesh(rawPolygon,map,terrainMaterial);
   const outer2=outer.map(([x,z])=>new THREE.Vector2(x,-z));
   const coastGeometry=new THREE.BufferGeometry().setFromPoints(outer2.map(point=>new THREE.Vector3(point.x,point.y,0)));
   const coast=new THREE.LineLoop(coastGeometry,coastMaterial);
@@ -331,7 +329,7 @@ try{
  const renderLightScene=()=>{updateCareerInfo(elapsed);beamMaterial.uniforms.uTime.value=elapsed;beamMaterial.uniforms.uArrival.value=arrivalPulse;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent=terrainAvailable?"DEM RELIEF / LAMINAR FLOW":"GRAPHITE MAP / DEM UNAVAILABLE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);cityLabelTime=Math.max(0,cityLabelTime-dt);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;cityLabelMaterial.opacity=cityLabelTime>.45?1:cityLabelTime/.45;if(cityPulse<=0)cityPulseMesh.visible=false;if(cityLabelTime<=0)cityLabelSprite.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
+ else{status.textContent="GRAPHITE SURFACE / LUMINOUS FLOW";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);cityLabelTime=Math.max(0,cityLabelTime-dt);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;cityLabelMaterial.opacity=cityLabelTime>.45?1:cityLabelTime/.45;if(cityPulse<=0)cityPulseMesh.visible=false;if(cityLabelTime<=0)cityLabelSprite.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
