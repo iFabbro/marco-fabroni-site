@@ -234,6 +234,8 @@ Nuova prova isolata: `lab/the-cube-assembly/index.html`.
 - [x] Otto blocchi di giunzione angolare.
 - [x] Nucleo centrale visibile, con emissione lime contenuta.
 - [x] Camera prospettica, luci direzionali e materiali metallici/traslucidi.
+- [x] Bordi smussati tramite geometrie estruse con bevel reale, non soli contorni disegnati.
+- [x] Shadow mapping direzionale e piano ricevente per ombre morbide; pixel ratio limitato per contenere il carico.
 - [x] Stato iniziale frammentato con componenti separati nello spazio e orientati diversamente.
 - [x] Attivazione semantica da tastiera/puntatore/touch e sequenza deterministica di assemblaggio.
 - [x] Reset, responsive resize, pixel-ratio cap, pausa quando la pagina è nascosta e fallback statico se WebGL/Three.js non inizializza.
