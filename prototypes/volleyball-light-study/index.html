@@ -121,7 +121,7 @@ function elevationAt(lon,lat,cache){
 }
 function colorForHeight(metres){
  const t=Math.max(0,Math.min(1,metres/4200));
- const stops=[[0,[.18,.23,.22]],[.16,[.24,.30,.27]],[.38,[.32,.37,.32]],[.65,[.43,.46,.39]],[.84,[.56,.57,.49]],[1,[.70,.69,.60]]];
+ const stops=[[0,[.055,.066,.068]],[.16,[.062,.073,.075]],[.38,[.071,.082,.083]],[.65,[.083,.094,.093]],[.84,[.096,.106,.103]],[1,[.112,.12,.114]]];
  let a=stops[0],b=stops[stops.length-1];
  for(let i=0;i<stops.length-1;i++)if(t>=stops[i][0]&&t<=stops[i+1][0]){a=stops[i];b=stops[i+1];break;}
  const q=(t-a[0])/(b[0]-a[0]||1);
@@ -201,16 +201,16 @@ try{
  camera.up.set(0,0,1);
  camera.position.set(0,15,0);
  camera.lookAt(0,0,0);
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
- scene.add(new THREE.HemisphereLight(0xd5ddd7,0x080d10,1.08));
- const key=new THREE.DirectionalLight(0xe8eee8,1.9);key.position.set(-6,11,7);scene.add(key);
- const rim=new THREE.DirectionalLight(0xc7ef76,.42);rim.position.set(7,5,-8);scene.add(rim);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;stage.appendChild(renderer.domElement);fallback.remove();
+ scene.add(new THREE.HemisphereLight(0xaeb9b2,0x05090b,.78));
+ const key=new THREE.DirectionalLight(0xc5cec7,1.18);key.position.set(-6,11,7);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9eae9f,.16);rim.position.set(7,5,-8);scene.add(rim);
  // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
  const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
- const topMat=mat(0x1b2525,.9,.08),sideMat=mat(0x080e11,.82,.24);
- const coastMaterial=new THREE.LineBasicMaterial({color:0xb4c2b8,transparent:true,opacity:.48});
- const terrainMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:.02,vertexColors:true,side:THREE.DoubleSide,depthWrite:false});
+ const topMat=mat(0x182122,.86,.16),sideMat=mat(0x070c0e,.92,.16);
+ const coastMaterial=new THREE.LineBasicMaterial({color:0x87958e,transparent:true,opacity:.27,depthWrite:false});
+ const terrainMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.82,metalness:.16,vertexColors:true,side:THREE.DoubleSide,depthWrite:false});
  const scaleGeo=poly=>poly.map(project);
  const worldPolys=rawLandPolygons.map(polygon=>polygon.rings.map(scaleGeo));
  function makeLand(rings,rawPolygon){
