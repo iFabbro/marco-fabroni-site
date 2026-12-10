@@ -46,12 +46,12 @@
 <script type="module">
 const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,raf=0,phase="idle",phaseStart=0,ready=false,timers=[];
+let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,timers=[];
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
 const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"FRAGMENTED",activating:"IGNITION",assembling:"ASSEMBLY",locking:"LOCKED",transitioning:"TRANSITION",complete:"COMPLETE"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"SYSTEM INTEGRATED":"ASSEMBLING SYSTEM";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){parts.forEach(p=>p.progress=1);setPhase("locking");later(60,()=>setPhase("transitioning"));later(100,()=>setPhase("complete"));return}later(520,()=>setPhase("assembling"));later(2770,()=>setPhase("locking"));later(3570,()=>setPhase("transitioning"));later(4670,()=>setPhase("complete"))}
-function reset(){timers.forEach(clearTimeout);timers=[];parts.forEach(p=>p.progress=0);setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreLight.intensity=1.1}}
+function reset(){timers.forEach(clearTimeout);timers=[];parts.forEach(p=>p.progress=0);setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=1.1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -100,10 +100,10 @@ function build(){
  // Eight corner locks: compact machined blocks with a lime contact pin.
  for(const c of corners){const g=new T.Group();root.add(g);box(g,.24,.24,.24,materials.satin,0,0,0,.025);box(g,.13,.13,.28,materials.dark,0,0,0,.015);const pin=new T.Mesh(new T.SphereGeometry(.055,12,10),materials.limeMetal);g.add(pin);addAnimated(g,c.clone(),new T.Quaternion(),c.clone().multiplyScalar(1.38),new T.Quaternion().setFromEuler(new T.Euler(.32,-.24,.2)))}
  // Visible suspended nucleus: nested metal cage and a restrained emissive polyhedron.
- const cage=new T.Mesh(new T.IcosahedronGeometry(.42,1),materials.satin);cage.castShadow=true;root.add(cage);
+ cageMesh=new T.Mesh(new T.IcosahedronGeometry(.42,1),materials.satin);cageMesh.castShadow=true;root.add(cageMesh);
  coreMat=new T.MeshStandardMaterial({color:0xa7d66a,metalness:.25,roughness:.2,emissive:0x526f22,emissiveIntensity:.22});
- const core=new T.Mesh(new T.IcosahedronGeometry(.25,1),coreMat);core.castShadow=true;root.add(core);
- const inner=new T.Mesh(new T.OctahedronGeometry(.13,0),new T.MeshBasicMaterial({color:0xe5ffb9}));root.add(inner);
+ coreMesh=new T.Mesh(new T.IcosahedronGeometry(.25,1),coreMat);coreMesh.castShadow=true;root.add(coreMesh);
+ innerMesh=new T.Mesh(new T.OctahedronGeometry(.13,0),new T.MeshBasicMaterial({color:0xe5ffb9}));root.add(innerMesh);
  coreGlow=new T.Mesh(new T.SphereGeometry(.52,24,16),new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.055,depthWrite:false}));root.add(coreGlow);
  const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
  reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 12 EDGES / 8 LOCKS";
@@ -149,6 +149,21 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   });
   const power=phase==="activating"?1.5+elapsed/220:phase==="assembling"?2.4:phase==="locking"||phase==="transitioning"||phase==="complete"?3.4:1;
   coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="assembling"?.18:.3;coreLight.intensity=power*1.35;
+ }
+ // The nucleus is an active mechanism, not a static lamp: it winds up on
+ // activation, drives a measured rotation during assembly, then stabilizes
+ // as the last corner locks seat.
+ const active=phase==="activating"?out(elapsed/520):phase==="assembling"?1:phase==="locking"?.62:phase==="transitioning"?.28:phase==="complete"?.12:0;
+ const pulse=phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="assembling"?1+Math.sin(t*5.2)*.055:phase==="locking"?1+Math.sin(t*3.4)*.025:1;
+ if(phase==="idle"){
+  const idlePulse=1+.018*Math.sin(t*1.7);
+  coreMesh.scale.setScalar(idlePulse);cageMesh.rotation.y=t*.045;innerMesh.rotation.y=-t*.08;
+ }else{
+  coreMesh.rotation.y+=.012*active;coreMesh.rotation.x+=.004*active;
+  cageMesh.rotation.y+=.006*active;cageMesh.rotation.x-=.0025*active;
+  innerMesh.rotation.y-=.022*active;innerMesh.rotation.x+=.009*active;
+  coreMesh.scale.setScalar(pulse);
+  coreGlow.scale.setScalar(1+active*(.16+.04*Math.sin(t*7)));
  }
  renderer.render(scene,camera)}
 async function init(){try{T=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");build();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(animate)});raf=requestAnimationFrame(animate)}catch(e){console.error("Cube assembly WebGL init failed",e);canvas.hidden=true;fallback.style.display="grid";status.textContent="STATIC FALLBACK · WEBGL UNAVAILABLE";ready=true;activate.addEventListener("click",()=>{if(phase!=="idle")return;setPhase("activating");later(100,()=>setPhase("complete"))})}}
