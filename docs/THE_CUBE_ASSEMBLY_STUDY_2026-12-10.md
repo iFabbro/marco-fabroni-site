@@ -85,3 +85,19 @@ The intended read is a deliberate mechanical fit: approach, alignment, engagemen
 - User approval before any integration work.
 
 **No homepage, shared assets, main branch, PR, merge, hosting or deployment changes.**
+
+
+## Animation Study 03 — Core Interaction
+
+The third refinement makes the central nucleus an active part of the assembly choreography rather than a static illuminated object.
+
+- On activation, the core winds up with a short, controlled emissive response and a restrained pulse.
+- During assembly, the inner polyhedron, metal cage and nucleus rotate at distinct low speeds; the glow volume expands slightly as the structural groups approach their final positions.
+- As the corner locks seat, the nucleus progressively reduces its activity and settles into a stable internal light source.
+- The idle state retains only minimal breathing; reset restores the exact neutral transforms and original light levels.
+- Reduced-motion mode suppresses idle drift, rotation and pulsing while preserving the explicit activation and short assembly path.
+- No particles, audio, post-processing, extra geometry or camera shake were added. Existing geometry, materials, component trajectories and transition timing remain unchanged.
+
+The visual intent is causal: the nucleus responds first, drives the assembly, then stabilizes when the structure is mechanically closed. The animation remains deterministic apart from the restrained idle breathing.
+
+**Validation:** JavaScript edits reviewed at source level. Browser rendering, FPS, WebGL failure/context-loss and device testing remain unverified and require the user's visual check on the target devices.
