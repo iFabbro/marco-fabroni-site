@@ -130,3 +130,12 @@ The fifth refinement makes the nucleus' internal rotational motion time-based ra
 - Geometry, materials, component trajectories, camera choreography, activation timings, total sequence duration and reduced-motion behavior are unchanged.
 
 **Validation status:** source-level change only. Browser inspection, console checks, FPS measurements and device testing remain pending user verification on the reference Intel iMac and a mobile device.
+
+
+## Concept update — 11 December 2026
+
+The approved fragmented-to-assembled interaction is retained as a historical geometry and assembly study, but it is no longer the intended visitor entry sequence. The official concept is now **assembled idle → mechanical opening → homepage handoff**.
+
+The next experiment must begin with the existing cube fully assembled and stable. It must reuse the approved six face groups, twelve edge rails, eight corner connectors, graphite/smoked-glass/satin-metal materials, restrained lime nucleus, lighting and camera language. The interaction should unlock and open the structure through deliberate, mechanically plausible pivots and releases; it must not scatter or explode the components. The final homepage handoff remains demonstrative until the user approves the opening study.
+
+Do not overwrite this assembly prototype. Create the opening experiment in a separate path so the approved geometry/material/assembly reference remains reproducible. No production integration, homepage navigation, main-branch change, PR, merge or deployment is authorized by this concept decision.
