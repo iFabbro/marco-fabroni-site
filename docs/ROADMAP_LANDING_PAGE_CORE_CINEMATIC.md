@@ -351,3 +351,27 @@ Nuovo prototipo isolato: lab/the-core-opening/index.html. È derivato dallo stud
 **Limite noto della prima iterazione:** i gruppi vengono traslati e ruotati in modo coordinato, ma le facce non sono ancora vincolate a cerniere fisiche con fulcri dedicati. Questo è intenzionale come primo proof of motion; la credibilità meccanica va giudicata visivamente prima di raffinare gli assi.
 
 Lo studio di assemblaggio originale resta intatto in lab/the-cube-assembly/index.html. Nessuna integrazione in homepage, route pubblica, modifica a main, PR, merge o deploy.
+
+
+## 20. Mechanical Opening Study v2 — fixed hinge pivots — 11 dicembre 2026
+
+La v1 approvata dall'utente è stata conservata su un branch checkpoint immutabile. La v2 è sviluppata su un branch separato e mantiene lo stesso percorso di prototipo, senza modificare il checkpoint.
+
+- [x] Conservare la v1 approvata su `checkpoint/the-core-opening-v1-approved-2026-12-11`.
+- [x] Aprire un branch evolutivo indipendente da `ff0ea9947b92f1572a241735597f60029eaf7d75`.
+- [x] Sostituire la rotazione al centro delle facce con pivot fissi posizionati sui bordi.
+- [x] Aggiungere knuckle e pin di cerniera visibili in metallo satinato.
+- [x] Ridurre la dispersione delle aste: rilascio breve e rotazione limitata.
+- [x] Ritardare lo sgancio dei connettori angolari e ridurne la corsa.
+- [x] Rendere progressiva la crescita dell'emissione del nucleo durante l'apertura.
+- [x] Collegare il push-in della camera alla progressione dell'apertura.
+- [x] Raffinare il gradiente radiale della transizione mantenendo il nucleo come origine visiva.
+- [x] Documentare limiti, requisiti e gate di revisione in `docs/THE_CORE_OPENING_STUDY_V2_2026-12-11.md`.
+- [ ] Revisione visiva utente della v2.
+- [ ] Verifica browser, collisioni, console, reduced-motion, fallback e interazioni.
+- [ ] Misurazioni FPS/caricamento su iMac Intel e mobile.
+- [ ] Eventuale ulteriore iterazione solo dopo feedback.
+
+**Branch v2:** `feature/the-core-mechanical-opening-v2`.  
+**Checkpoint v1:** `checkpoint/the-core-opening-v1-approved-2026-12-11`.  
+**Scope:** nessuna modifica a `main`, homepage, route pubbliche, PR, merge, hosting o deploy. La v2 non è ancora approvata e non è pronta per l'integrazione.
