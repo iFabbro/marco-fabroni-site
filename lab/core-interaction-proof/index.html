@@ -13,11 +13,11 @@ h1{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.06em;line-hei
 .panel{border:1px solid var(--line);background:linear-gradient(145deg,#17201fdd,#101617dd);min-height:570px;position:relative;overflow:hidden}.panel-head{position:absolute;z-index:3;left:22px;right:22px;top:18px;display:flex;justify-content:space-between;pointer-events:none;color:#829087;font:9px var(--mono);letter-spacing:.13em}
 .viewport{height:570px;display:grid;place-items:center;position:relative}.viewport:before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#9ebd6720,transparent 68%);filter:blur(16px)}
 .scene{width:min(100%,760px);height:100%;position:absolute;inset:0;margin:auto;overflow:visible}.scene svg{width:100%;height:100%;overflow:visible}.three-host{position:absolute;inset:0}.three-host canvas{width:100%;height:100%;display:block}
-.core-hit{position:absolute;z-index:4;left:50%;top:54%;width:112px;height:112px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}.core-hit:before{content:"";position:absolute;inset:26px;border-radius:50%;background:#c7ef7610;box-shadow:0 0 0 1px #c7ef7640;transition:.25s}.core-hit:hover:before{inset:20px;background:#c7ef7620;box-shadow:0 0 28px #c7ef7640,0 0 0 1px var(--lime)}.core-hit:focus-visible:before{box-shadow:0 0 0 2px var(--lime),0 0 26px #c7ef7655}.instruction{position:absolute;z-index:4;left:50%;top:calc(54% + 78px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.14em;color:#c7ef76;text-align:center;white-space:nowrap;pointer-events:none}
+.core-hit{position:absolute;z-index:4;left:50%;top:57%;width:112px;height:112px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}.core-hit:before{content:"";position:absolute;inset:26px;border-radius:50%;background:#c7ef7610;box-shadow:0 0 0 1px #c7ef7640;transition:.25s}.core-hit:hover:before{inset:20px;background:#c7ef7620;box-shadow:0 0 28px #c7ef7640,0 0 0 1px var(--lime)}.core-hit:focus-visible:before{box-shadow:0 0 0 2px var(--lime),0 0 26px #c7ef7655}.instruction{position:absolute;z-index:4;left:50%;top:calc(57% + 78px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.14em;color:#c7ef76;text-align:center;white-space:nowrap;pointer-events:none}
 .status{position:absolute;z-index:4;bottom:20px;left:22px;font:9px var(--mono);letter-spacing:.12em;color:#9aa69e}.status strong{color:var(--lime);font-weight:500}
-.transition{position:absolute;z-index:6;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 54%,#efffd1 0%,#c7ef76 9%,#a8c96c 22%,#26372b 48%,#101416 74%);clip-path:circle(0% at 50% 54%)}
+.transition{position:absolute;z-index:6;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 57%,#efffd1 0%,#c7ef76 9%,#a8c96c 22%,#26372b 48%,#101416 74%);clip-path:circle(0% at 50% 57%)}
 [data-state=transitioning] .transition{animation:wipe 1.05s cubic-bezier(.2,.72,.2,1) forwards}
-@keyframes wipe{0%{opacity:1;clip-path:circle(0% at 50% 54%)}75%{opacity:1}100%{opacity:1;clip-path:circle(150% at 50% 54%)}}
+@keyframes wipe{0%{opacity:1;clip-path:circle(0% at 50% 57%)}75%{opacity:1}100%{opacity:1;clip-path:circle(150% at 50% 57%)}}
 [data-state=idle] .core-pulse{animation:pulse 2.8s ease-in-out infinite;transform-origin:center}
 @keyframes pulse{0%,100%{opacity:.68}50%{opacity:1}}
 [data-state=activating] .core-glow{animation:ignite .55s ease-out both}
@@ -32,7 +32,7 @@ h1{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.06em;line-hei
 [data-state=assembled] .svg-rear,[data-state=assembled] .svg-mid,[data-state=assembled] .svg-frame{transform:translateY(0)}
 .details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metric{border-top:1px solid var(--line);padding:12px 0}.metric b{display:block;font:10px var(--mono);color:var(--lime);margin-bottom:6px}.metric span{font-size:12px;color:#aab4ad;line-height:1.5}
 .note{font-size:11px;color:#78857d;line-height:1.6;margin-top:18px}.error{color:#ffb4a9}
-@media(max-width:680px){.shell{padding:18px 16px}.panel{min-height:480px}.viewport{height:480px}.panel-head{left:12px;right:12px;font-size:8px}.core-hit{width:132px;height:132px}.instruction{top:calc(54% + 84px)}.details{grid-template-columns:1fr}.status{left:12px;bottom:12px}}
+@media(max-width:680px){.shell{padding:18px 16px}.panel{min-height:480px}.viewport{height:480px}.panel-head{left:12px;right:12px;font-size:8px}.core-hit{width:132px;height:132px}.instruction{top:calc(57% + 84px)}.details{grid-template-columns:1fr}.status{left:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -134,7 +134,7 @@ async function initThree(){
  try{
   const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");
   const host=$("#three-scene"),scene=new THREE.Scene();scene.background=null;
-  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,6.3,10.8);camera.lookAt(0,1.1,0);
+  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,6.3,10.8);camera.lookAt(0,1.65,0);
   const renderer3=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
   renderer3.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer3.setSize(host.clientWidth,host.clientHeight);renderer3.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer3.domElement);
   scene.add(new THREE.AmbientLight(0xc8d7ce,1.25));
