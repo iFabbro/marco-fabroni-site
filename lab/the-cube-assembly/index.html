@@ -54,7 +54,7 @@ function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");
 function reset(){timers.forEach(clearTimeout);timers=[];parts.forEach(p=>p.progress=0);setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreLight.intensity=1.1}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
-function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const g=new T.BoxGeometry(w,h,d);const m=new T.Mesh(g,material);m.position.set(x,y,z);parent.add(m);if(bevel){const e=new T.LineSegments(new T.EdgesGeometry(g,35),new T.LineBasicMaterial({color:0x9ba99f,transparent:true,opacity:.22}));e.position.copy(m.position);parent.add(e)}return m}
+function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);parent.add(m);return m}
 function addAnimated(group,finalPos,finalQuat,offset,rot){group.position.copy(finalPos).add(offset);group.quaternion.copy(finalQuat).multiply(rot);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),offset:offset.clone(),rot:rot.clone(),progress:0})}
 function makeFace(normal,index,materials){
  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
