@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101416">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://marcofabroni.com/carriera-pallavolistica/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:type" content="website"><meta property="og:title" content="Marco Fabroni — Carriera pallavolistica"><meta property="og:description" content="La carriera pallavolistica di Marco Fabroni raccontata attraverso una mappa interattiva dell’Italia e il percorso tra le città."><meta property="og:url" content="https://marcofabroni.com/carriera-pallavolistica/">
+<title>Marco Fabroni — Carriera pallavolistica</title>
+<meta name="description" content="La carriera pallavolistica di Marco Fabroni raccontata attraverso una mappa tridimensionale dell’Italia e il percorso tra le città.">
+<style>
+:root{color-scheme:dark;--bg:#101416;--panel:#171d1f;--panel2:#1d2526;--text:#eef1eb;--muted:#a0aaa4;--dim:#8f9b94;--accent:#c7ef76;--acid:var(--accent);--line:rgba(230,239,229,.13);--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans)}body{overflow-x:hidden}.shell{width:min(1280px,calc(100% - 64px));margin:auto}.top{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand,.meta,.eyebrow,.stage-label,.legend,.note small.brand{font-size:11px} .brand{text-decoration:none;color:var(--text);font-weight:700;letter-spacing:.04em}.brand span{color:var(--acid)}.meta{font-size:9px;color:var(--dim)}.top-actions{display:flex;align-items:center;gap:22px}.back-link{font:9px var(--mono);letter-spacing:.08em;color:var(--acid);text-decoration:none}.back-link:hover{text-decoration:underline}main{padding:52px 0 42px}.eyebrow{font-size:10px;color:var(--acid)}.career-hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,3.2vw,44px);align-items:center;margin-top:30px}.career-copy{min-width:0;padding:24px 0}.heading{display:block;margin-top:16px}.heading h1{font-size:clamp(34px,4.1vw,56px);font-weight:500;letter-spacing:-.06em;line-height:1.04;margin:0}.heading p{max-width:650px;color:var(--muted);font-size:14px;line-height:1.9;margin:20px 0 0}.career-intro{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.career-intro span{font:9px var(--mono);letter-spacing:.12em;color:var(--acid)}.career-intro p{max-width:680px;margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.9}.skill-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.skill-proof span{border:1px solid var(--line);padding:7px 9px;color:var(--muted);font:9px var(--mono);letter-spacing:.05em}.career-visual{min-width:0}.stage{position:relative;margin-top:0;height:min(66vh,680px);min-height:500px;border:1px solid rgba(230,239,229,.16);background:radial-gradient(ellipse at 50% 42%,rgba(180,196,184,.07),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.025),transparent 58%),linear-gradient(180deg,#202829 0%,#151c1e 58%,#111719 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.025),inset 0 -45px 90px rgba(0,0,0,.18);overflow:hidden}.stage:before{content:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.career-info{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"index index" "main meta";column-gap:24px;row-gap:14px;align-items:end;margin-top:16px;padding:17px 20px;border:1px solid var(--line);background:var(--panel)}.career-info-index{grid-area:index;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.career-info-index span,.career-info-meta span{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.career-info-index span:first-child{color:var(--acid)}.career-info-main{grid-area:main;min-width:0}.career-info-main h2{margin:0;font-size:clamp(14px,1.35vw,18px);font-weight:500;letter-spacing:-.025em;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.career-info-main p{margin:7px 0 0;color:var(--muted);font:10px var(--mono);letter-spacing:.06em}.career-info-meta{grid-area:meta;display:flex;flex-direction:column;align-items:flex-end;gap:7px;min-width:0;text-align:right}.career-info-meta span{display:block;max-width:100%;overflow-wrap:anywhere;color:var(--muted);font:10px var(--sans);letter-spacing:0;text-transform:none}.career-info-meta span::before{content:"CATEGORIA · ";font:8px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}.controls{display:flex;gap:8px;margin-left:auto}.controls button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 13px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.controls button:hover,.controls button:focus-visible{border-color:var(--acid);color:var(--acid);outline:none}@media(max-width:760px){.top-actions{gap:10px}.top-actions .meta{display:none}.back-link{font-size:8px}.shell{width:calc(100% - 36px)}.top{height:66px}.meta{font-size:8px}.career-hero{grid-template-columns:1fr;gap:18px;margin-top:18px}.career-copy{padding:8px 0 0}.heading{display:block}.heading h1{font-size:clamp(36px,9vw,52px)}.heading p{margin-top:16px}.career-intro{margin-top:22px;padding-top:16px}.career-intro p{max-width:unset}.skill-proof{margin-top:18px}.stage{height:66vh;min-height:480px;margin-top:0}.stage-label{font-size:8px}.tl,.bl{left:13px}.tr,.br{right:13px}.career-info{grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:13px;padding:15px}.career-info-index{grid-column:1/-1}.career-info-meta{align-items:flex-end;text-align:right}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><a class="brand" href="/">MF <span>/</span> MARCO FABRONI</a><div class="top-actions"><div class="meta">CARRIERA PALLAVOLISTICA · ITALIA</div><a class="back-link" href="/">TORNA AL SITO ↗</a></div></header>
+<main>
+<section class="career-hero" aria-label="Introduzione e visualizzazione della carriera">
+<div class="career-copy">
+<div class="eyebrow">PALLEGGIATORE · CARRIERA PALLAVOLISTICA</div>
+<div class="heading"><h1>Una carriera.<br><span style="color:var(--acid)">Città dopo città.</span></h1><p>Ho cominciato da ragazzo, con la pallavolo che piano piano è diventata il mio lavoro. Da palleggiatore ho cambiato tante squadre, città e spogliatoi: da Macerata alle tappe che sono venute dopo, ogni stagione ha aggiunto qualcosa al mio percorso. Ci sono state promozioni, ritorni nella stessa città e nuove partenze. Questa è la storia di quegli anni, vista attraverso i luoghi in cui li ho vissuti.</p></div>
+<div class="career-intro"><span>DALLA STORIA A UN’ESPERIENZA DA ESPLORARE</span><p>Ventuno tappe e ventotto stagioni diventano una mappa interattiva che racconta il mio percorso, dalla Lube Macerata fino all’Aurispa Alessano. Non è soltanto una sequenza di luoghi: coordinate, collegamenti, movimenti e animazioni trasformano la cronologia sportiva in un’esperienza visiva da seguire e scoprire. Ogni elemento è pensato per accompagnare il viaggio tra squadre, città e stagioni, rispettando anche i ritorni e i cambiamenti che hanno segnato quegli anni. Per le categorie su cui le fonti non concordano, ho mantenuto la necessaria distinzione tra dati verificati e informazioni ancora da approfondire.</p></div>
+<div class="skill-proof" aria-label="Tecnologie e competenze dimostrate"><span>THREE.JS</span><span>WEBGL</span><span>JAVASCRIPT</span><span>DATA-DRIVEN VISUALIZATION</span></div>
+</div>
+<div class="career-visual">
+<section class="stage" id="stage" aria-label="Cartina tecnica dell'Italia con superficie uniforme e flusso luminoso animato">
+
+</section>
+<section class="career-info" aria-label="Tappa corrente del percorso">
+ <div class="career-info-index"><span id="stop-count">TAPPA 01 / 21</span><span>IN EVIDENZA</span></div>
+ <div class="career-info-main"><h2 id="stop-club">Lube Macerata</h2><p id="stop-season">1997–98 · 1998–99</p></div>
+ <div class="career-info-meta"><span id="stop-level">Categoria da verificare</span></div>
+</section>
+</div>
+</section>
+</main></div>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js";
+
+const stage=document.querySelector("#stage");
+
+const project=([lon,lat])=>[(lon-12.65)*Math.cos(42.3*Math.PI/180)*.72,(lat-42.25)*.72];
+
+const TILE_ZOOM=9;
+const TERRAIN_URL="https://s3.amazonaws.com/elevation-tiles-prod/terrarium";
+const GRID_STEP=.02,HEIGHT_SCALE=.00002,BASE_Y=.304;
+const pointInRing=(lon,lat,ring)=>{let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if(((a[1]>lat)!==(b[1]>lat))&&(lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0]))inside=!inside;}return inside;};
+const pointInPolygon=(lon,lat,rings)=>pointInRing(lon,lat,rings[0])&&!rings.slice(1).some(r=>pointInRing(lon,lat,r));
+const lonToTile=(lon,z)=>Math.floor((lon+180)/360*2**z);
+const latToTile=(lat,z)=>{const r=lat*Math.PI/180;return Math.floor((1-Math.asinh(Math.tan(r))/Math.PI)/2*2**z);};
+const tileBounds=(x,y,z)=>{const n=2**z;const lon1=x/n*360-180,lon2=(x+1)/n*360-180;const lat1=Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;const lat2=Math.atan(Math.sinh(Math.PI*(1-2*(y+1)/n)))*180/Math.PI;return {west:lon1,east:lon2,north:lat1,south:lat2};};
+function polygonsFromGeoJSON(collection){
+ const out=[];
+ for(const feature of collection.features||[]){
+  const g=feature.geometry;if(!g)continue;
+  const polygons=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];
+  for(const rings of polygons){if(rings?.[0]?.length>=4)out.push({rings,source:feature.properties?.source||"Natural Earth"});}
+ }
+ return out;
+}
+function tilesForPolygons(polygons){
+ const keys=new Set(),z=TILE_ZOOM;
+ for(const polygon of polygons){
+  const outer=polygon.rings[0];
+  const lons=outer.map(p=>p[0]),lats=outer.map(p=>p[1]);
+  if((Math.max(...lons)-Math.min(...lons))*(Math.max(...lats)-Math.min(...lats))<.035)continue;
+  const minX=lonToTile(Math.min(...lons),z),maxX=lonToTile(Math.max(...lons),z);
+  const minY=latToTile(Math.max(...lats),z),maxY=latToTile(Math.min(...lats),z);
+  for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+   const b=tileBounds(x,y,z),cx=(b.west+b.east)/2,cy=(b.north+b.south)/2;
+   const centreInside=pointInPolygon(cx,cy,polygon.rings);
+   const cornerInside=[[b.west,b.south],[b.west,b.north],[b.east,b.south],[b.east,b.north]].some(p=>pointInPolygon(p[0],p[1],polygon.rings));
+   const vertexInside=outer.some(p=>p[0]>=b.west&&p[0]<=b.east&&p[1]>=b.south&&p[1]<=b.north);
+   if(centreInside||cornerInside||vertexInside)keys.add(x+"/"+y);
+  }
+ }
+ return [...keys];
+}
+
+async function loadTerrainTiles(keys){
+ const cache=new Map();let cursor=0,loaded=0;
+ const workers=Array.from({length:6},async()=>{
+  while(cursor<keys.length){
+   const key=keys[cursor++],[x,y]=key.split("/").map(Number);
+   try{
+    const response=await fetch(`${TERRAIN_URL}/${TILE_ZOOM}/${x}/${y}.png`,{mode:"cors",cache:"force-cache"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const bitmap=await createImageBitmap(await response.blob());
+    const canvas=document.createElement("canvas");canvas.width=256;canvas.height=256;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(bitmap,0,0);bitmap.close();
+    cache.set(key,ctx.getImageData(0,0,256,256).data);
+   }catch(error){console.warn("DEM tile unavailable",key,error);}
+   loaded++;status.textContent=`DEM ${loaded}/${keys.length} TILE`;
+  }
+ });
+ await Promise.all(workers);
+ return cache;
+}
+
+function elevationAt(lon,lat,cache){
+ const n=2**TILE_ZOOM;
+ const xf=(lon+180)/360*n;
+ const latRad=lat*Math.PI/180;
+ const yf=(1-Math.asinh(Math.tan(latRad))/Math.PI)/2*n;
+ const tx=Math.floor(xf),ty=Math.floor(yf);
+ const data=cache.get(tx+"/"+ty);if(!data)return null;
+ const px=Math.max(0,Math.min(255.999,(xf-tx)*256));
+ const py=Math.max(0,Math.min(255.999,(yf-ty)*256));
+ const x0=Math.floor(px),y0=Math.floor(py),x1=Math.min(255,x0+1),y1=Math.min(255,y0+1);
+ const fx=px-x0,fy=py-y0;
+ const read=(x,y)=>{const i=(y*256+x)*4;return data[i]*256+data[i+1]+data[i+2]/256-32768;};
+ const a=read(x0,y0)*(1-fx)+read(x1,y0)*fx;
+ const b=read(x0,y1)*(1-fx)+read(x1,y1)*fx;
+ return a*(1-fy)+b*fy;
+}
+// Uniform planar graphite-sage surface; the luminous route is the primary visual focus.
+function ringIntervals(latitude,ring){
+ const crossings=[];
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const a=ring[j],b=ring[i];
+  if((a[1]>latitude)!==(b[1]>latitude))crossings.push(a[0]+(latitude-a[1])*(b[0]-a[0])/(b[1]-a[1]));
+ }
+ crossings.sort((a,b)=>a-b);
+ const intervals=[];
+ for(let i=0;i+1<crossings.length;i+=2)intervals.push([crossings[i],crossings[i+1]]);
+ return intervals;
+}
+function intervalContains(longitude,intervals){
+ for(const [west,east] of intervals)if(longitude>=west&&longitude<=east)return true;
+ return false;
+}
+function makeTerrainMesh(polygon,map,terrainMaterial){
+ const outer=polygon.rings[0],lons=outer.map(p=>p[0]),lats=outer.map(p=>p[1]);
+ const minLon=Math.min(...lons),maxLon=Math.max(...lons),minLat=Math.min(...lats),maxLat=Math.max(...lats);
+ if((maxLon-minLon)*(maxLat-minLat)<.035)return 0;
+ const positions=[],indices=[];let cells=0;
+ const cols=Math.ceil((maxLon-minLon)/GRID_STEP),rows=Math.ceil((maxLat-minLat)/GRID_STEP);
+ for(let row=0;row<rows;row++){
+  const lat0=minLat+row*GRID_STEP,lat1=Math.min(maxLat,lat0+GRID_STEP),latMid=(lat0+lat1)/2;
+  const outerIntervals=ringIntervals(latMid,outer);
+  if(!outerIntervals.length)continue;
+  const holeIntervals=polygon.rings.slice(1).map(r=>ringIntervals(latMid,r));
+  for(let col=0;col<cols;col++){
+   const lon0=minLon+col*GRID_STEP,lon1=Math.min(maxLon,lon0+GRID_STEP),lonMid=(lon0+lon1)/2;
+   if(!intervalContains(lonMid,outerIntervals)||holeIntervals.some(intervals=>intervalContains(lonMid,intervals)))continue;
+   const samples=[[lon0,lat0],[lon1,lat0],[lon1,lat1],[lon0,lat1]];
+   const start=positions.length/3;
+   for(let i=0;i<4;i++){
+    const [x,z]=project([samples[i][0],samples[i][1]]);
+    positions.push(x,BASE_Y,z);
+   }
+   indices.push(start,start+2,start+1,start,start+3,start+2);cells++;
+  }
+ }
+ if(!cells)return 0;
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+ geometry.setIndex(indices);geometry.computeVertexNormals();
+ const mesh=new THREE.Mesh(geometry,terrainMaterial);mesh.frustumCulled=true;map.add(mesh);
+ return cells;
+}
+
+const mat=(color,roughness=.8,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+try{
+ const [italyResponse,routeResponse]=await Promise.all([
+  fetch(new URL("./italy-natural-earth-10m.json",import.meta.url)),
+  fetch(new URL("./career-route.json",import.meta.url))
+ ]);
+ if(!italyResponse.ok)throw new Error("Italy geometry asset unavailable");
+ if(!routeResponse.ok)throw new Error("Career route data unavailable");
+ const LAND=await italyResponse.json();
+ const ROUTE=await routeResponse.json();
+ const rawLandPolygons=polygonsFromGeoJSON(LAND);
+ if(!rawLandPolygons.length)throw new Error("Italy geometry contains no valid polygons");
+ // The map is intentionally planar: no elevation tiles or mountain relief are loaded.
+ // No DEM data is requested or used by this renderer.
+ if(!Array.isArray(ROUTE.cities)||ROUTE.cities.length<4||ROUTE.cities.some(city=>!Array.isArray(city.coordinates)||city.coordinates.length!==2||!city.coordinates.every(Number.isFinite)))throw new Error("Career route data is invalid");
+ const scene=new THREE.Scene();
+ // The camera is on the map's south side (+Y), with geographic north kept vertical on screen (+Z).
+ // No Z/yaw rotation or lateral camera offset: this is a centered frontal view.
+ const camera=new THREE.OrthographicCamera(-4.5,4.5,4.5,-4.5,.1,100);
+ camera.up.set(0,0,1);
+ camera.position.set(0,15,0);
+ camera.lookAt(0,0,0);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;stage.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xdce6d5,0x655344,.78));
+ const key=new THREE.DirectionalLight(0xc5cec7,1.18);key.position.set(-6,11,7);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9eae9f,.16);rim.position.set(7,5,-8);scene.add(rim);
+ // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
+ const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
+ const map=new THREE.Group();geography.add(map);
+ const topMat=mat(0x303a38,.76,.18),sideMat=mat(0x151d1f,.84,.12);
+ const coastMaterial=new THREE.LineBasicMaterial({color:0x91a19a,transparent:true,opacity:.30,depthWrite:false});
+ const terrainMaterial=new THREE.MeshStandardMaterial({color:0x77847e,roughness:.74,metalness:.20,side:THREE.DoubleSide,depthWrite:true});
+ terrainMaterial.onBeforeCompile=shader=>{
+  shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <begin_vertex>","#include <begin_vertex>\nvFabTerrainPosition=position;");
+  shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <color_fragment>",[
+   "#include <color_fragment>",
+   "vec2 fabGrid=abs(fract(vFabTerrainPosition.xz*150.0)-0.5);",
+   "float fabGridLine=1.0-smoothstep(0.492,0.5,min(fabGrid.x,fabGrid.y));",
+   "float fabGrain=sin(vFabTerrainPosition.x*410.0+sin(vFabTerrainPosition.z*270.0))*0.5+0.5;",
+   "diffuseColor.rgb*=1.0-fabGridLine*0.009-fabGrain*0.006;"
+  ].join("\n"));
+ };
+ terrainMaterial.customProgramCacheKey=()=>"fab-flat-graphite-satin-v1";
+ const scaleGeo=poly=>poly.map(project);
+ const worldPolys=rawLandPolygons.map(polygon=>polygon.rings.map(scaleGeo));
+ function makeLand(rings,rawPolygon){
+  const outer=rings[0],holes=rings.slice(1);
+  const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
+  for(const hole of holes){const path=new THREE.Path();path.moveTo(hole[0][0],-hole[0][1]);for(let i=1;i<hole.length;i++)path.lineTo(hole[i][0],-hole[i][1]);path.closePath();shape.holes.push(path);}
+  // Graphite base silhouette with a restrained, precise extrusion.
+  const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.012}),[topMat,sideMat]);
+  base.rotation.x=-Math.PI/2;base.position.y=.143;map.add(base);
+  makeTerrainMesh(rawPolygon,map,terrainMaterial);
+  const outer2=outer.map(([x,z])=>new THREE.Vector2(x,-z));
+  const coastGeometry=new THREE.BufferGeometry().setFromPoints(outer2.map(point=>new THREE.Vector3(point.x,point.y,0)));
+  const coast=new THREE.LineLoop(coastGeometry,coastMaterial);
+  coast.rotation.x=-Math.PI/2;coast.position.y=.316;map.add(coast);
+ }
+ worldPolys.forEach((rings,index)=>makeLand(rings,rawLandPolygons[index]));
+ 
+ // Route coordinates and sequence live in a separate data file; the city label appears only on arrival.
+ const routePoints=ROUTE.cities.map(city=>{const [x,z]=project(city.coordinates);return new THREE.Vector3(x,.35,z);});
+ const route=new THREE.CatmullRomCurve3(routePoints,true,"catmullrom",.32);
+ // Resolve each stop at its exact Catmull-Rom control-point parameter, then
+ // convert that parameter to the same arc-length domain used by TubeGeometry.
+ // Every route segment receives an equal number of lookup subdivisions, so
+ // repeated cities remain distinct chronological stops rather than nearest-point matches.
+ const stopCount=ROUTE.route_stops.length;
+ if(stopCount!==routePoints.length||stopCount===0)throw new Error("Career stop sequence is not aligned with renderer vertices");
+ const subdivisionsPerStop=1200;
+ route.arcLengthDivisions=routePoints.length*subdivisionsPerStop;
+ const routeLengths=route.getLengths();
+ const totalRouteLength=routeLengths[routeLengths.length-1];
+ if(!Number.isFinite(totalRouteLength)||totalRouteLength<=0)throw new Error("Career route has an invalid arc length");
+ const routeProgress=routePoints.map((point,index)=>{
+  const sampleIndex=index*subdivisionsPerStop;
+  const progress=routeLengths[sampleIndex]/totalRouteLength;
+  if(!Number.isFinite(progress))throw new Error("Career stop has an invalid route progress");
+  return progress;
+ });
+ if(routeProgress.some((progress,index)=>index>0&&progress<=routeProgress[index-1]))throw new Error("Career stop progress is not strictly increasing");
+ const clubById=new Map(ROUTE.clubs.map(club=>[club.id,club]));
+ const seasonById=new Map(ROUTE.seasons.map(season=>[season.id,season]));
+ const locationById=new Map(ROUTE.locations.map(location=>[location.id,location]));
+ // Fail closed if the normalized career records and renderer vertices drift apart.
+ for(let index=0;index<stopCount;index++){
+  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id),vertex=ROUTE.cities[index];
+  if(stop.order!==index+1||!club||!location||!vertex)throw new Error("Career stop "+(index+1)+" has an unresolved ordered reference");
+  if(location.coordinates.length!==vertex.coordinates.length||location.coordinates.some((value,axis)=>value!==vertex.coordinates[axis]))throw new Error("Career stop "+(index+1)+" does not match its renderer coordinate");
+  if(!Array.isArray(stop.season_ids)||stop.season_ids.length===0||stop.season_ids.some(id=>!seasonById.has(id)))throw new Error("Career stop "+(index+1)+" has an unresolved season reference");
+ }
+ const stopUi={count:document.querySelector("#stop-count"),club:document.querySelector("#stop-club"),season:document.querySelector("#stop-season"),level:document.querySelector("#stop-level")};
+ let displayedStop=-1,arrivalPulse=0,arrivalBrake=0;
+ const promotionSeasonIds=new Set(["2002-2003","2004-2005","2015-2016","2017-2018","2022-2023"]);
+ function updateCareerInfo(phase){
+  let index=0;
+  for(let i=1;i<routeProgress.length;i++){if(phase>=routeProgress[i])index=i;else break;}
+  if(index===displayedStop)return;
+  if(displayedStop>=0){
+   arrivalPulse=1;arrivalBrake=.20;cityPulse=1;
+   const [x,z]=project(ROUTE.cities[index].coordinates);
+   cityPulseMesh.position.set(x,.335,z);cityPulseMesh.visible=true;
+   const arrivalStop=ROUTE.route_stops[index];
+   setCityArrivalLabel(locationById.get(arrivalStop.city_id)?.name||"",x,z,arrivalStop.season_ids.some(id=>promotionSeasonIds.has(id)));
+  }
+  displayedStop=index;
+  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id);
+  const seasons=stop.season_ids.map(id=>seasonById.get(id)).filter(Boolean);
+  const labels=seasons.map(season=>season.label);
+  const uncertain=seasons.some(season=>season.status==="category_discrepancy");
+  const levels=[...new Set(seasons.map(season=>season.level?.replace(/;?\s*promozione\s+in\s+(?:A[123]|Superlega)/gi,"").trim()).filter(Boolean))];
+  const rawLevelLabel=uncertain?"Categoria da verificare":levels.length?levels.join(" · "):"Categoria non disponibile";
+  const levelLabel=stop.season_ids.some(id=>promotionSeasonIds.has(id))?(rawLevelLabel+" 🥇").trim():rawLevelLabel;
+  stopUi.count.textContent="TAPPA "+String(index+1).padStart(2,"0")+" / "+String(stopCount).padStart(2,"0");
+  stopUi.club.textContent=club?.name||"Società non disponibile";
+  stopUi.season.textContent=labels.length?labels.join(" · "):"Stagione non disponibile";
+  stopUi.level.textContent=levelLabel;
+ }
+ // A single fine filament carries a soft, directional wake and a compact luminous head.
+ // The light packet travels along the route; no extra tubes, markers or particles are added.
+ const beamGeo=new THREE.TubeGeometry(route,1200,.012,8,true);
+ const beamMaterial=new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{uTime:{value:0},uOpacity:{value:.72},uArrival:{value:0}},
+  vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'uniform float uTime;uniform float uOpacity;uniform float uArrival;varying vec2 vUv; void main(){float phase=fract(uTime);float behind=mod(phase-vUv.x+1.0,1.0);if(behind>0.22)discard;float head=exp(-(behind*behind)/0.00055);float wake=exp(-behind*20.0);float arrival=clamp(uArrival,0.0,1.0);float body=(wake*0.22+head*1.05)*(1.0+arrival*0.65);vec3 acid=vec3(.66,.91,.34);vec3 hot=vec3(.91,1.0,.72);vec3 light=mix(acid,hot,clamp(head*(.82+arrival*.28),0.0,1.0));float alpha=clamp(wake*.26+head*(.72+arrival*.18),0.0,1.0)*uOpacity;gl_FragColor=vec4(light*body,alpha);}'
+ });
+ const beam=new THREE.Mesh(beamGeo,beamMaterial);geography.add(beam);
+ // One reusable surface ring marks the city reached by the moving light.
+ // It is repositioned for every chronological stop, including return visits.
+ let cityPulse=0,cityLabelTime=0;
+ const cityPulseGeometry=new THREE.RingGeometry(.82,1,48);
+ const cityPulseMaterial=new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+ const cityPulseMesh=new THREE.Mesh(cityPulseGeometry,cityPulseMaterial);
+ cityPulseMesh.rotation.x=-Math.PI/2;cityPulseMesh.position.y=.335;cityPulseMesh.visible=false;
+ geography.add(cityPulseMesh);
+ // A single camera-facing label reuses the flow's acid-lime light language.
+ // Bold outlined lettering stays readable over the map; the label outlasts the short arrival ring.
+ const cityLabelCanvas=document.createElement("canvas");cityLabelCanvas.width=768;cityLabelCanvas.height=160;
+ const cityLabelContext=cityLabelCanvas.getContext("2d");
+ const cityLabelTexture=new THREE.CanvasTexture(cityLabelCanvas);cityLabelTexture.colorSpace=THREE.SRGBColorSpace;
+ const cityLabelMaterial=new THREE.SpriteMaterial({map:cityLabelTexture,transparent:true,opacity:0,depthTest:false,depthWrite:false});
+ const cityLabelSprite=new THREE.Sprite(cityLabelMaterial);cityLabelSprite.scale.set(2.85,.59,1);cityLabelSprite.visible=false;geography.add(cityLabelSprite);
+ function setCityArrivalLabel(name,x,z,isPromotion=false){
+  const label=name+(isPromotion?" 🥇":"");
+  cityLabelContext.clearRect(0,0,cityLabelCanvas.width,cityLabelCanvas.height);
+  cityLabelContext.save();cityLabelContext.font="800 60px Manrope, Arial, sans-serif";cityLabelContext.textAlign="center";cityLabelContext.textBaseline="middle";cityLabelContext.lineJoin="round";
+  cityLabelContext.shadowColor="rgba(199,239,118,.48)";cityLabelContext.shadowBlur=5;cityLabelContext.strokeStyle="rgba(8,13,10,.98)";cityLabelContext.lineWidth=8;cityLabelContext.strokeText(label,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.fillStyle="#d8ff91";
+  cityLabelContext.fillText(label,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.restore();
+  cityLabelTexture.needsUpdate=true;cityLabelSprite.position.set(x,.49,z);cityLabelMaterial.opacity=1;cityLabelSprite.visible=Boolean(name);cityLabelTime=1.8;
+ }
+
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const clock=new THREE.Clock();let elapsed=0;
+ const resizeLightScene=()=>{const r=stage.getBoundingClientRect();const aspect=r.width/r.height;const viewHeight=Math.max(8.6,6.9/aspect);camera.left=-viewHeight*aspect/2;camera.right=viewHeight*aspect/2;camera.top=viewHeight/2;camera.bottom=-viewHeight/2;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);};
+ const renderLightScene=()=>{updateCareerInfo(elapsed);beamMaterial.uniforms.uTime.value=elapsed;beamMaterial.uniforms.uArrival.value=arrivalPulse;renderer.render(scene,camera);};
+ const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
+ if(reduced){elapsed=0;renderLightScene();}
+ else{const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.78);cityLabelTime=Math.max(0,cityLabelTime-dt);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.34);cityPulseMaterial.opacity=cityPulse*.88;cityLabelMaterial.opacity=cityLabelTime>.45?1:cityLabelTime/.45;if(cityPulse<=0)cityPulseMesh.visible=false;if(cityLabelTime<=0)cityLabelSprite.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
+ window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
+}catch(error){console.error("Career map renderer unavailable:",error);stage.dataset.rendererError="true";}
+</script></body></html>
