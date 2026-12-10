@@ -247,3 +247,18 @@ Nuova prova isolata: `lab/the-cube-assembly/index.html`.
 **Limiti attuali:** studio di geometria, non landing pronta. Three.js 0.169.0 è caricato da jsDelivr; serve rete. Il fallback è una rappresentazione CSS semplificata. La transizione è dimostrativa e non naviga ancora alla homepage. Le traiettorie sono deterministicamente interpolate, ma devono essere valutate visivamente e regolate dopo il test reale.
 
 **Scope:** i prototipi precedenti, homepage, route pubbliche, asset condivisi, `main`, hosting e produzione restano invariati. Nessuna PR, merge o deploy autorizzato.
+
+
+## 15. Animation Study 03 — Core Interaction — 10 December 2026
+
+- [x] Central nucleus now responds as the initiating mechanism, not a static lamp.
+- [x] Core emission and scale pulse build during ignition.
+- [x] Inner polyhedron, metal cage and core rotate with restrained, differentiated motion during assembly.
+- [x] Core activity settles as the corner locks complete the structure.
+- [x] Idle state remains restrained; reset restores neutral transforms and lighting.
+- [x] Reduced-motion mode suppresses idle and activation motion while retaining the short interaction path.
+- [x] No new geometry, particles, audio, post-processing or camera shake.
+- [ ] User visual review, especially whether the core feels causally connected to the assembly rather than decorative.
+- [ ] Browser, Intel iMac and mobile performance/compatibility validation.
+
+The approved geometry, materials, component paths and existing transition timing are unchanged. The study remains isolated in lab/the-cube-assembly/index.html; no homepage integration, PR, merge or deployment has been performed.
