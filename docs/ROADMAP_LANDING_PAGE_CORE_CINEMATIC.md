@@ -29,7 +29,7 @@ Storyboard:
 1. PRESENCE / IDEA: struttura incompleta, livelli separati.
 2. ORDER / STRUCTURE: livelli in allineamento; connessioni rese visibili.
 3. INTEGRATION / SYSTEM: core attivo e assemblaggio stabile.
-4. ENTRY: accesso diretto al sito sempre disponibile; nessun redirect automatico obbligatorio.
+4. ENTRY: il visitatore attiva il nucleo; la transizione conduce alla homepage. Nessun redirect prima dell'attivazione.
 
 Copy provvisorio: “Le idee diventano sistemi.” / “AI-Assisted Software Development & Applied AI” / “Design · Engineering · AI”. La versione inglese manterrà la stessa gerarchia e lo stesso significato.
 
@@ -37,7 +37,7 @@ Copy provvisorio: “Le idee diventano sistemi.” / “AI-Assisted Software Dev
 
 - Homepage, case study, CV e navigazione devono restare raggiungibili.
 - Non dichiarare esperienza, clienti, risultati o competenze non dimostrati.
-- Accesso al sito sempre disponibile e non dipendente dall'animazione.
+- Il nucleo è l'unico controllo primario visibile; l'accesso non parte senza attivazione esplicita. Fallback no-script accessibile.
 - Identità e messaggio restano HTML semantico, indipendenti dalla scena.
 - Nessuna modifica a dominio, hosting, DNS, analytics, pagine legali o contatti.
 - Nessun deploy o merge senza autorizzazione esplicita.
@@ -81,7 +81,7 @@ Il prototipo resta isolato in lab/the-core-assembly/ e non modifica homepage, ro
 
 ## 6. Requisiti non negoziabili
 
-- Comando per entrare nel sito sempre disponibile.
+- Attivazione del nucleo come unico ingresso visibile; fallback no-script convenzionale.
 - Supporto tastiera e focus visibile.
 - prefers-reduced-motion rispettato.
 - Nessuna informazione essenziale affidata esclusivamente alla scena.
@@ -99,7 +99,7 @@ Il prototipo resta isolato in lab/the-core-assembly/ e non modifica homepage, ro
 4. Sequenza capace di comunicare il passaggio dall'idea alla realizzazione.
 5. Interazione significativa ma non ludica.
 6. Usabilità desktop e mobile.
-7. Accesso diretto al sito sempre disponibile.
+7. Il nucleo è il controllo primario; la navigazione segue l'attivazione e la transizione.
 8. Usabilità con movimento ridotto e senza WebGL.
 9. Nessuna regressione ai contenuti e alle route esistenti.
 10. CI e controlli pertinenti superati; verifiche manuali documentate.
@@ -146,3 +146,22 @@ Design decisions:
 - [ ] Implement only after design review; keep the existing v0.1 visual prototype intact as reference.
 
 **Important:** this is a design/documentation update only. The HTML, CSS and JavaScript prototype remain unchanged. No production route, main branch, PR, merge or deployment has been changed or authorized.
+
+
+## 11. Renderer comparison proof — 10 December 2026
+
+Isolated technical comparison created at `lab/core-interaction-proof/index.html`.
+
+- [x] SVG evolved renderer, self-contained and local.
+- [x] Three.js renderer, generated geometry/materials and WebGL, imported on demand from pinned Three.js 0.169.0 CDN module.
+- [x] Same semantic core button and hit area.
+- [x] Same state machine and timing: idle → activating (0.55 s) → assembling (1.80 s) → locking (0.80 s) → transitioning (1.05 s) → complete.
+- [x] Same interaction inputs: pointer/touch and native keyboard button activation.
+- [x] Same transition overlay and reduced-motion short path.
+- [x] Renderer switch and reset to repeat the comparison.
+- [x] No production homepage navigation: the proof stops at `complete` so the user can inspect the transition and reset/switch renderer without leaving the test.
+- [ ] Browser validation on the reference Intel iMac and a modern mobile device.
+- [ ] Visual parity review and performance measurements.
+- [ ] Decide whether Three.js provides a meaningful quality improvement over SVG.
+
+**Limitations:** Three.js is loaded from jsDelivr and therefore requires network access. The SVG renderer does not. This is a technical proof, not the final landing implementation; the transition is visualized but navigation is intentionally withheld in this harness. No existing prototype files were replaced. No production routes, main branch, PR, merge or deployment were changed.
