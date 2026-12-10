@@ -2,7 +2,7 @@
 
 **Project:** FROM IDEA TO SYSTEM  
 **Branch:** `feature/landing-page-core-cinematic`  
-**Status:** three visual directions defined; selection pending user review  
+**Status:** Board 03 — THE CORE ASSEMBLY approved by the user; isolated prototype in progress  
 **Scope:** visual direction only. No prototype code, production changes, merge or deployment.
 
 ## Creative brief
@@ -118,6 +118,6 @@ Copy is provisional and requires Italian/English review. The professional identi
 - Establish a frame-time and asset budget before visual polish. Test on the project's known older Intel iMac as well as a modern mobile device.
 - Include keyboard, touch, reduced-motion, no-WebGL, slow-load and context-loss behavior in the prototype acceptance criteria.
 
-## Decision gate
+## Decision
 
-The three boards are proposals, not approval of a final visual. The next step is user selection or adjustment of the preferred direction. Only after that decision should a prototype be built. No landing implementation or production modification is included in this phase.
+The user approved **Board 03 — THE CORE ASSEMBLY** on 10 December 2026. The prototype will use its layered architecture with the compact silhouette and restraint of the Monolith. The first implementation is isolated under lab/the-core-assembly/ and uses inline SVG/CSS without external runtime dependencies. The prototype is not a production route and does not change the homepage, hosting, DNS, main branch or live deployment.
