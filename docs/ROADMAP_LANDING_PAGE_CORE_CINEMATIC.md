@@ -3,7 +3,7 @@
 **Repository:** iFabbro/marco-fabroni-site  
 **Work branch:** feature/landing-page-core-cinematic  
 **Base:** main — 24a3647a8d246578d7a5c382bc7e1ec23ba8e99a  
-**Status:** CORE ASSEMBLY APPROVED — ISOLATED PROTOTYPE IN PROGRESS  
+**Status:** ASSEMBLED CORE → MECHANICAL OPENING CONCEPT APPROVED — OPENING STUDY NEXT  
 **Production:** unchanged; no deployment authorized.
 
 ## 1. Obiettivo
@@ -25,11 +25,11 @@ Vincoli della forma:
 - Oggetto scultoreo e asimmetrico, non infografica tecnica.
 - Movimenti intenzionali, sequenziali e deterministici.
 
-Storyboard:
-1. PRESENCE / IDEA: struttura incompleta, livelli separati.
-2. ORDER / STRUCTURE: livelli in allineamento; connessioni rese visibili.
-3. INTEGRATION / SYSTEM: core attivo e assemblaggio stabile.
-4. ENTRY: il visitatore attiva il nucleo; la transizione conduce alla homepage. Nessun redirect prima dell'attivazione.
+Storyboard ufficiale aggiornato:
+1. PRESENCE / SYSTEM: il visitatore arriva davanti al cubo già completamente assemblato, stabile e leggibile.
+2. IDLE / INTERNAL ENERGY: luce lime contenuta filtra dalle giunzioni; il nucleo è vivo ma il movimento resta quasi impercettibile.
+3. ACTIVATION / RELEASE: click, touch o tastiera sul nucleo avvia lo sblocco e l'apertura meccanica controllata del cubo.
+4. ENTRY / HANDOFF: l'apertura genera lo spazio e la transizione che conducono alla homepage. Nessun redirect prima dell'attivazione.
 
 Copy provvisorio: “Le idee diventano sistemi.” / “AI-Assisted Software Development & Applied AI” / “Design · Engineering · AI”. La versione inglese manterrà la stessa gerarchia e lo stesso significato.
 
@@ -296,3 +296,36 @@ The work remains isolated in `lab/the-cube-assembly/index.html`. No changes to `
 - [ ] Inspect browser console and compare perceived motion at available frame rates; record FPS and initialization behavior.
 
 The change remains isolated in `lab/the-cube-assembly/index.html`. No changes to `main`, public routes, homepage, production, PRs, merge or deployment.
+
+
+## 18. Concept ufficiale — Assembled Idle → Mechanical Opening → Homepage — 11 dicembre 2026
+
+La direzione precedente, basata sull'arrivo davanti a un cubo frammentato che si assembla, è sostituita come esperienza d'ingresso. Il concept ufficiale diventa **cubo già assemblato → apertura meccanica → homepage**. La revisione riguarda la narrazione e il comportamento d'ingresso, non la qualità della geometria già approvata.
+
+### Esperienza
+
+1. **Assembled idle:** il cubo appare già chiuso, completo e stabile. Le sei facce, dodici aste e otto connettori sono nelle rispettive posizioni definitive. Il nucleo interno emette una luce lime contenuta, visibile attraverso le giunzioni e le fessure. L'attesa non deve sembrare una scena congelata: è ammesso solo un respiro luminoso e un movimento interno quasi impercettibile.
+2. **Activation:** il nucleo è l'unico controllo primario visibile. Click, touch e tastiera attivano lo stesso comportamento. Il feedback del nucleo precede lo sblocco strutturale.
+3. **Mechanical opening:** il cubo si apre con movimenti precisi e coordinati. Le facce si separano/ruotano secondo cerniere e assi coerenti; aste e connettori reagiscono solo dove necessario per rendere credibile il rilascio. Evitare esplosioni di frammenti, dispersione casuale, effetto puzzle o movimenti decorativi.
+4. **Homepage handoff:** l'apertura conduce a una transizione visiva continua e quindi alla homepage. La navigazione reale sarà implementata solo dopo l'approvazione dello studio e la verifica del comportamento su desktop/mobile.
+
+### Riutilizzo tecnico vincolante
+
+- Riutilizzare le geometrie approvate del cubo: sei gruppi faccia, dodici aste e otto connettori, mantenendo proporzioni, bevel, spessori e relazioni spaziali.
+- Riutilizzare i materiali approvati: graphite tecnologico, vetro fumé e metallo satinato discreto; lime confinato al nucleo e ai dettagli di emissione.
+- Riutilizzare il nucleo centrale, la sua gerarchia visiva e il sistema di illuminazione già approvati.
+- Riutilizzare la camera e il linguaggio di movimento dello Study 01–05, adattandoli solo se necessario all'apertura; evitare cambi di framing bruschi.
+- Conservare lab/the-cube-assembly/index.html e la relativa documentazione come studio storico approvato di geometria, materiali e assemblaggio. Non sovrascriverli per costruire l'apertura.
+- Realizzare lo studio dedicato in un nuovo percorso isolato, separato dal prototipo approvato.
+
+### Gate dello studio di apertura
+
+- [ ] Definire assi/fulcri di apertura e ordine di sblocco per ogni componente.
+- [ ] Costruire uno studio isolato che parta dal cubo già assemblato.
+- [ ] Implementare idle luminoso contenuto e attivazione del nucleo.
+- [ ] Implementare apertura meccanica con trasformazioni deterministiche e reset.
+- [ ] Definire transizione di handoff dimostrativa, senza navigazione reale finché non approvata.
+- [ ] Verificare tastiera, touch, reduced motion, fallback e comportamento responsive.
+- [ ] Far eseguire all'utente la revisione visiva prima di qualsiasi integrazione.
+
+**Decisione di scope:** nessuna modifica a homepage, route pubbliche, asset condivisi, main, PR, merge, hosting o deploy. Questo aggiornamento rende ufficiale il concept e autorizza lo studio isolato, non l'integrazione in produzione.
