@@ -116,7 +116,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  let assembly=0;
  if(phase==="assembling")assembly=smooth(elapsed/2250);
  else if(["locking","transitioning","complete"].includes(phase))assembly=1;
- const idleDrift=phase==="idle"&&!reduced?Math.sin(t*.32)*.035:0;
+ const idleDrift=!reduced?Math.sin(t*.32)*.035*(phase==="idle"?1:phase==="activating"?1-smooth(elapsed/520):0):0;
  const orbit=reduced?0:idleDrift+assembly*.075;
  const distance=1-assembly*.045;
  const homeX=5.8,homeY=4.7,homeZ=7.2;
