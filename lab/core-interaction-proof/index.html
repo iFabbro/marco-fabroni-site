@@ -51,7 +51,7 @@ h1{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.06em;line-hei
 <div class="panel-head"><span>CORE / 001</span><span id="renderer-label">VECTOR RENDER</span><span>ASSEMBLY SEQUENCE</span></div>
 <div class="viewport">
 <div class="scene" id="svg-scene">
-<svg viewBox="0 0 760 570" role="img" aria-label="Struttura a tre livelli con nucleo centrale">
+<svg viewBox="0 0 760 680" role="img" aria-label="Struttura a tre livelli con nucleo centrale">
 <defs>
 <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#b9c9c0" stop-opacity=".28"/><stop offset="1" stop-color="#43544d" stop-opacity=".08"/></linearGradient>
 <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#718079"/><stop offset="1" stop-color="#18211f"/></linearGradient>
@@ -134,7 +134,7 @@ async function initThree(){
  try{
   const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");
   const host=$("#three-scene"),scene=new THREE.Scene();scene.background=null;
-  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,5.2,10.8);camera.lookAt(0,0,0);
+  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,6.3,10.8);camera.lookAt(0,1.1,0);
   const renderer3=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
   renderer3.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer3.setSize(host.clientWidth,host.clientHeight);renderer3.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer3.domElement);
   scene.add(new THREE.AmbientLight(0xc8d7ce,1.25));
@@ -155,13 +155,13 @@ async function initThree(){
   for(const [x,z] of [[0,-1.15],[-1.45,.15],[1.45,.15]]){const line=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.85,6),coreMat);line.position.set(x*.42,.85,z*.45);line.rotation.z=x===0?0:Math.sign(x)*.55;root.add(line);links.push(line)}
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.4,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.22}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.57;root.add(shadow);
   root.rotation.x=-.14;root.rotation.y=-.16;
-  let raf=0,visible=true,start=performance.now();
+  let raf=0,visible=true,start=performance.now(),phaseStart=performance.now(),phase="idle";
   function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer3.setSize(w,h)}
   const ro=new ResizeObserver(resize);ro.observe(host);
   function render(){if(!visible)return;raf=requestAnimationFrame(render);const t=(performance.now()-start)/1000;if(state==="idle"){glowMesh.material.opacity=.09+.05*(.5+.5*Math.sin(t*2.2))}renderer3.render(scene,camera)}
   function setState(next){
    const active=next!=="idle";glowMesh.material.opacity=active?.28:.12;coreMat.emissive=new THREE.Color(active?0x527b23:0x17220b);coreMat.emissiveIntensity=active?1.1:.35;
-   if(next==="assembling"){rear.position.y=0;middle.position.y=0;frame.position.y=0}
+   if(next==="assembling"){rear.position.y=.42;middle.position.y=-.38;frame.position.y=-.35}
    if(next==="locking")links.forEach((l)=>l.material=coreMat);
    if(next==="idle")resetObjects();
   }
