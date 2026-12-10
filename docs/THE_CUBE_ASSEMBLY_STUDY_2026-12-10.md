@@ -38,11 +38,24 @@ The face frames have real thickness and visible edge treatment. The assembly inc
 
 Reset returns the experiment to the fragmented state. Keyboard activation uses the native button behavior; pointer and touch use the same control.
 
+## Animation Study 01 — Camera & Motion
+
+The first animation refinement follows the **hybrid** direction: mechanical mass with coordinated, system-like timing. Geometry, materials, nucleus interaction and the existing state sequence remain unchanged.
+
+- The camera has a restrained idle parallax rather than a fully static viewpoint.
+- During assembly it performs a subtle orbit and a controlled push-in; the completed structure holds its final framing.
+- Face assemblies move first, edge rails follow, and corner locks close last. The groups use distinct stagger windows and durations.
+- Component paths include a small lateral arc in addition to the main translation, avoiding a purely linear slide.
+- Rotation eases into the final mating orientation. The motion is intentionally restrained; no bounce, shake, particles or extra lighting effects were added.
+- Reduced-motion mode suppresses camera drift and retains the existing shortened interaction path.
+
+The camera and component choreography are deterministic and driven by the existing animation loop. The sequence timing has not been extended.
+
 ## Technical constraints
 
 - Three.js pinned to 0.169.0 via jsDelivr dynamic import; network required.
 - Procedural geometry only; no external model, texture, HDRI or post-processing.
-- Pixel ratio capped at 1.35; ResizeObserver updates camera and renderer.
+- Pixel ratio capped at 1.25; ResizeObserver updates camera and renderer.
 - Animation loop pauses when document is hidden.
 - Reduced-motion path skips the long assembly sequence.
 - WebGL/import failure exposes a static CSS cube fallback and keeps a simplified activation path.
@@ -52,7 +65,7 @@ Reset returns the experiment to the fragmented state. Keyboard activation uses t
 
 - Browser run and visual inspection; verify object reads as a cube before activation.
 - Confirm faces meet without visible gaps/intersections and corner locks align with edge rails.
-- Assess whether motion has weight and precise mechanical intent rather than arbitrary drifting.
+- Assess camera movement, the stagger between faces/rails/locks, trajectory arcs and final settling; confirm the motion reads as precise mechanical assembly rather than arbitrary drifting.
 - Test on the reference Intel iMac and a modern mobile device; record load time, FPS and memory behavior.
 - Inspect console, resize, context loss, keyboard focus, touch hit area and reduced-motion behavior.
 - Review fallback fidelity and offline/CDN failure behavior.
