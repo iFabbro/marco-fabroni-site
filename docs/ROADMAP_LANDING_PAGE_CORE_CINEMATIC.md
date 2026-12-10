@@ -284,3 +284,15 @@ Following the user's visual review of Animation Study 03, a subtle backward-feel
 - [ ] Browser, Intel iMac and mobile performance/compatibility validation remain outstanding.
 
 The work remains isolated in `lab/the-cube-assembly/index.html`. No changes to `main`, public routes, homepage, production, PRs, merge or deployment.
+
+
+## 17. Animation Study 05 — Frame-rate-independent core motion — 11 December 2026
+
+- [x] Core, cage and inner polyhedron rotation now use elapsed frame time rather than per-frame increments.
+- [x] Angular rates preserve the approved 60 FPS pace while remaining consistent across different frame rates.
+- [x] Frame delta is capped and reset clears the previous-frame reference.
+- [x] Geometry, materials, camera, component paths, sequence timing and reduced-motion behavior are unchanged.
+- [ ] User visual review on the reference Intel iMac and mobile.
+- [ ] Inspect browser console and compare perceived motion at available frame rates; record FPS and initialization behavior.
+
+The change remains isolated in `lab/the-cube-assembly/index.html`. No changes to `main`, public routes, homepage, production, PRs, merge or deployment.
