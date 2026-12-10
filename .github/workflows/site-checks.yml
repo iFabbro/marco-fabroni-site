@@ -195,6 +195,14 @@ jobs:
                   if target not in content:
                       errors.append(f"404.html: missing recovery link {target}")
 
+          linkedin_url = "https://www.linkedin.com/in/marco-fabroni-436b2440b/"
+          for homepage in ("index.html", "en/index.html"):
+              content = Path(homepage).read_text(encoding="utf-8")
+              if linkedin_url not in content:
+                  errors.append(f"{homepage}: LinkedIn profile URL is missing or incorrect")
+              if "marco-fabroni436b2440b" in content:
+                  errors.append(f"{homepage}: obsolete LinkedIn profile URL remains")
+
           sitemap_path = Path("sitemap.xml")
           if not sitemap_path.is_file():
               errors.append("sitemap.xml: file missing")
