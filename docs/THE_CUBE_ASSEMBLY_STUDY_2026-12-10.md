@@ -101,3 +101,19 @@ The third refinement makes the central nucleus an active part of the assembly ch
 The visual intent is causal: the nucleus responds first, drives the assembly, then stabilizes when the structure is mechanically closed. The animation remains deterministic apart from the restrained idle breathing.
 
 **Validation:** JavaScript edits reviewed at source level. Browser rendering, FPS, WebGL failure/context-loss and device testing remain unverified and require the user's visual check on the target devices.
+
+
+## Animation Study 04 — Motion Continuity & Camera Handoff
+
+The fourth refinement removes a small discontinuity at the exact moment the nucleus is activated.
+
+**Observed issue:** the idle camera parallax was enabled only while the state was `idle`. The click immediately changed the state to `activating`, forcing the parallax offset to zero in the next animation frame. This produced a subtle camera snap that could be perceived as the fragments briefly retreating before assembly.
+
+**Correction:**
+- The existing idle parallax now remains continuous through the ignition phase.
+- Its amplitude eases smoothly to zero over the existing 520 ms ignition window.
+- The camera then enters the existing assembly orbit/push-in without a discontinuous reset.
+- No fragment geometry, initial positions, rotations, trajectories, materials, lighting or overall sequence timing were changed.
+- Reduced-motion behavior remains unchanged; no idle parallax is introduced when reduced motion is requested.
+
+**Validation status:** source-level change applied to the isolated prototype. The user must repeat the visual check to confirm the perceived retreat is gone. No browser automation, device FPS test or Intel iMac/mobile performance test has been performed by the assistant.
