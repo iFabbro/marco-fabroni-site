@@ -262,3 +262,25 @@ Nuova prova isolata: `lab/the-cube-assembly/index.html`.
 - [ ] Browser, Intel iMac and mobile performance/compatibility validation.
 
 The approved geometry, materials, component paths and existing transition timing are unchanged. The study remains isolated in lab/the-cube-assembly/index.html; no homepage integration, PR, merge or deployment has been performed.
+
+
+## 16. Animation Study 04 — Motion Continuity & Camera Handoff — 11 December 2026
+
+Following the user's visual review of Animation Study 03, a subtle backward-feeling movement was reported immediately after core activation.
+
+**Cause identified in source:** idle camera parallax was active only in the `idle` state. The click changed the state to `activating` immediately, dropping the parallax offset to zero on the next animation frame. The camera therefore made a small discontinuous correction at ignition, which could read as the fragments briefly moving away.
+
+**Correction implemented:**
+- Keep the existing idle camera parallax continuous during ignition.
+- Ease its amplitude to zero over the existing 520 ms activation phase.
+- Hand off to the existing assembly camera orbit and push-in without a snap.
+- Preserve the approved fragment choreography, geometry, materials, lighting and total sequence timing.
+- Preserve reduced-motion behavior.
+
+**Status:**
+- [x] Source correction committed on `feature/landing-page-core-cinematic`.
+- [x] Study documentation updated.
+- [ ] User visual review of the click-to-ignition handoff.
+- [ ] Browser, Intel iMac and mobile performance/compatibility validation remain outstanding.
+
+The work remains isolated in `lab/the-cube-assembly/index.html`. No changes to `main`, public routes, homepage, production, PRs, merge or deployment.
