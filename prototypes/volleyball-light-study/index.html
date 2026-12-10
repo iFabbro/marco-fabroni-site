@@ -271,7 +271,7 @@ try{
    setCityArrivalLabel(locationById.get(arrivalStop.city_id)?.name||"",x,z,arrivalStop.season_ids.some(id=>promotionSeasonIds.has(id)));
   }
   displayedStop=index;
-  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id);
+  const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id);
   const seasons=stop.season_ids.map(id=>seasonById.get(id)).filter(Boolean);
   const labels=seasons.map(season=>season.label);
   const uncertain=seasons.some(season=>season.status==="category_discrepancy");
