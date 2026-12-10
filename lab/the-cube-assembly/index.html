@@ -110,14 +110,36 @@ function build(){
 }
 function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
+ const elapsed=now-phaseStart;
+ // One continuous camera rig: restrained idle parallax, then a measured push-in
+ // and a small orbit as the mechanical structure closes.
+ let assembly=0;
+ if(phase==="assembling")assembly=smooth(elapsed/2250);
+ else if(["locking","transitioning","complete"].includes(phase))assembly=1;
+ const idleDrift=phase==="idle"&&!reduced?Math.sin(t*.32)*.035:0;
+ const orbit=reduced?0:idleDrift+assembly*.075;
+ const distance=1-assembly*.045;
+ const homeX=5.8,homeY=4.7,homeZ=7.2;
+ const c=Math.cos(orbit),sn=Math.sin(orbit);
+ camera.position.set((homeX*c-homeZ*sn)*distance,
+   homeY+(!reduced?Math.sin(t*.24)*.025*(1-assembly):0)-assembly*.12,
+   (homeX*sn+homeZ*c)*distance);
+ camera.lookAt(0,assembly*.015,0);
  if(phase==="idle"){coreGlow.material.opacity=.045+.025*(.5+.5*Math.sin(t*2));coreLight.intensity=1.05+.2*(.5+.5*Math.sin(t*2))}
- if(phase==="activating"||phase==="assembling"||phase==="locking"||phase==="transitioning"||phase==="complete"){
-  const elapsed=now-phaseStart;
-  parts.forEach((p,i)=>{let start=0,duration=1100;if(phase==="activating"){start=99999}else if(phase==="assembling"){start=(i%6)*95;duration=1750}else{start=0;duration=1}
-   const target=phase==="activating"?0:phase==="assembling"?smooth((elapsed-start)/duration):1;
+ if(["activating","assembling","locking","transitioning","complete"].includes(phase)){
+  parts.forEach((p,i)=>{
+   let delay=0,duration=1450;
+   if(i<6){delay=i*65;duration=1450}
+   else if(i<18){delay=430+(i-6)*42;duration=1250}
+   else{delay=1050+(i-18)*28;duration=900}
+   const target=phase==="activating"?0:phase==="assembling"?smooth((elapsed-delay)/duration):1;
    p.progress=Math.max(p.progress,target);
-   const k=out(p.progress);p.group.position.copy(p.finalPos).addScaledVector(p.offset,1-k);
-   const q=new T.Quaternion().slerp(p.rot,1-k);p.group.quaternion.copy(p.finalQuat).multiply(q);
+   const k=out(p.progress);
+   const arcScale=i<6?.13:i<18?.075:.045;
+   const arc=new T.Vector3(Math.sin(i*1.71),Math.cos(i*1.13)*.22,Math.cos(i*1.71)).multiplyScalar(arcScale*Math.sin(Math.PI*k));
+   p.group.position.copy(p.finalPos).addScaledVector(p.offset,1-k).add(arc);
+   const q=new T.Quaternion().slerp(p.rot,1-k);
+   p.group.quaternion.copy(p.finalQuat).multiply(q);
   });
   const power=phase==="activating"?1.5+elapsed/220:phase==="assembling"?2.4:phase==="locking"||phase==="transitioning"||phase==="complete"?3.4:1;
   coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="assembling"?.18:.3;coreLight.intensity=power*1.35;
