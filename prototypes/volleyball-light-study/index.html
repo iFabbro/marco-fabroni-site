@@ -216,9 +216,9 @@ try{
  // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
  const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
- const topMat=mat(0x91c96b,.94,.02),sideMat=mat(0x8b684f,.96,.01);
+ const topMat=mat(0x77765d,.96,.01),sideMat=mat(0x8b684f,.96,.01);
  const coastMaterial=new THREE.LineBasicMaterial({color:0xb8b79e,transparent:true,opacity:.34,depthWrite:false});
- const terrainMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:.02,vertexColors:true,side:THREE.DoubleSide,depthWrite:false});
+ const terrainMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:.02,vertexColors:true,side:THREE.DoubleSide,depthWrite:true});
  const scaleGeo=poly=>poly.map(project);
  const worldPolys=rawLandPolygons.map(polygon=>polygon.rings.map(scaleGeo));
  function makeLand(rings,rawPolygon){
