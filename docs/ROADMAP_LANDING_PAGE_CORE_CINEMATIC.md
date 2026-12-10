@@ -62,8 +62,8 @@ Il prototipo resta isolato in lab/the-core-assembly/ e non modifica homepage, ro
 
 ### Fase 2 — Prototipo isolato
 - [x] Percorso separato dalla homepage: lab/the-core-assembly/.
-- [ ] Implementazione visuale e animazione.
-- [ ] Verifica accessibilità, reduced motion e fallback.
+- [x] Prima implementazione visuale e sequenza animata SVG/CSS completate.
+- [x] Prima implementazione di skip diretto, controllo lingua, reduced motion e fallback statico.
 - [ ] Test responsive e prestazionali sui dispositivi di riferimento.
 - [ ] Revisione visiva dell'utente.
 
@@ -123,4 +123,4 @@ Nessun rifacimento completo del sito, esperienza videoludica, audio automatico, 
 **Art direction:** ART_DIRECTION_THE_CORE_2026-12-10.md.  
 **Ricognizione tecnica:** AUDIT_TECNICO_LANDING_2026-12-10.md.
 
-**Stato:** direzione Core Assembly approvata. Il lavoro prosegue esclusivamente nel prototipo isolato; main, homepage e produzione restano invariati.
+**Stato:** prototipo isolato implementato in HTML/CSS/JS vanilla con SVG inline. Non è ancora stato sottoposto a verifica visiva cross-device né a misurazioni prestazionali; questi controlli restano il prossimo gate. main, homepage e produzione restano invariati.
