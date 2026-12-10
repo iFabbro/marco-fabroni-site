@@ -268,9 +268,7 @@ try{
    const [x,z]=project(ROUTE.cities[index].coordinates);
    cityPulseMesh.position.set(x,.335,z);cityPulseMesh.visible=true;
    const arrivalStop=ROUTE.route_stops[index];
-   const arrivalSeasons=arrivalStop.season_ids.map(id=>seasonById.get(id)).filter(Boolean);
-   const arrivalYear=arrivalSeasons.length?arrivalSeasons[arrivalSeasons.length-1].id.slice(-2):"";
-   setCityArrivalLabel(locationById.get(arrivalStop.city_id)?.name||"",arrivalYear,x,z,arrivalStop.season_ids.some(id=>promotionSeasonIds.has(id)));
+   setCityArrivalLabel(locationById.get(arrivalStop.city_id)?.name||"",x,z,arrivalStop.season_ids.some(id=>promotionSeasonIds.has(id)));
   }
   displayedStop=index;
   const stop=ROUTE.route_stops[index],club=clubById.get(stop.club_id),location=locationById.get(stop.city_id);
@@ -316,9 +314,8 @@ try{
  const cityLabelTexture=new THREE.CanvasTexture(cityLabelCanvas);cityLabelTexture.colorSpace=THREE.SRGBColorSpace;
  const cityLabelMaterial=new THREE.SpriteMaterial({map:cityLabelTexture,transparent:true,opacity:0,depthTest:false,depthWrite:false});
  const cityLabelSprite=new THREE.Sprite(cityLabelMaterial);cityLabelSprite.scale.set(2.85,.59,1);cityLabelSprite.visible=false;geography.add(cityLabelSprite);
- function setCityArrivalLabel(name,year,x,z,isPromotion=false){
-  const yearLabel=year?" · ’"+year:"";
-  const label=name+yearLabel+(isPromotion?" 🥇":"");
+ function setCityArrivalLabel(name,x,z,isPromotion=false){
+  const label=name+(isPromotion?" 🥇":"");
   cityLabelContext.clearRect(0,0,cityLabelCanvas.width,cityLabelCanvas.height);
   cityLabelContext.save();cityLabelContext.font="800 60px Manrope, Arial, sans-serif";cityLabelContext.textAlign="center";cityLabelContext.textBaseline="middle";cityLabelContext.lineJoin="round";
   cityLabelContext.shadowColor="rgba(199,239,118,.48)";cityLabelContext.shadowBlur=5;cityLabelContext.strokeStyle="rgba(8,13,10,.98)";cityLabelContext.lineWidth=8;cityLabelContext.strokeText(label,cityLabelCanvas.width/2,cityLabelCanvas.height/2,700);cityLabelContext.fillStyle="#d8ff91";
