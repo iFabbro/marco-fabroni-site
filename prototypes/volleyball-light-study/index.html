@@ -120,20 +120,21 @@ function elevationAt(lon,lat,cache){
  return a*(1-fy)+b*fy;
 }
 function colorForHeight(metres){
- // Natural Italian landscape: lowland vegetation, olive hills, earthy
- // Apennines, exposed Alpine rock and pale high-altitude snow.
- const stops=[
-  [0,0x78845f],[150,0x78845f],[450,0x68784f],
-  [850,0x777653],[1300,0x817765],[1850,0x85877f],
-  [2350,0xa0a197],[2900,0xc5c4b8],[3500,0xe1dfd2],[4200,0xf0eee5]
- ];
- let a=stops[0],b=stops[stops.length-1];
- for(let i=0;i<stops.length-1;i++)if(metres>=stops[i][0]&&metres<=stops[i+1][0]){a=stops[i];b=stops[i+1];break;}
- const q=Math.max(0,Math.min(1,(metres-a[0])/(b[0]-a[0]||1)));
- const ca=new THREE.Color(a[1]),cb=new THREE.Color(b[1]);
- ca.convertSRGBToLinear();cb.convertSRGBToLinear();
- return [0,1,2].map(i=>ca.toArray()[i]+(cb.toArray()[i]-ca.toArray()[i])*q);
-}
+  // Conventional physical-map hypsometric palette: green lowlands,
+  // yellow hills, ochre and brown mountains, pale tones at high elevations.
+  const stops=[
+   [0,0x78b95b],[150,0x91c96b],[200,0xb5d47a],
+   [500,0xe3d66f],[750,0xd9bd63],[1000,0xc99a58],
+   [1500,0xb78359],[2000,0x9b6b50],[2500,0x875b46],
+   [3000,0x765044],[3500,0x9b8b80],[4000,0xd8e2df],[4800,0xf0f4f1]
+  ];
+  let a=stops[0],b=stops[stops.length-1];
+  for(let i=0;i<stops.length-1;i++)if(metres>=stops[i][0]&&metres<=stops[i+1][0]){a=stops[i];b=stops[i+1];break;}
+  const q=Math.max(0,Math.min(1,(metres-a[0])/(b[0]-a[0]||1)));
+  const ca=new THREE.Color(a[1]),cb=new THREE.Color(b[1]);
+  ca.convertSRGBToLinear();cb.convertSRGBToLinear();
+  return [0,1,2].map(i=>ca.toArray()[i]+(cb.toArray()[i]-ca.toArray()[i])*q);
+ }
 function ringIntervals(latitude,ring){
  const crossings=[];
  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
@@ -209,13 +210,13 @@ try{
  camera.position.set(0,15,0);
  camera.lookAt(0,0,0);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;stage.appendChild(renderer.domElement);fallback.remove();
- scene.add(new THREE.HemisphereLight(0xaeb9b2,0x05090b,.78));
+ scene.add(new THREE.HemisphereLight(0xdce6d5,0x655344,.78));
  const key=new THREE.DirectionalLight(0xc5cec7,1.18);key.position.set(-6,11,7);scene.add(key);
  const rim=new THREE.DirectionalLight(0x9eae9f,.16);rim.position.set(7,5,-8);scene.add(rim);
  // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
  const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
- const topMat=mat(0x78845f,.94,.02),sideMat=mat(0x4e5942,.96,.01);
+ const topMat=mat(0x91c96b,.94,.02),sideMat=mat(0x8b684f,.96,.01);
  const coastMaterial=new THREE.LineBasicMaterial({color:0xb8b79e,transparent:true,opacity:.34,depthWrite:false});
  const terrainMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.94,metalness:.02,vertexColors:true,side:THREE.DoubleSide,depthWrite:false});
  const scaleGeo=poly=>poly.map(project);
