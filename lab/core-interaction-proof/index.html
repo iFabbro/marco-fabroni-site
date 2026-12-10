@@ -163,6 +163,7 @@ async function initThree(){
    if(phase==="assembling"){const p=performance.now()-phaseStart;rear.position.y=.42*(1-Math.min(1,p/650));middle.position.y=-.38*(1-Math.max(0,Math.min(1,(p-420)/650)));frame.position.y=-.35*(1-Math.max(0,Math.min(1,(p-850)/650)))}
    renderer3.render(scene,camera)}
   function setState(next){
+   phase=next;phaseStart=performance.now();
    const active=next!=="idle";glowMesh.material.opacity=active?.28:.12;coreMat.emissive=new THREE.Color(active?0x527b23:0x17220b);coreMat.emissiveIntensity=active?1.1:.35;
    if(next==="assembling"){rear.position.y=.42;middle.position.y=-.38;frame.position.y=-.35}
    if(next==="locking")links.forEach((l)=>l.material=coreMat);
