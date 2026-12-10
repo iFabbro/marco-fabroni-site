@@ -7,7 +7,7 @@
 
 ## Design intent
 
-Replace the previous stack-of-planes reading with a recognisable, incomplete cube whose structural components occupy distinct positions in real 3D space. Preserve the graphite / smoked-glass / satin-metal palette and the restrained lime nucleus.
+Build a recognisable, incomplete cube whose structural components occupy distinct positions in real 3D space. The material direction is now **technological graphite, dark smoked glass and discreet metal details**, with the restrained lime nucleus retained.
 
 ## Constructed geometry
 
@@ -19,6 +19,14 @@ Replace the previous stack-of-planes reading with a recognisable, incomplete cub
 - Perspective camera and studio key, fill, rim and hemispheric lighting; a soft shadow receiver and real shadow-map support for contact/depth cues.
 
 The face frames have real thickness and visible edge treatment. The assembly includes separate face, edge and corner groups rather than six monolithic cubes.
+
+## Material direction refinement
+
+- Structural face frames and backings use dark, low-metalness graphite with a ceramic/matte response; bevels remain readable through soft light rather than bright metallic highlights.
+- The inset faces use darker smoked glass, lower transmission and a softer clearcoat to avoid a glossy, mirror-like appearance.
+- Edge rails and corner locks use subdued dark anodised/satin graphite. Metal remains a secondary structural cue, not the dominant surface.
+- Lime is restricted to the nucleus and small contact details.
+- Studio illumination and exposure are reduced slightly to control specular peaks while preserving enough directional contrast to read the cube's volume.
 
 ## Interaction choreography
 
