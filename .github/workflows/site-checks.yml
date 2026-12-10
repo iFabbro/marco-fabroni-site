@@ -122,3 +122,118 @@ jobs:
               raise SystemExit(1)
           print("PASS: versioned CSS, service-first placement, plain-language results and optional technical detail")
           PY
+
+      - name: Verify 404 page, SEO metadata and sitemap integrity
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import xml.etree.ElementTree as ET
+
+          BASE = "https://marcofabroni.com"
+          required_pages = [
+              "index.html", "en/index.html",
+              "services.html", "en/services.html",
+              "cv.html", "en/cv.html",
+              "case-studies/stmaa.html", "en/case-studies/stmaa.html",
+              "case-studies/caronno-volley.html", "en/case-studies/caronno-volley.html",
+              "case-studies/personal-website.html", "en/case-studies/personal-website.html",
+              "case-studies/volleyball-career-experience.html",
+              "en/case-studies/volleyball-career-experience.html",
+          ]
+          errors = []
+
+          class MetadataParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title_count = 0
+                  self.description_count = 0
+                  self.canonical_count = 0
+                  self.h1_count = 0
+                  self.canonical = None
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "title":
+                      self.title_count += 1
+                  elif tag == "meta" and attrs.get("name", "").lower() == "description":
+                      self.description_count += 1
+                  elif tag == "link" and attrs.get("rel", "").lower() == "canonical":
+                      self.canonical_count += 1
+                      self.canonical = attrs.get("href")
+                  elif tag == "h1":
+                      self.h1_count += 1
+
+          for name in required_pages:
+              path = Path(name)
+              if not path.is_file():
+                  errors.append(f"{name}: required page missing")
+                  continue
+              parser = MetadataParser()
+              parser.feed(path.read_text(encoding="utf-8"))
+              for label, count in (
+                  ("title", parser.title_count),
+                  ("meta description", parser.description_count),
+                  ("canonical", parser.canonical_count),
+                  ("single H1", parser.h1_count),
+              ):
+                  expected = 1
+                  if count != expected:
+                      errors.append(f"{name}: expected exactly one {label}, found {count}")
+              expected_url = BASE + ("/" if name == "index.html" else "/" + name.removesuffix("index.html") if name.endswith("/index.html") else "/" + name)
+              if parser.canonical != expected_url:
+                  errors.append(f"{name}: canonical mismatch (expected {expected_url}, found {parser.canonical})")
+
+          error_page = Path("404.html")
+          if not error_page.is_file():
+              errors.append("404.html: file missing")
+          else:
+              content = error_page.read_text(encoding="utf-8")
+              if 'name="robots" content="noindex,follow"' not in content:
+                  errors.append("404.html: must be marked noindex,follow")
+              for target in ('href="/"', 'href="/en/"'):
+                  if target not in content:
+                      errors.append(f"404.html: missing recovery link {target}")
+
+          linkedin_url = "https://www.linkedin.com/in/marco-fabroni-436b2440b/"
+          for homepage in ("index.html", "en/index.html"):
+              content = Path(homepage).read_text(encoding="utf-8")
+              if linkedin_url not in content:
+                  errors.append(f"{homepage}: LinkedIn profile URL is missing or incorrect")
+              if "marco-fabroni436b2440b" in content:
+                  errors.append(f"{homepage}: obsolete LinkedIn profile URL remains")
+
+          sitemap_path = Path("sitemap.xml")
+          if not sitemap_path.is_file():
+              errors.append("sitemap.xml: file missing")
+          else:
+              try:
+                  root = ET.parse(sitemap_path).getroot()
+                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                        "xhtml": "http://www.w3.org/1999/xhtml"}
+                  locs = [node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text]
+                  if len(locs) != len(set(locs)):
+                      errors.append("sitemap.xml: duplicate loc entries")
+                  for loc in locs:
+                      parsed = urlparse(loc)
+                      if parsed.scheme != "https" or parsed.netloc != "marcofabroni.com":
+                          errors.append(f"sitemap.xml: unexpected URL {loc}")
+                          continue
+                      relative = parsed.path.lstrip("/")
+                      target = Path(relative) if relative else Path("index.html")
+                      if relative.endswith("/") and relative:
+                          target = Path(relative) / "index.html"
+                      if not target.is_file():
+                          errors.append(f"sitemap.xml: URL has no matching file: {loc}")
+                  for node in root.findall("sm:url", ns):
+                      for alternate in node.findall("xhtml:link", ns):
+                          href = alternate.attrib.get("href", "")
+                          if href not in locs:
+                              errors.append(f"sitemap.xml: hreflang target missing from sitemap: {href}")
+              except ET.ParseError as exc:
+                  errors.append(f"sitemap.xml: invalid XML ({exc})")
+
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print(f"PASS: {len(required_pages)} pages have one title, description, canonical and H1; 404 and {len(locs)} sitemap URLs validated")
+          PY
