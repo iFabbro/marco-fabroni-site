@@ -51,6 +51,19 @@ The first animation refinement follows the **hybrid** direction: mechanical mass
 
 The camera and component choreography are deterministic and driven by the existing animation loop. The sequence timing has not been extended.
 
+## Animation Study 02 — Mechanical Detail
+
+The second refinement focuses on the mechanics of engagement, not on decorative effects. It preserves the approved geometry, materials, camera choreography and overall state sequence.
+
+- Component travel is divided into a main approach and a short final seating window.
+- Near the end of travel, each group receives a very small positional seating movement along its incoming direction.
+- A restrained rotational engagement cue briefly appears during the seating window, then settles to the exact final orientation.
+- The existing stagger remains: face assemblies approach first, edge rails follow, and corner locks close last.
+- No additional meshes, particles, camera shake, bounce or lighting effects were introduced.
+- Final transforms remain deterministic; reset returns every group to its original fragmented pose.
+
+The intended read is a deliberate mechanical fit: approach, alignment, engagement and stable seating. The effect must remain subtle enough that the structure feels engineered rather than animated for spectacle.
+
 ## Technical constraints
 
 - Three.js pinned to 0.169.0 via jsDelivr dynamic import; network required.
@@ -65,7 +78,7 @@ The camera and component choreography are deterministic and driven by the existi
 
 - Browser run and visual inspection; verify object reads as a cube before activation.
 - Confirm faces meet without visible gaps/intersections and corner locks align with edge rails.
-- Assess camera movement, the stagger between faces/rails/locks, trajectory arcs and final settling; confirm the motion reads as precise mechanical assembly rather than arbitrary drifting.
+- Assess camera movement, the stagger between faces/rails/locks, trajectory arcs, the final seating cue and rotational engagement; confirm the motion reads as precise mechanical assembly rather than arbitrary drifting.
 - Test on the reference Intel iMac and a modern mobile device; record load time, FPS and memory behavior.
 - Inspect console, resize, context loss, keyboard focus, touch hit area and reduced-motion behavior.
 - Review fallback fidelity and offline/CDN failure behavior.
