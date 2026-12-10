@@ -124,3 +124,25 @@ Nessun rifacimento completo del sito, esperienza videoludica, audio automatico, 
 **Ricognizione tecnica:** AUDIT_TECNICO_LANDING_2026-12-10.md.
 
 **Stato:** prototipo isolato implementato in HTML/CSS/JS vanilla con SVG inline. Non è ancora stato sottoposto a verifica visiva cross-device né a misurazioni prestazionali; questi controlli restano il prossimo gate. main, homepage e produzione restano invariati.
+
+
+## 10. Interaction design update — 10 December 2026
+
+The user confirmed that the central nucleus must be the primary interaction and that the visible “Entra nel sito / Enter site” button must be removed from the scripted experience. The visitor activates the nucleus; the completed assembly leads into the homepage.
+
+Detailed behavior and transition contract: [INTERACTION_TRANSITION_THE_CORE_2026-12-10.md](INTERACTION_TRANSITION_THE_CORE_2026-12-10.md).
+
+Design decisions:
+- [x] Core is the single primary visible entry control.
+- [x] No automatic redirect before explicit activation.
+- [x] Core response precedes layer movement.
+- [x] Assembly order: rear plane → middle plane → outer frame → connection lock.
+- [x] Core-originating light transition precedes homepage navigation.
+- [x] Mouse, touch and keyboard activation specified.
+- [x] Reduced-motion, no-WebGL and no-script behavior specified.
+- [x] Duplicate activation and navigation guards specified.
+- [ ] User review of the interaction/transition specification.
+- [ ] Renderer proof: compare enhanced SVG with Three.js against the same behavior contract.
+- [ ] Implement only after design review; keep the existing v0.1 visual prototype intact as reference.
+
+**Important:** this is a design/documentation update only. The HTML, CSS and JavaScript prototype remain unchanged. No production route, main branch, PR, merge or deployment has been changed or authorized.
