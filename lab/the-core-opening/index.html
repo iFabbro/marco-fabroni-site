@@ -18,8 +18,8 @@
 .core-hit:hover:before,.core-hit:focus-visible:before{inset:23px;background:#c7ef7628;box-shadow:0 0 48px #c7ef7660}.core-hit:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .instruction{position:absolute;z-index:5;left:50%;top:calc(50% + 68px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.16em;color:var(--lime);white-space:nowrap;pointer-events:none}
 .status{position:absolute;z-index:3;left:20px;bottom:16px;font:9px var(--mono);letter-spacing:.13em;color:#9aa69e}.status strong{color:var(--lime);font-weight:500}
-.transition{position:absolute;z-index:7;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#f2ffd9 0%,#c7ef76 8%,#91ad61 22%,#26372b 48%,#101416 74%);clip-path:circle(0% at 50% 50%)}
-[data-state=transitioning] .transition{animation:wipe 1.05s cubic-bezier(.2,.72,.2,1) forwards}@keyframes wipe{0%{opacity:1;clip-path:circle(0% at 50% 50%)}72%{opacity:1}100%{opacity:1;clip-path:circle(150% at 50% 50%)}}
+.transition{position:absolute;z-index:7;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#f5ffdf 0%,#d7f6a0 5%,#a8c978 12%,#52694b 27%,#26372b 48%,#101416 76%);clip-path:circle(0% at 50% 50%);filter:brightness(1.08)}
+[data-state=transitioning] .transition{animation:wipe 1.05s cubic-bezier(.2,.72,.2,1) forwards}@keyframes wipe{0%{opacity:1;clip-path:circle(0% at 50% 50%);filter:brightness(1.25)}58%{opacity:1;filter:brightness(1)}100%{opacity:1;clip-path:circle(150% at 50% 50%);filter:brightness(.92)}}
 .controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}.micro{font:9px var(--mono);letter-spacing:.12em;color:var(--muted)}.reset{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 14px;font:9px var(--mono);letter-spacing:.1em;cursor:pointer}.reset:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;color:#aab4ad;font:9px var(--mono);letter-spacing:.1em}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--lime);box-shadow:0 0 10px #c7ef7660}.legend span:nth-child(2) i{background:#84938b;box-shadow:none}.legend span:nth-child(3) i{background:#53635b;box-shadow:none}
 .fallback{display:none;position:absolute;inset:0;z-index:2;place-items:center}.fallback-cube{width:180px;height:180px;border:2px solid #84958b;transform:rotateX(-25deg) rotateY(35deg);box-shadow:inset 0 0 35px #c7ef7620,0 0 30px #c7ef7620;position:relative}.fallback-cube:before,.fallback-cube:after{content:"";position:absolute;inset:18px;border:1px solid #c7ef7680;transform:translate(24px,-24px)}.fallback-cube:after{inset:0;border-color:#53635b;transform:translate(48px,-48px)}
@@ -116,6 +116,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  // and a small orbit as the mechanical structure closes.
  let assembly=0;
  if(phase==="assembling")assembly=smooth(elapsed/2250);
+ else if(phase==="opening")assembly=smooth(elapsed/2400);
  else if(["locking","transitioning","complete"].includes(phase))assembly=1;
  const idleDrift=!reduced?Math.sin(t*.32)*.035*(phase==="idle"?1:phase==="activating"?1-smooth(elapsed/520):0):0;
  const orbit=reduced?0:idleDrift+assembly*.075;
@@ -137,12 +138,21 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    const target=phase==="activating"?0:phase==="opening"?smooth((elapsed-delay)/duration):1;
    p.progress=Math.max(p.progress,target);
    const k=out(p.progress),eased=smooth(p.progress);
-   p.group.position.copy(p.finalPos).addScaledVector(p.openDelta,k);
-   const opened=p.finalQuat.clone().multiply(p.openRot);
-   p.group.quaternion.copy(p.finalQuat).slerp(opened,eased);
+   if(p.kind==="face"){
+    // Each face swings around a fixed edge axis; its hinge origin stays seated.
+    const hinge=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),p.hingeAngle*eased);
+    p.group.position.copy(p.finalPos);
+    p.group.quaternion.copy(p.finalQuat).multiply(hinge);
+   }else{
+    // Edge rails and corner locks release only after the adjoining faces begin to swing.
+    p.group.position.copy(p.finalPos).addScaledVector(p.openDelta,k);
+    const opened=p.finalQuat.clone().multiply(p.openRot);
+    p.group.quaternion.copy(p.finalQuat).slerp(opened,eased*.22);
+   }
   });
-  const power=phase==="activating"?1.5+elapsed/220:phase==="opening"?2.15:phase==="transitioning"?1.8:phase==="complete"?1.45:1;
-  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="opening"?.15:.1;coreLight.intensity=power*1.15;
+  const openingLift=phase==="opening"?smooth(elapsed/1050):phase==="transitioning"?.72:phase==="complete"?.38:0;
+  const power=phase==="activating"?1.5+elapsed/220:1.55+openingLift*.95;
+  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:.07+openingLift*.11;coreLight.intensity=power*1.15;
  }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during assembly, then stabilizes
