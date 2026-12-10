@@ -81,19 +81,19 @@ function makeFace(normal,index,materials){
 function makeRod(a,b,material,r=.035){const mid=a.clone().add(b).multiplyScalar(.5),dir=b.clone().sub(a);const m=new T.Mesh(new T.CylinderGeometry(r,r,dir.length(),10),material);m.position.copy(mid);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());root.add(m);const g=new T.Group();g.add(m);root.remove(m);root.add(g);const finalQ=g.quaternion.clone(),offset=new T.Vector3((a.x+b.x)*.05,.42,(a.z+b.z)*.05);addAnimated(g,mid,finalQ,offset,new T.Quaternion().setFromEuler(new T.Euler(.12,-.16,.08)));g.children[0].position.set(0,0,0);g.children[0].quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());}
 function build(){
  scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
- renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
- scene.add(new T.HemisphereLight(0xc9d8d0,0x101715,1.2));
- const key=new T.DirectionalLight(0xe5eee8,2.4);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
- const rim=new T.DirectionalLight(0x9aaca3,1.25);rim.position.set(5,3,-5);scene.add(rim);
- const fill=new T.DirectionalLight(0x718a7a,.55);fill.position.set(-5,-2,-3);scene.add(fill);
+ renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ scene.add(new T.HemisphereLight(0xc9d8d0,0x101715,.92));
+ const key=new T.DirectionalLight(0xe5eee8,1.8);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
+ const rim=new T.DirectionalLight(0x9aaca3,.72);rim.position.set(5,3,-5);scene.add(rim);
+ const fill=new T.DirectionalLight(0x718a7a,.38);fill.position.set(-5,-2,-3);scene.add(fill);
  coreLight=new T.PointLight(0xc7ef76,1.1,5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
  root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
- const materials={graphite:mat(0x29332f,.82,.29),dark:mat(0x131b18,.78,.26),satin:mat(0x65736b,.88,.24),glass:new T.MeshPhysicalMaterial({color:0x83968c,metalness:.18,roughness:.2,transparent:true,opacity:.31,transmission:.22,thickness:.18,clearcoat:.9,clearcoatRoughness:.16,depthWrite:false}),limeMetal:mat(0x8ba95c,.68,.23)};
+ const materials={graphite:mat(0x252d29,.16,.68),dark:mat(0x111714,.12,.78),satin:mat(0x303a35,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x26342e,metalness:.04,roughness:.38,transparent:true,opacity:.42,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x71894d,.28,.5)};
  // Six independent face assemblies; local +Z is rotated onto each cube normal.
  const normals=[new T.Vector3(1,0,0),new T.Vector3(-1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,-1,0),new T.Vector3(0,0,1),new T.Vector3(0,0,-1)];
  normals.forEach((n,i)=>makeFace(n,i,materials));
  // Twelve structural edge rails, each with a matching animated carrier.
- const edgeMat=mat(0x7d8c83,.9,.22);
+ const edgeMat=mat(0x39443d,.34,.56);
  const corners=[];for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])corners.push(new T.Vector3(x*.99,y*.99,z*.99));
  const pairs=[];for(let i=0;i<corners.length;i++)for(let j=i+1;j<corners.length;j++){const d=corners[i].clone().sub(corners[j]);if(Math.abs(d.x)+Math.abs(d.y)+Math.abs(d.z)<2.1)pairs.push([corners[i],corners[j]])}
  for(const [a,b] of pairs){const g=new T.Group();root.add(g);const dir=b.clone().sub(a),length=dir.length();const rod=new T.Mesh(new T.CylinderGeometry(.035,.035,length,10),edgeMat);rod.castShadow=true;rod.receiveShadow=true;rod.position.copy(a).add(b).multiplyScalar(.5);rod.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());g.add(rod);const finalPos=new T.Vector3(0,0,0),offset=new T.Vector3((a.x+b.x)*.12,.62,(a.z+b.z)*.12);addAnimated(g,finalPos,new T.Quaternion(),offset,new T.Quaternion().setFromEuler(new T.Euler(.12,-.1,.08)));g.children[0].position.copy(a).add(b).multiplyScalar(.5);g.children[0].quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize())}
