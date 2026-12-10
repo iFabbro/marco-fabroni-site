@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101416">
+<title>THE CORE — Refined Three.js Study</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--text:#eef1eb;--muted:#91a098;--line:rgba(224,235,226,.15);--lime:#c7ef76;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:"Avenir Next",Avenir,system-ui,sans-serif;background:radial-gradient(ellipse at 68% 46%,#34443a55,transparent 42%),var(--bg)}
+.shell{width:min(1480px,100%);margin:auto;padding:24px clamp(18px,4vw,58px) 34px}.top{height:48px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line)}.brand{font-size:12px;letter-spacing:.15em;font-weight:700}.tag,.micro{font:9px var(--mono);letter-spacing:.14em;color:var(--muted)}
+h1{font-size:clamp(36px,5vw,66px);font-weight:500;letter-spacing:-.065em;line-height:.98;margin:36px 0 12px}h1 em{font-style:normal;color:var(--lime)}.lede{font-size:14px;line-height:1.65;color:#aab4ad;max-width:620px}
+.scene-panel{height:min(68vh,680px);min-height:500px;position:relative;margin-top:24px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(145deg,#17201fbb,#101617aa)}
+.scene-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,14,.34),transparent 42%,rgba(10,15,14,.1));pointer-events:none;z-index:1}
+.scene-meta{position:absolute;z-index:3;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.core-hit{position:absolute;z-index:5;left:50%;top:55%;width:132px;height:132px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.core-hit:before{content:"";position:absolute;inset:34px;border:1px solid #c7ef7660;border-radius:50%;background:#c7ef7608;box-shadow:0 0 26px #c7ef7620;transition:inset .3s,background .3s,box-shadow .3s}
+.core-hit:hover:before,.core-hit:focus-visible:before{inset:25px;background:#c7ef761c;box-shadow:0 0 42px #c7ef7655}.core-hit:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.instruction{position:absolute;z-index:5;left:50%;top:calc(55% + 82px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.16em;color:var(--lime);white-space:nowrap;pointer-events:none}
+.status{position:absolute;z-index:3;left:22px;bottom:18px;font:9px var(--mono);letter-spacing:.13em;color:#9aa69e}.status strong{color:var(--lime);font-weight:500}
+.transition{position:absolute;z-index:7;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 55%,#f2ffd9 0%,#c7ef76 8%,#91ad61 22%,#26372b 48%,#101416 74%);clip-path:circle(0% at 50% 55%)}
+[data-state=transitioning] .transition{animation:wipe 1.05s cubic-bezier(.2,.72,.2,1) forwards}@keyframes wipe{0%{opacity:1;clip-path:circle(0% at 50% 55%)}72%{opacity:1}100%{opacity:1;clip-path:circle(150% at 50% 55%)}}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px}.reset{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 14px;font:9px var(--mono);letter-spacing:.1em;cursor:pointer}.reset:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.metric{border-top:1px solid var(--line);padding-top:12px}.metric b{display:block;color:var(--lime);font:9px var(--mono);letter-spacing:.1em;margin-bottom:8px}.metric span{font-size:12px;line-height:1.55;color:#aab4ad}
+.fallback{display:none;position:absolute;inset:0;z-index:2;place-items:center;background:radial-gradient(ellipse at 50% 54%,#52614755,transparent 34%)}.fallback-core{width:116px;height:116px;transform:rotate(45deg);border:1px solid #c7ef76;background:linear-gradient(135deg,#45534b,#141b18);box-shadow:0 0 42px #c7ef7633;display:grid;place-items:center}.fallback-core:after{content:"";width:34px;height:34px;background:var(--lime);box-shadow:0 0 24px #c7ef76;border:8px solid #3c4d39}
+.error-note{position:absolute;z-index:4;bottom:48px;left:22px;right:22px;text-align:center;color:#e0b5ac;font:10px var(--mono)}
+@media(max-width:680px){.shell{padding:18px 14px 28px}.scene-panel{height:58vh;min-height:430px}.scene-meta{left:12px;right:12px;top:14px}.scene-meta .tag{font-size:8px}.core-hit{width:150px;height:150px}.instruction{top:calc(55% + 88px)}.status{left:12px;bottom:12px}.metrics{grid-template-columns:1fr;gap:12px}.lede{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">MF / CORE — REFINED STUDY</div><div class="tag">THREE.JS · ISOLATED EXPERIMENT</div></header>
+<h1>Structure creates<br><em>coherence.</em></h1>
+<p class="lede">Studio study of the approved Core Assembly direction. Three structural layers, a compact central mechanism and restrained light. Activate the nucleus to inspect the assembly sequence.</p>
+<section class="scene-panel" id="panel" data-state="idle" aria-label="Interactive Three.js core assembly study">
+<div class="scene-meta"><span class="tag">CORE / 002</span><span class="tag">GRAPHITE · GLASS · LIME</span></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" id="fallback" aria-hidden="true"><div class="fallback-core"></div></div>
+<button class="core-hit" id="activate" type="button" aria-label="Attiva il nucleo e avvia l'assemblaggio" aria-describedby="instruction"></button>
+<div class="instruction" id="instruction">ATTIVA IL NUCLEO</div>
+<div class="status" aria-live="polite" aria-atomic="true">STATE / <strong id="state">IDLE</strong></div>
+<div class="transition" aria-hidden="true"></div>
+<div class="error-note" id="error" hidden>WebGL non disponibile: anteprima statica attiva.</div>
+</section>
+<div class="controls"><span class="micro" id="renderer-status">INITIALIZING WEBGL…</span><button class="reset" id="reset" type="button">RESET SEQUENCE</button></div>
+<div class="metrics">
+<div class="metric"><b>01 / FORM</b><span>Tre layer asimmetrici, telaio scavato, camera prospettica e dettagli metallici controllati.</span></div>
+<div class="metric"><b>02 / MATERIAL</b><span>Graphite satinato, vetro fumé traslucido, bordi lavorati e nucleo lime con emissione contenuta.</span></div>
+<div class="metric"><b>03 / MOTION</b><span>Movimento sequenziale deterministico, senza rotazione continua né particelle decorative.</span></div>
+</div>
+</main>
+<script type="module">
+const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),error=document.querySelector("#error"),status=document.querySelector("#renderer-status");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let THREE,renderer,scene,camera,root,parts={},raf=0,state="idle",phaseStart=0,phase="idle",timers=[],ready=false;
+const D={activating:550,assembling:1800,locking:800,transitioning:1050};
+const clamp=(v)=>Math.max(0,Math.min(1,v));
+const ease=(v)=>{v=clamp(v);return v*v*(3-2*v)};
+function setState(next){state=next;panel.dataset.state=next;stateText.textContent=next.toUpperCase();activate.disabled=next!=="idle";phase=next;phaseStart=performance.now();if(parts.coreMat){const on=next!=="idle";parts.coreMat.emissive.setHex(on?0x789b35:0x263019);parts.coreMat.emissiveIntensity=on?1.15:.25;parts.coreGlow.material.opacity=on?.22:.07}}
+function schedule(ms,fn){timers.push(setTimeout(fn,ms))}
+function reset(){timers.forEach(clearTimeout);timers=[];panel.dataset.state="idle";setState("idle");activate.disabled=false;document.querySelector("#instruction").textContent="ATTIVA IL NUCLEO";if(parts.rear){parts.rear.position.set(.22,1.05,-.2);parts.middle.position.set(-.1,.58,.12);parts.frame.position.y=.12;parts.links.forEach(x=>x.material=parts.linkOff)}}
+function run(){if(state!=="idle"||!ready)return;setState("activating");if(reduced){setState("transitioning");schedule(80,()=>setState("complete"));return}schedule(D.activating,()=>{setState("assembling");schedule(D.assembling,()=>{setState("locking");schedule(D.locking,()=>{setState("transitioning");schedule(D.transitioning,()=>setState("complete"))})})})}
+activate.addEventListener("click",run);document.querySelector("#reset").addEventListener("click",reset);
+function makeRing(outerW,outerD,innerW,innerD,depth,material){
+ const s=new THREE.Shape();s.moveTo(-outerW/2,-outerD/2);s.lineTo(outerW/2,-outerD/2);s.lineTo(outerW/2,outerD/2);s.lineTo(-outerW/2,outerD/2);s.closePath();
+ const h=new THREE.Path();h.moveTo(-innerW/2,-innerD/2);h.lineTo(-innerW/2,innerD/2);h.lineTo(innerW/2,innerD/2);h.lineTo(innerW/2,-innerD/2);h.closePath();s.holes.push(h);
+ const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.055,bevelThickness:.045,curveSegments:2});g.computeVertexNormals();
+ const m=new THREE.Mesh(g,material);m.rotation.x=-Math.PI/2;return m
+}
+function makePlate(w,d,depth,material){const g=new THREE.BoxGeometry(w,depth,d,1,1,1);const m=new THREE.Mesh(g,material);return m}
+function addEdgeLines(mesh,color,opacity){const edges=new THREE.EdgesGeometry(mesh.geometry,28),line=new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color,transparent:true,opacity}));line.position.copy(mesh.position);line.rotation.copy(mesh.rotation);line.scale.copy(mesh.scale);mesh.parent.add(line);return line}
+function build(){
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(33,1,.1,80);camera.position.set(7.7,7.2,9.8);camera.lookAt(0,.35,0);
+ renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ scene.add(new THREE.HemisphereLight(0xc9d8d0,0x141b19,1.15));
+ const key=new THREE.DirectionalLight(0xe4eee7,2.1);key.position.set(-4,8,5);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9eaeaa,.75);rim.position.set(5,5,-5);scene.add(rim);
+ const coreLight=new THREE.PointLight(0xc7ef76,1.7,6,2);coreLight.position.set(0,1.05,0);scene.add(coreLight);
+ root=new THREE.Group();root.rotation.y=-.12;scene.add(root);
+ const graphite=new THREE.MeshStandardMaterial({color:0x29332f,metalness:.78,roughness:.31});
+ const darkMetal=new THREE.MeshStandardMaterial({color:0x161e1c,metalness:.82,roughness:.26});
+ const glass=new THREE.MeshPhysicalMaterial({color:0x91a49a,metalness:.25,roughness:.18,transparent:true,opacity:.32,transmission:.18,thickness:.35,clearcoat:.8,clearcoatRoughness:.2,depthWrite:false});
+ const glassInner=new THREE.MeshPhysicalMaterial({color:0x66786f,metalness:.2,roughness:.24,transparent:true,opacity:.22,transmission:.12,thickness:.2,depthWrite:false});
+ const linkOff=new THREE.MeshStandardMaterial({color:0x39463f,metalness:.5,roughness:.4,emissive:0x101810});
+ const coreMat=new THREE.MeshStandardMaterial({color:0x91b85a,metalness:.28,roughness:.25,emissive:0x263019,emissiveIntensity:.25});
+ const coreTop=new THREE.MeshStandardMaterial({color:0xe6ffc0,metalness:.12,roughness:.2,emissive:0x8dbd43,emissiveIntensity:.7});
+ const rear=new THREE.Group();root.add(rear);
+ const rearFrame=makeRing(4.35,3.05,3.35,2.18,.18,graphite);rearFrame.position.y=1.18;rear.add(rearFrame);
+ const rearGlass=makePlate(3.28,2.12,.035,glassInner);rearGlass.position.set(.08,1.23,-.05);rear.add(rearGlass);
+ const middle=new THREE.Group();root.add(middle);
+ const midPlate=makePlate(4.95,3.45,.12,glass);midPlate.position.y=.73;middle.add(midPlate);
+ const midRim=makeRing(5.05,3.55,4.78,3.28,.13,darkMetal);midRim.position.y=.66;middle.add(midRim);
+ const frame=new THREE.Group();root.add(frame);
+ const outer=makeRing(5.8,4.05,4.65,2.98,.25,graphite);outer.position.y=.2;frame.add(outer);
+ const frontEdge=makeRing(5.78,4.03,4.62,2.95,.035,darkMetal);frontEdge.position.y=.46;frame.add(frontEdge);
+ // Central mechanism: compact housing, recessed socket and luminous insert.
+ const socket=makePlate(1.38,1.12,.55,darkMetal);socket.position.set(.05,.64,.12);root.add(socket);
+ const socketLip=makeRing(1.5,1.22,1.12,.84,.12,graphite);socketLip.position.set(.05,.96,.12);root.add(socketLip);
+ const core=new THREE.Group();root.add(core);
+ const coreBase=makePlate(.88,.72,.28,coreMat);coreBase.position.y=1.08;core.add(coreBase);
+ const coreCap=makePlate(.52,.42,.09,coreTop);coreCap.position.set(.02,1.27,-.015);core.add(coreCap);
+ const glowGeo=new THREE.SphereGeometry(.55,24,16),glowMat=new THREE.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.07,depthWrite:false});
+ const coreGlow=new THREE.Mesh(glowGeo,glowMat);coreGlow.position.y=1.18;root.add(coreGlow);
+ const links=[];
+ for(const [x,z] of [[0,-1.35],[-1.55,.18],[1.55,.18]]){
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(x*.85,1.22,z*.8),new THREE.Vector3(x*.38,1.02,z*.35),new THREE.Vector3(0,.96,0)]);
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.018,6,false),linkOff);root.add(tube);links.push(tube);
+  const pin=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),linkOff);pin.position.set(x*.85,1.22,z*.8);root.add(pin);links.push(pin)
+ }
+ // Fine structural ribs keep the object architectural without adding visual clutter.
+ for(const x of [-2.25,2.25]){const rib=makePlate(.045,2.1,.055,darkMetal);rib.position.set(x,.59,0);middle.add(rib)}
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(3.6,48),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.24,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.03;root.add(shadow);
+ parts={rear,middle,frame,core,coreMat,coreGlow,coreLight,links,linkOff,graphite,glass};
+ reset();ready=true;status.textContent="WEBGL READY · INTERACTIVE";
+}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||!renderer)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function animate(now){
+ raf=requestAnimationFrame(animate);const t=now*.001;
+ if(parts.coreGlow&&state==="idle"){parts.coreGlow.material.opacity=.055+.035*(.5+.5*Math.sin(t*2.1));parts.coreLight.intensity=1.35+.3*(.5+.5*Math.sin(t*2.1))}
+ if(parts.rear&&phase==="assembling"){
+  const p=now-phaseStart;
+  parts.rear.position.y=1.05*(1-ease(p/680));parts.rear.position.x=.22*(1-ease(p/680));parts.rear.position.z=-.2*(1-ease(p/680));
+  parts.middle.position.y=.58*(1-ease((p-360)/680));parts.middle.position.x=-.1*(1-ease((p-360)/680));
+  parts.frame.position.y=.12*(1-ease((p-760)/680));
+ }
+ if(parts.coreGlow&&state==="locking"){parts.coreLight.intensity=3.1;parts.coreGlow.material.opacity=.28}
+ renderer.render(scene,camera)
+}
+async function init(){
+ try{
+  THREE=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");
+  build();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else{cancelAnimationFrame(raf);raf=requestAnimationFrame(animate)}});
+  raf=requestAnimationFrame(animate);
+ }catch(e){console.error("Refined Three.js scene failed",e);canvas.hidden=true;fallback.style.display="grid";error.hidden=false;status.textContent="STATIC FALLBACK · WEBGL UNAVAILABLE";ready=true;activate.disabled=false;activate.addEventListener("click",()=>{if(state!=="idle")return;setState("activating");setTimeout(()=>setState("complete"),reduced?30:700)})}
+}
+init();
+</script>
+<noscript><style>.fallback{display:grid}</style><div class="error-note">JavaScript disabilitato: anteprima statica disponibile.</div></noscript>
+</body></html>
