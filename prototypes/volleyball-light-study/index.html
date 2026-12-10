@@ -150,12 +150,10 @@ function makeTerrainMesh(polygon,cache,map,terrainMaterial){
    const lon0=minLon+col*GRID_STEP,lon1=Math.min(maxLon,lon0+GRID_STEP),lonMid=(lon0+lon1)/2;
    if(!intervalContains(lonMid,outerIntervals)||holeIntervals.some(intervals=>intervalContains(lonMid,intervals)))continue;
    const samples=[[lon0,lat0],[lon1,lat0],[lon1,lat1],[lon0,lat1]];
-   const heights=samples.map(p=>elevationAt(p[0],p[1],cache));
-   if(heights.some(h=>h===null))continue;
    const start=positions.length/3;
    for(let i=0;i<4;i++){
-    const [x,z]=project([samples[i][0],samples[i][1]]),h=Math.max(-20,heights[i]);
-    positions.push(x,BASE_Y+h*HEIGHT_SCALE,z);
+    const [x,z]=project([samples[i][0],samples[i][1]]);
+    positions.push(x,BASE_Y,z);
    }
    indices.push(start,start+2,start+1,start,start+3,start+2);cells++;
   }
@@ -180,10 +178,8 @@ try{
  const ROUTE=await routeResponse.json();
  const rawLandPolygons=polygonsFromGeoJSON(LAND);
  if(!rawLandPolygons.length)throw new Error("Italy geometry contains no valid polygons");
- const terrainTileKeys=tilesForPolygons(rawLandPolygons);
- status.textContent="CARICAMENTO RILIEVO · "+terrainTileKeys.length+" TILE";
- const terrainCache=await loadTerrainTiles(terrainTileKeys);
- const terrainAvailable=terrainTileKeys.length>0&&terrainCache.size===terrainTileKeys.length;
+ // The map is intentionally planar: no elevation tiles or mountain relief are loaded.
+ const terrainAvailable=true;
  if(!Array.isArray(ROUTE.cities)||ROUTE.cities.length<4||ROUTE.cities.some(city=>!Array.isArray(city.coordinates)||city.coordinates.length!==2||!city.coordinates.every(Number.isFinite)))throw new Error("Career route data is invalid");
  const scene=new THREE.Scene();
  // The camera is on the map's south side (+Y), with geographic north kept vertical on screen (+Z).
@@ -201,21 +197,18 @@ try{
  const map=new THREE.Group();geography.add(map);
  const topMat=mat(0x303a38,.76,.18),sideMat=mat(0x151d1f,.84,.12);
  const coastMaterial=new THREE.LineBasicMaterial({color:0x91a19a,transparent:true,opacity:.30,depthWrite:false});
- const terrainMaterial=new THREE.MeshStandardMaterial({color:0x77847e,roughness:.70,metalness:.26,side:THREE.DoubleSide,depthWrite:true});
+ const terrainMaterial=new THREE.MeshStandardMaterial({color:0x77847e,roughness:.74,metalness:.20,side:THREE.DoubleSide,depthWrite:true});
  terrainMaterial.onBeforeCompile=shader=>{
   shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <begin_vertex>","#include <begin_vertex>\nvFabTerrainPosition=position;");
   shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <color_fragment>",[
    "#include <color_fragment>",
-   "float fabHeight=max(0.0,(vFabTerrainPosition.y-0.304)/0.00002);",
-   "float fabContourDistance=abs(fract(fabHeight/400.0+0.5)-0.5);",
-   "float fabContour=1.0-smoothstep(0.0,0.025,fabContourDistance);",
-   "diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.43,0.52,0.49),fabContour*0.15);",
-   "vec2 fabGrid=abs(fract(vFabTerrainPosition.xz*180.0)-0.5);",
-   "float fabGridLine=1.0-smoothstep(0.485,0.5,min(fabGrid.x,fabGrid.y));",
-   "diffuseColor.rgb*=1.0-fabGridLine*0.025;"
+   "vec2 fabGrid=abs(fract(vFabTerrainPosition.xz*150.0)-0.5);",
+   "float fabGridLine=1.0-smoothstep(0.492,0.5,min(fabGrid.x,fabGrid.y));",
+   "float fabGrain=sin(vFabTerrainPosition.x*410.0+sin(vFabTerrainPosition.z*270.0))*0.5+0.5;",
+   "diffuseColor.rgb*=1.0-fabGridLine*0.009-fabGrain*0.006;"
   ].join("\n"));
  };
- terrainMaterial.customProgramCacheKey=()=>"fab-graphite-contour-v1";
+ terrainMaterial.customProgramCacheKey=()=>"fab-flat-graphite-satin-v1";
  const scaleGeo=poly=>poly.map(project);
  const worldPolys=rawLandPolygons.map(polygon=>polygon.rings.map(scaleGeo));
  function makeLand(rings,rawPolygon){
@@ -225,7 +218,7 @@ try{
   // Graphite base silhouette with a restrained, precise extrusion.
   const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.012}),[topMat,sideMat]);
   base.rotation.x=-Math.PI/2;base.position.y=.143;map.add(base);
-  if(terrainAvailable)makeTerrainMesh(rawPolygon,terrainCache,map,terrainMaterial);
+  makeTerrainMesh(rawPolygon,null,map,terrainMaterial);
   const outer2=outer.map(([x,z])=>new THREE.Vector2(x,-z));
   const coastGeometry=new THREE.BufferGeometry().setFromPoints(outer2.map(point=>new THREE.Vector3(point.x,point.y,0)));
   const coast=new THREE.LineLoop(coastGeometry,coastMaterial);
@@ -336,7 +329,7 @@ try{
  const renderLightScene=()=>{updateCareerInfo(elapsed);beamMaterial.uniforms.uTime.value=elapsed;beamMaterial.uniforms.uArrival.value=arrivalPulse;renderer.render(scene,camera);};
  const resizeObserver=new ResizeObserver(()=>{resizeLightScene();renderLightScene();});resizeObserver.observe(stage);resizeLightScene();
  if(reduced){elapsed=0;renderLightScene();status.textContent="REDUCED MOTION / STATIC LIGHT TRACE";}
- else{status.textContent=terrainAvailable?"DEM RELIEF / LAMINAR FLOW":"GRAPHITE MAP / DEM UNAVAILABLE";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);cityLabelTime=Math.max(0,cityLabelTime-dt);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;cityLabelMaterial.opacity=cityLabelTime>.45?1:cityLabelTime/.45;if(cityPulse<=0)cityPulseMesh.visible=false;if(cityLabelTime<=0)cityLabelSprite.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
+ else{status.textContent="GRAPHITE SURFACE / LUMINOUS FLOW";const animate=()=>{requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);arrivalBrake=Math.max(0,arrivalBrake-dt);arrivalPulse=Math.max(0,arrivalPulse-dt*4.5);cityPulse=Math.max(0,cityPulse-dt/.60);cityLabelTime=Math.max(0,cityLabelTime-dt);const pulseProgress=1-cityPulse;cityPulseMesh.scale.setScalar(.045+pulseProgress*.14);cityPulseMaterial.opacity=cityPulse*.72;cityLabelMaterial.opacity=cityLabelTime>.45?1:cityLabelTime/.45;if(cityPulse<=0)cityPulseMesh.visible=false;if(cityLabelTime<=0)cityLabelSprite.visible=false;const speedScale=arrivalBrake>0?.42:1;elapsed=(elapsed+dt*.038*speedScale)%1;renderLightScene();};animate();}
  window.addEventListener("pagehide",()=>{resizeObserver.disconnect();renderer.dispose();},{once:true});
 }catch(error){fallback.textContent="Il renderer 3D non è disponibile. Verificare WebGL e la connessione necessaria a caricare Three.js; il prototipo resta isolato e non influenza il sito pubblico.";status.textContent="3D UNAVAILABLE";console.error(error);}
 </script></body></html>
