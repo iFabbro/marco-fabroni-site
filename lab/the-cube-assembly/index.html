@@ -135,11 +135,17 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    const target=phase==="activating"?0:phase==="assembling"?smooth((elapsed-delay)/duration):1;
    p.progress=Math.max(p.progress,target);
    const k=out(p.progress);
+   // Mechanical engagement: a long approach, a short alignment window,
+   // then a restrained seating movement. No added geometry or visual effects.
+   const seat=smooth((p.progress-.78)/.22);
    const arcScale=i<6?.13:i<18?.075:.045;
    const arc=new T.Vector3(Math.sin(i*1.71),Math.cos(i*1.13)*.22,Math.cos(i*1.71)).multiplyScalar(arcScale*Math.sin(Math.PI*k));
-   p.group.position.copy(p.finalPos).addScaledVector(p.offset,1-k).add(arc);
+   const seating=p.offset.clone().normalize().multiplyScalar(.012*Math.sin(Math.PI*seat));
+   p.group.position.copy(p.finalPos).addScaledVector(p.offset,1-k).add(arc).add(seating);
    const q=new T.Quaternion().slerp(p.rot,1-k);
-   p.group.quaternion.copy(p.finalQuat).multiply(q);
+   const lockAxis=i<6?new T.Vector3(0,0,1):new T.Vector3(0,1,0);
+   const lockTurn=new T.Quaternion().setFromAxisAngle(lockAxis,.028*Math.sin(Math.PI*seat));
+   p.group.quaternion.copy(p.finalQuat).multiply(lockTurn).multiply(q);
   });
   const power=phase==="activating"?1.5+elapsed/220:phase==="assembling"?2.4:phase==="locking"||phase==="transitioning"||phase==="complete"?3.4:1;
   coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="assembling"?.18:.3;coreLight.intensity=power*1.35;
