@@ -153,8 +153,8 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during assembly, then stabilizes
  // as the last corner locks seat.
- const active=phase==="activating"?out(elapsed/520):phase==="assembling"?1:phase==="locking"?.62:phase==="transitioning"?.28:phase==="complete"?.12:0;
- const pulse=phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="assembling"?1+Math.sin(t*5.2)*.055:phase==="locking"?1+Math.sin(t*3.4)*.025:1;
+ const active=reduced?0:phase==="activating"?out(elapsed/520):phase==="assembling"?1:phase==="locking"?.62:phase==="transitioning"?.28:phase==="complete"?.12:0;
+ const pulse=reduced?1:phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="assembling"?1+Math.sin(t*5.2)*.055:phase==="locking"?1+Math.sin(t*3.4)*.025:1;
  if(phase==="idle"){
   const idlePulse=1+.018*Math.sin(t*1.7);
   coreMesh.scale.setScalar(idlePulse);cageMesh.rotation.y=t*.045;innerMesh.rotation.y=-t*.08;
