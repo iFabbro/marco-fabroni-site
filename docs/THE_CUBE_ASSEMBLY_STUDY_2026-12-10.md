@@ -117,3 +117,16 @@ The fourth refinement removes a small discontinuity at the exact moment the nucl
 - Reduced-motion behavior remains unchanged; no idle parallax is introduced when reduced motion is requested.
 
 **Validation status:** source-level change applied to the isolated prototype. The user must repeat the visual check to confirm the perceived retreat is gone. No browser automation, device FPS test or Intel iMac/mobile performance test has been performed by the assistant.
+
+
+## Animation Study 05 — Frame-rate-independent core motion
+
+The fifth refinement makes the nucleus' internal rotational motion time-based rather than frame-based.
+
+- Core, cage and inner polyhedron angular velocities are now expressed per second and multiplied by the measured frame delta.
+- At 60 FPS, the angular rates preserve the previously approved visual pace; on slower or faster devices, the motion no longer speeds up or slows down with the frame rate.
+- Frame delta is capped to avoid a large rotational jump after a delayed frame or tab suspension.
+- Reset clears the frame-time reference so the next animation starts without carrying stale timing data.
+- Geometry, materials, component trajectories, camera choreography, activation timings, total sequence duration and reduced-motion behavior are unchanged.
+
+**Validation status:** source-level change only. Browser inspection, console checks, FPS measurements and device testing remain pending user verification on the reference Intel iMac and a mobile device.
