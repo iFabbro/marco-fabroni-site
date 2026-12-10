@@ -191,3 +191,32 @@ Next gate:
 - [ ] Only after user review, decide whether to integrate the renderer into the landing prototype.
 
 **Scope unchanged:** no production routes, homepage, main branch, PR, merge, hosting or deployment changes are authorized by this decision.
+
+
+## 13. Refined Three.js scene study — 10 December 2026
+
+A new experiment has been created at `lab/the-core-threejs-refined/index.html`.
+
+This is separate from both:
+- `lab/the-core-assembly/`: original approved SVG/CSS visual reference, preserved unchanged.
+- `lab/core-interaction-proof/`: first SVG vs Three.js comparison, preserved unchanged.
+
+The refined study implements:
+- [x] Three structural layers with beveled graphite frame, smoked glass planes and central socket.
+- [x] Compact lime core with restrained emissive material and point light.
+- [x] Procedural Three.js geometry; no external 3D model or texture dependency.
+- [x] Perspective camera and controlled studio lighting.
+- [x] Central semantic button as the only primary visible interaction.
+- [x] Deterministic layer assembly, lock and core-originating radial transition.
+- [x] Reset, responsive resize, pixel-ratio cap and pause while document is hidden.
+- [x] Reduced-motion short path and static fallback on WebGL initialization failure.
+- [x] Dedicated technical note: `docs/THREEJS_REFINED_STUDY_2026-12-10.md`.
+- [ ] User visual review.
+- [ ] Validate geometry and hit-target alignment across desktop/mobile.
+- [ ] Test on reference Intel iMac and modern mobile; measure initialization and frame rate.
+- [ ] Test WebGL failure/context loss and inspect console for errors.
+- [ ] Refine based on review, then decide on integration.
+
+The previous renderer decision remains: Three.js is the intended primary renderer; SVG remains the original visual baseline and fallback reference. The refined scene is still an experiment, not production-ready.
+
+**Scope unchanged:** no production routes, homepage, shared assets, main branch, PR, merge, hosting or deployment changes.
