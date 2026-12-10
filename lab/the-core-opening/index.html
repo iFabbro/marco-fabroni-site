@@ -127,7 +127,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    (homeX*sn+homeZ*c)*distance);
  camera.lookAt(0,assembly*.015,0);
  if(phase==="idle"){coreGlow.material.opacity=.045+.025*(.5+.5*Math.sin(t*2));coreLight.intensity=1.05+.2*(.5+.5*Math.sin(t*2))}
- if(["activating","assembling","locking","transitioning","complete"].includes(phase)){
+ if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
    // Closed at rest. Faces release first, then edge rails, then corner locks.
    let delay=0,duration=1450;
