@@ -2,14 +2,13 @@
 
 **Repository:** `iFabbro/marco-fabroni-site`  
 **Checkpoint:** 10 dicembre 2026  
-**Baseline `main`:** `09913e4a57e82beb2f356bb889b674b2f029c13f` (PR #82)  
-**Stato:** roadmap aggiornata proposta tramite PR; nessuna modifica al sito o alla produzione.
+**Baseline `main`:** `8e1e5ce8defa0184fc7bae2304cab60dbb88e909` (merge PR #83)  
+**Stato:** Fase 1 — Verifica e allineamento IN CORSO.
 
 ## Regole operative
 
 - Nessuna modifica diretta a `main`: lavorare su branch dedicati e tramite PR.
 - Le fasi sono sequenziali. Completare e revisionare una fase prima di iniziare la successiva.
-- L'avvio della Fase 1 è subordinato al merge di questa PR e a una conferma esplicita dell'utente.
 - Nessun merge di PR e nessun deploy senza autorizzazione esplicita.
 - Il sito resta un portfolio e uno strumento di presentazione: non suggerire offerte commerciali attive o una struttura fiscale/aziendale non confermata.
 - Non inventare clienti, incarichi, risultati, metriche, qualifiche, seniority o disponibilità commerciale.
@@ -98,11 +97,16 @@ Le PR aperte relative agli esperimenti grafici della cartina della carriera pall
 ## Checkpoint operativo — 10 dicembre 2026
 
 - [x] Definita la nuova roadmap principale in cinque fasi.
-- [x] Confermato `main` alla baseline `09913e4a57e82beb2f356bb889b674b2f029c13f`.
-- [x] Identificato `docs/ROADMAP_REFACTORING.md` come documento principale da aggiornare.
-- [ ] Revisionare e integrare questa modifica tramite PR.
-- [ ] Solo dopo il merge e una nuova conferma esplicita, avviare la Fase 1 — Verifica e allineamento.
+- [x] Integrata la roadmap tramite PR #83.
+- [x] Confermata la baseline `main` `8e1e5ce8defa0184fc7bae2304cab60dbb88e909`.
+- [x] Avviata la Fase 1 con audit in sola lettura del repository.
+- [x] Inventariati gli otto collegamenti Amazon e i quattro collegamenti Gumroad presenti in IT/EN.
+- [x] Identificata la versione del CV attualmente collegata al sito e la sua divergenza dal CV 2026 creato successivamente.
+- [ ] Verificare DNS, configurazione effettiva GitHub Pages, HTTPS e risposta live da una rete esterna verificabile.
+- [ ] Verificare le destinazioni effettive degli otto link Amazon e dei quattro link Gumroad.
+- [ ] Confermare la funzione editoriale della sezione Servizi e della sezione Pubblicazioni.
+- [ ] Integrare il CV 2026 dopo aver recuperato il PDF effettivo e verificato il contenuto.
 
-**Prossima attività autorizzata:** completare la revisione di questa PR documentale. La Fase 1 non è ancora iniziata.
+**Stato Fase 1:** IN CORSO. La baseline tecnica aggiornata e le evidenze dell'audit sono registrate nel documento `docs/BASELINE_TECNICA_SITO_2026-12-10.md`. Restano aperte le verifiche esterne non eseguibili dagli strumenti disponibili e le decisioni editoriali del proprietario.
 
-**Produzione:** nessuna modifica al codice del sito, alle configurazioni, ai servizi esterni o alla pubblicazione è inclusa in questo checkpoint.
+**Produzione:** nessuna modifica al codice del sito, alle configurazioni, ai servizi esterni o alla pubblicazione è inclusa in questa fase.

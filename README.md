@@ -1,8 +1,8 @@
 # Marco Fabroni — Personal Website
 
-Bilingual professional portfolio (Italian / English), built with static HTML, shared CSS and vanilla JavaScript, and published through GitHub Pages.
+Bilingual professional portfolio (Italian / English), built with static HTML, shared CSS and vanilla JavaScript. The repository documentation identifies GitHub Pages as the publishing platform; the effective Pages and DNS configuration must be checked before assuming the live deployment state.
 
-Production website: https://marcofabroni.com
+Production domain configured in the repository: https://marcofabroni.com
 
 ## Project principles
 
@@ -20,15 +20,16 @@ Production website: https://marcofabroni.com
 - `case-studies/` and `en/case-studies/`: project case studies.
 - `assets/`: shared styles, scripts, images and other static assets.
 - `docs/`: technical baselines, project decisions and active roadmaps.
-- `.github/workflows/`: repository checks and deployment workflows.
+- `.github/workflows/`: repository checks. Check the current workflow files before assuming how validation or deployment is configured.
 
-The site has no mandatory frontend framework or build step. Check the current workflow files before assuming how validation or deployment is configured.
+The site has no mandatory frontend framework or build step.
 
 ## Active project documentation
 
-- [Unified refactoring roadmap](docs/ROADMAP_REFACTORING.md) — current scope, priorities, phases, acceptance criteria and operational checkpoint.
-- [Technical baseline, 8 December 2026](docs/BASELINE_TECNICA_SITO_2026-12-08.md) — historical technical snapshot; verify against current `main` before relying on it.
-- [Post-launch roadmap archive](docs/ROADMAP_POST_LANCIO.md) — superseded by the unified roadmap.
+- [Main portfolio roadmap](docs/ROADMAP_REFACTORING.md) — current scope, priorities, phases, acceptance criteria and operational checkpoint.
+- [Technical baseline, 10 December 2026](docs/BASELINE_TECNICA_SITO_2026-12-10.md) — current repository snapshot, verified findings and unresolved hosting/content checks.
+- [Historical technical baseline, 8 December 2026](docs/BASELINE_TECNICA_SITO_2026-12-08.md) — pre-PR #80 snapshot; superseded for current-state decisions.
+- [Post-launch roadmap archive](docs/ROADMAP_POST_LANCIO.md) — superseded by the main roadmap.
 - [Visual redesign roadmap archive](docs/ROADMAP_VISUAL_REDESIGN.md) — historical and cancelled workstream; not an active specification.
 
 ## Development workflow
