@@ -165,3 +165,29 @@ Isolated technical comparison created at `lab/core-interaction-proof/index.html`
 - [ ] Decide whether Three.js provides a meaningful quality improvement over SVG.
 
 **Limitations:** Three.js is loaded from jsDelivr and therefore requires network access. The SVG renderer does not. This is a technical proof, not the final landing implementation; the transition is visualized but navigation is intentionally withheld in this harness. No existing prototype files were replaced. No production routes, main branch, PR, merge or deployment were changed.
+
+
+## 12. Renderer decision after user visual review — 10 December 2026
+
+The user reviewed the isolated SVG vs Three.js comparison and confirmed that **Three.js produces a perceptible improvement in core quality and depth**.
+
+**Decision:** proceed with Three.js as the primary renderer for the final THE CORE object. This is a qualitative visual decision based on the user's direct inspection of the proof, not a claim of measured performance superiority.
+
+Implementation constraints:
+- Preserve the existing `lab/the-core-assembly/` SVG/CSS prototype as the visual baseline and fallback reference; do not discard or overwrite it.
+- Keep an SVG/static fallback for WebGL unavailable, initialization failure and reduced-motion paths.
+- Keep the interaction state machine and transition orchestration independent from the renderer.
+- Do not carry over the proof's rough geometry as final art direction without refinement; the production-quality Three.js object must retain the approved Core Assembly / Monolith visual language.
+- Avoid unnecessary post-processing and continuously animated effects; optimize for the reference Intel iMac and mobile.
+- Keep Three.js pinned and loaded in a controlled way; CDN dependency and offline behavior must be evaluated before release.
+- The current proof is a renderer-selection aid, not production-ready code.
+
+Next gate:
+- [ ] Build a refined Three.js core scene inside a separate implementation experiment, preserving the existing SVG baseline.
+- [ ] Match the approved assembly proportions and refine bevels, glass, graphite materials, controlled lime emission and soft contact shadows.
+- [ ] Connect the shared state machine to real layer transforms and core lighting, not CSS-only placeholder timing.
+- [ ] Verify keyboard/touch activation, reduced motion, WebGL failure and no-script fallback.
+- [ ] Test actual rendering on the reference Intel iMac and modern mobile; record FPS, load behavior and visual issues.
+- [ ] Only after user review, decide whether to integrate the renderer into the landing prototype.
+
+**Scope unchanged:** no production routes, homepage, main branch, PR, merge, hosting or deployment changes are authorized by this decision.
