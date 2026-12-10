@@ -66,7 +66,7 @@ La pagina `carriera-pallavolistica/index.html` contiene un renderer Three.js aut
 - percorso e dati caricati da JSON locali;
 - gestione di `prefers-reduced-motion`, che evita il loop animato e renderizza una scena statica.
 
-Il codice 3D è incorporato nella pagina carriera, non è un modulo condiviso o una libreria interna riutilizzabile. Il fallback in caso di errore imposta un attributo diagnostico e scrive in console; non costituisce da solo un fallback visivo completo. La pagina include inoltre funzioni per dati altimetrici remoti, ma i commenti e il flusso attuale dichiarano che il renderer pubblicato non carica DEM o rilievi.
+Il codice 3D è incorporato nella pagina carriera, non è un modulo condiviso o una libreria interna riutilizzabile. Il fallback in caso di errore imposta un attributo diagnostico e scrive in console; non costituisce da solo un fallback visivo completo. Il modulo contiene inoltre il caricamento concorrente di tile altimetriche Terrarium da AWS S3: questa dipendenza remota appartiene alla mappa e non va trasferita nel nuovo progetto.
 
 **Conclusione:** esiste esperienza concreta con Three.js/WebGL e shader, ma il renderer della carriera non va copiato integralmente: mappa, dati, geometria e animazione sono specifici di quel progetto.
 
@@ -86,7 +86,9 @@ La sorgente SVG/JavaScript dell'interazione lampada-cordicella non è presente i
 - Sito personale: tre screenshot (circa 136–244 KB ciascuno).
 - STMAA: quattro screenshot (circa 171–299 KB ciascuno).
 - Non risultano nel percorso `assets` modelli 3D, texture, environment map, HDRI o font locali.
-- In `assets/js` è presente soltanto `gallery-lightbox.js`; il renderer Three.js della carriera è inline.
+- Inventario dimensionale verificato sulla Git tree del commit: favicon SVG 524 B; social preview PNG 7.335 B e SVG 1.585 B; screenshot personal website 136–244 KB; screenshot Caronno 377–804 KB; immagine lamp intro Caronno 1.166.961 B; screenshot STMAA 171–299 KB; CV PDF 73.466 B.
+- Dati carriera: `career-route.json` 19.967 B e `italy-natural-earth-10m.json` 111.465 B.
+- In `assets/js` è presente soltanto `gallery-lightbox.js` (2.617 B); il renderer Three.js della carriera è inline.
 
 ## 4. CI, SEO e vincoli d'integrazione
 
@@ -152,6 +154,8 @@ Questa scelta mantiene la homepage canonica, riduce il rischio SEO e limita l'im
 - [x] Case study Caronno e disponibilità del solo screenshot lampada nel repository verificati.
 - [x] Workflow CI e metadati SEO esaminati.
 - [x] Raccomandazione d'integrazione formulata.
+- [x] Inventario file e dimensioni degli asset verificato.
+- [x] Lifecycle Three.js e dipendenze runtime esterne controllati (Three.js via jsDelivr; tile altimetriche via AWS S3; ResizeObserver; reduced motion; cleanup pagehide).
 - [ ] Art direction e storyboard da approvare.
 - [ ] Prototipo isolato non ancora avviato.
 
