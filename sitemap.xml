@@ -84,4 +84,16 @@
   <url>
     <loc>https://marcofabroni.com/carriera-pallavolistica/</loc>
   </url>
+  <url>
+    <loc>https://marcofabroni.com/case-studies/volleyball-career-experience.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/volleyball-career-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html"/>
+  </url>
+  <url>
+    <loc>https://marcofabroni.com/en/case-studies/volleyball-career-experience.html</loc>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/volleyball-career-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html"/>
+  </url>
 </urlset>

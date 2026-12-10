@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Case study of the interactive volleyball career prototype: visual direction, 3D map, Three.js, WebGL shaders, chronological data and documented iterations.">
+  <link rel="canonical" href="https://marcofabroni.com/en/case-studies/volleyball-career-experience.html">
+  <link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html">
+  <link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/volleyball-career-experience.html">
+  <link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html">
+  <link rel="stylesheet" href="../../styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:title" content="Volleyball Career — Interactive 3D Experience | Marco Fabroni">
+  <meta property="og:description" content="From visual study to interactive map: design, Three.js development, data and verification of the volleyball career prototype.">
+  <meta property="og:url" content="https://marcofabroni.com/en/case-studies/volleyball-career-experience.html">
+  <meta property="og:site_name" content="Marco Fabroni">
+  <meta property="og:image" content="https://marcofabroni.com/assets/images/social-preview.png">
+  <title>Volleyball Career — Interactive 3D Experience | Marco Fabroni</title>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<main class="detail-page" id="main-content">
+  <nav class="detail-nav"><a href="../">← MARCO FABRONI</a><a href="../#projects">All projects</a><a href="../../case-studies/volleyball-career-experience.html" lang="it">IT</a></nav>
+  <section class="detail-hero">
+    <div class="detail-eyebrow">CASE STUDY · CREATIVE DEVELOPMENT · THREE.JS · WEBGL · DATA VISUALIZATION</div>
+    <h1>Turning a sporting career into an interactive experience</h1>
+    <p class="detail-lead">I designed and developed a web experience that tells the story of my volleyball career through an interactive map of Italy. The work evolved from isolated visual studies into a data-driven system: a luminous route travels through 21 chronological stops and synchronizes the narrative with each club and season.</p>
+    <div class="detail-actions"><a class="button button-primary" href="../../carriera-pallavolistica/">Explore the interactive career ↗</a><a class="button button-outline" href="../#projects">All projects</a></div>
+  </section>
+  <section class="detail-section">
+    <h2>The result</h2>
+    <p>The final page combines a three-dimensional map of Italy, a continuous luminous route and an information panel that follows the active stop. The sequence contains 21 chronological stints and 28 season records: returns to the same city remain separate stops because they represent different moments in the career.</p>
+    <p>The map is not merely decorative. The route, its progression and the information panel share the same data model. When the luminous head reaches a stop, the panel displays the club, seasons and available league level; disputed information is never completed by assumption.</p>
+  </section>
+  <section class="detail-section">
+    <h2>From concept to iterations</h2>
+    <p>Development was organised into separate branches and pull requests, keeping experiments isolated and making it possible to compare directions before consolidating the final one.</p>
+    <ul class="detail-list">
+      <li><strong>Motion study:</strong> an initial SVG prototype tested continuous volleyball movement over a stylised map of Italy, using Catmull–Rom interpolation, a flight arc, a responsive shadow and pause/restart controls. Its points were illustrative, not biographical data.</li>
+      <li><strong>3D visual direction:</strong> subsequent studies explored Italian geography, graphite materials, lighting and composition with Three.js. The ball and physics simulation were evaluated as possible directions, but were not retained in the published result.</li>
+      <li><strong>Finding the final visual language:</strong> the project moved towards a single acid-green luminous flow over a flat cartographic surface. Procedural relief, DEM data and details that did not improve route readability were removed.</li>
+      <li><strong>Data integration:</strong> the illustrative route was replaced with real cities and chronological stops, organised into separate entities connected through explicit references.</li>
+      <li><strong>Interaction refinement:</strong> stop synchronization, arrival signals, city names, promotion markers and the team information panel were developed and reviewed in separate steps.</li>
+    </ul>
+  </section>
+  <section class="detail-section detail-columns">
+    <div>
+      <h2>Technical architecture</h2>
+      <p>The renderer uses JavaScript and Three.js 0.169.0. WebGL handles the scene, extruded map geometry, materials and route rendering. A closed Catmull–Rom curve generates the trajectory; a single tube and fragment shader control the luminous head and its wake, clipping fragments ahead of the direction of travel.</p>
+      <ul class="detail-list">
+        <li>Three.js, WebGLRenderer and GLSL shaders.</li>
+        <li>Natural Earth 1:10m cartographic geometry, including mainland Italy, Sicily and Sardinia.</li>
+        <li>Catmull–Rom curve and arc-length progression.</li>
+        <li>Reusable CanvasTexture and Sprite objects for arrival labels.</li>
+        <li>ResizeObserver, responsive layout and <code>prefers-reduced-motion</code> fallback.</li>
+        <li>Separate JSON files for career data and cartographic geometry.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Data model</h2>
+      <p>The model separates clubs, locations, seasons and chronological stops. Each stop references the relevant entities; the renderer uses an ordered coordinate projection while preserving repeated visits to the same city as distinct events.</p>
+      <p>Runtime checks validate stop order and consistency between clubs, locations, seasons and map vertices. Synchronization uses the same arc-length samples as the route itself, preventing a repeated city from being matched to the wrong segment.</p>
+    </div>
+  </section>
+  <section class="detail-section">
+    <h2>Problems solved and design decisions</h2>
+    <ul class="detail-list">
+      <li><strong>Flow continuity:</strong> the shader clips fragments ahead of the luminous head. Cyclic wrapping keeps the wake continuous across the last-to-first transition.</li>
+      <li><strong>Precise synchronization:</strong> searching for the nearest point on the curve proved unreliable when a city appeared more than once. It was replaced with thresholds derived from chronological control-point indices and converted into the arc-length domain.</li>
+      <li><strong>Visual hierarchy:</strong> the map keeps a restrained graphite/sage surface; lime is reserved for the route and arrival signals. City names appear only when a stop is reached.</li>
+      <li><strong>Uncertain information:</strong> conflicting league levels remain explicitly marked for verification. City coordinates are approximate urban references, not verified venue coordinates.</li>
+    </ul>
+  </section>
+  <section class="detail-section">
+    <h2>Verification and limitations</h2>
+    <p>Static checks covered JSON structure, entity references, alignment between the 21 stops and renderer vertices, and consistency guards. Visual iterations were reviewed in a local browser on desktop and mobile; the final map composition and information panel behaviour were confirmed before integration into the website.</p>
+    <p>Natural Earth geometry is generalized cartography. City coordinates are approximate. For the 1997–99 Lube period, available sources disagree on league levels: the page retains an explicit verification status rather than assigning an unsupported category. The closed route exists to keep the animation continuous and does not represent a real-world journey.</p>
+    <p>The published version does not include ball physics, DEM terrain relief, camera animation or decorative particles. Those were design explorations, not features of the final experience.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Development process</h2>
+    <p>The work was managed through thematic branches and pull requests, isolating changes to visual direction, data modelling, synchronization, labels and layout. The technical history is available in the main revisions:</p>
+    <ul class="detail-list">
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/56" target="_blank" rel="noopener noreferrer">PR #56 — initial SVG motion study</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/59" target="_blank" rel="noopener noreferrer">PR #59 — B1 3D visual study</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/64" target="_blank" rel="noopener noreferrer">PR #64 — luminous flow and 21-stop data model</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/67" target="_blank" rel="noopener noreferrer">PR #67 — arc-length stop synchronization</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/72" target="_blank" rel="noopener noreferrer">PR #72 — alignment with the site design system</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/74" target="_blank" rel="noopener noreferrer">PR #74 — city arrival labels</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/79" target="_blank" rel="noopener noreferrer">PR #79 — team panel and map refinement</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/80" target="_blank" rel="noopener noreferrer">PR #80 — integration of the Career page into the website</a></li>
+    </ul>
+    <p>The interactive page is the public result of this process: <a href="../../carriera-pallavolistica/">Volleyball career ↗</a>.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Stack</h2>
+    <div class="tags"><span>JavaScript</span><span>Three.js 0.169</span><span>WebGL</span><span>GLSL</span><span>Natural Earth</span><span>JSON</span><span>HTML5</span><span>CSS3</span><span>GitHub Actions</span></div>
+  </section>
+</main>
+</body>
+</html>
