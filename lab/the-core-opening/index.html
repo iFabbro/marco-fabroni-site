@@ -59,7 +59,7 @@ function addAnimated(group,finalPos,finalQuat,offset,rot,kind,hingeAngle=0){grou
 function makeFace(normal,index,materials){
  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
  const group=new T.Group();root.add(group);
- const hingeX=index%2===0?.91:-.91;
+ const hingeX = index % 2 === 0 ? 0.91 : -0.91;
  const panel=new T.Group();panel.position.x=-hingeX;group.add(panel);
  // Three compact satin knuckles and a slim pin make the hinge axis legible.
  for(const y of [-.58,0,.58]){const k=new T.Mesh(new T.CylinderGeometry(.052,.052,.22,12),materials.satin);k.position.set(0,y,0);group.add(k)}
