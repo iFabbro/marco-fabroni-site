@@ -11,12 +11,12 @@ Replace the previous stack-of-planes reading with a recognisable, incomplete cub
 
 ## Constructed geometry
 
-- Six independent face groups, each built from a substantial dark backing, inset translucent plate, four machined perimeter rails and corner fasteners.
+- Six independent face groups, each built from bevelled extruded structural geometry, an inset translucent plate, four machined perimeter rails and corner fasteners.
 - Face groups are oriented from a local +Z plane onto the six cube normals using quaternions.
 - Twelve edge rails bridge the eight cube vertices.
 - Eight independent corner-lock blocks with contact pins.
 - A central metal cage, emissive polyhedral nucleus, inner light element and restrained glow volume.
-- Perspective camera and studio key, fill, rim and hemispheric lighting.
+- Perspective camera and studio key, fill, rim and hemispheric lighting; a soft shadow receiver and real shadow-map support for contact/depth cues.
 
 The face frames have real thickness and visible edge treatment. The assembly includes separate face, edge and corner groups rather than six monolithic cubes.
 
