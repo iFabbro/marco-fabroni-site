@@ -203,11 +203,8 @@ try{
  const coastMaterial=new THREE.LineBasicMaterial({color:0x91a19a,transparent:true,opacity:.30,depthWrite:false});
  const terrainMaterial=new THREE.MeshStandardMaterial({color:0x77847e,roughness:.70,metalness:.26,side:THREE.DoubleSide,depthWrite:true});
  terrainMaterial.onBeforeCompile=shader=>{
-  shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>
-varying vec3 vFabTerrainPosition;").replace("#include <begin_vertex>","#include <begin_vertex>
-vFabTerrainPosition=position;");
-  shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>
-varying vec3 vFabTerrainPosition;").replace("#include <color_fragment>",[
+  shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <begin_vertex>","#include <begin_vertex>\nvFabTerrainPosition=position;");
+  shader.fragmentShader=shader.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vFabTerrainPosition;").replace("#include <color_fragment>",[
    "#include <color_fragment>",
    "float fabHeight=max(0.0,(vFabTerrainPosition.y-0.304)/0.00002);",
    "float fabContourDistance=abs(fract(fabHeight/400.0+0.5)-0.5);",
@@ -225,7 +222,7 @@ varying vec3 vFabTerrainPosition;").replace("#include <color_fragment>",[
   const outer=rings[0],holes=rings.slice(1);
   const shape=new THREE.Shape();shape.moveTo(outer[0][0],-outer[0][1]);for(let i=1;i<outer.length;i++)shape.lineTo(outer[i][0],-outer[i][1]);shape.closePath();
   for(const hole of holes){const path=new THREE.Path();path.moveTo(hole[0][0],-hole[0][1]);for(let i=1;i<hole.length;i++)path.lineTo(hole[i][0],-hole[i][1]);path.closePath();shape.holes.push(path);}
-  // Natural olive-earth base silhouette with a restrained, precise extrusion.
+  // Graphite base silhouette with a restrained, precise extrusion.
   const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.012}),[topMat,sideMat]);
   base.rotation.x=-Math.PI/2;base.position.y=.143;map.add(base);
   if(terrainAvailable)makeTerrainMesh(rawPolygon,terrainCache,map,terrainMaterial);
