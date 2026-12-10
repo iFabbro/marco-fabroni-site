@@ -4,7 +4,7 @@
 **Work branch:** feature/landing-page-core-cinematic  
 **Base:** main (repository default branch at branch creation)  
 **Objective created:** 10 December 2026  
-**Status:** APPROVED CONCEPT — DESIGN AND TECHNICAL DISCOVERY NOT STARTED  
+**Status:** ART DIRECTION PROPOSALS READY — USER SELECTION PENDING  
 **Production:** unchanged; no deployment authorized.
 
 ## 1. Obiettivo
@@ -191,12 +191,15 @@ La landing sarà accettabile solo se:
 - [x] Obiettivo e criteri iniziali registrati in questo documento.
 - [x] Ricognizione tecnica del repository e inventario degli asset completati.
 - [ ] Configurazione effettiva hosting/DNS e baseline Lighthouse/Core Web Vitals (non bloccanti per la direzione artistica; da verificare prima del rilascio).
-- [ ] Art direction e storyboard.
+- [x] Tre tavole di art direction definite: Monolith, Interlock, Core Assembly.
+- [x] Raccomandazione preliminare: Core Assembly con la sintesi visiva del Monolith.
+- [ ] Selezione/approvazione della direzione visiva da parte dell'utente.
 - [ ] Prototipo isolato.
 - [ ] Revisione e approvazione del prototipo.
 - [ ] Integrazione IT/EN.
 - [ ] QA, PR e decisione di rilascio.
 
+**Art direction:** [Tre tavole e storyboard](ART_DIRECTION_THE_CORE_2026-12-10.md).  
 **Ricognizione tecnica:** [Ricognizione tecnica](AUDIT_TECNICO_LANDING_2026-12-10.md).
 
-**Stato:** ricognizione del repository completata; nessun codice della landing è stato implementato. main e la produzione non sono stati modificati. Il prossimo gate è l'approvazione della direzione artistica.
+**Stato:** ricognizione tecnica e proposte visive completate. Nessun codice della landing è stato implementato. main e la produzione non sono stati modificati. Il prossimo gate è la selezione/approvazione della direzione visiva.
