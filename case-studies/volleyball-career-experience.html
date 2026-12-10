@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Case study del prototipo interattivo della carriera pallavolistica: progettazione visiva, mappa 3D, Three.js, shader WebGL, dati cronologici e iterazioni documentate.">
+  <link rel="canonical" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html">
+  <link rel="alternate" hreflang="it-IT" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html">
+  <link rel="alternate" hreflang="en" href="https://marcofabroni.com/en/case-studies/volleyball-career-experience.html">
+  <link rel="alternate" hreflang="x-default" href="https://marcofabroni.com/case-studies/volleyball-career-experience.html">
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Volleyball Career — Interactive 3D Experience | Marco Fabroni">
+  <meta property="og:description" content="Dallo studio visivo alla mappa interattiva: progettazione, sviluppo Three.js, dati e verifiche del prototipo della carriera pallavolistica.">
+  <meta property="og:url" content="https://marcofabroni.com/case-studies/volleyball-career-experience.html">
+  <meta property="og:site_name" content="Marco Fabroni">
+  <meta property="og:image" content="https://marcofabroni.com/assets/images/social-preview.png">
+  <title>Volleyball Career — Interactive 3D Experience | Marco Fabroni</title>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Vai al contenuto</a>
+<main class="detail-page" id="main-content">
+  <nav class="detail-nav"><a href="../index.html">← MARCO FABRONI</a><a href="../index.html#progetti">Tutti i progetti</a><a href="../en/case-studies/volleyball-career-experience.html" lang="en">EN</a></nav>
+  <section class="detail-hero">
+    <div class="detail-eyebrow">CASE STUDY · CREATIVE DEVELOPMENT · THREE.JS · WEBGL · DATA VISUALIZATION</div>
+    <h1>Una carriera sportiva trasformata in un’esperienza interattiva</h1>
+    <p class="detail-lead">Ho progettato e sviluppato un’esperienza web che racconta il mio percorso nella pallavolo attraverso una mappa interattiva dell’Italia. Il lavoro è passato da studi visivi isolati a un sistema data-driven: una traccia luminosa attraversa 21 tappe cronologiche e sincronizza il racconto con le informazioni di ogni squadra e stagione.</p>
+    <div class="detail-actions"><a class="button button-primary" href="../carriera-pallavolistica/">Esplora la carriera interattiva ↗</a><a class="button button-outline" href="../index.html#progetti">Tutti i progetti</a></div>
+  </section>
+  <section class="detail-section">
+    <h2>Il risultato</h2>
+    <p>La pagina finale combina una cartina italiana tridimensionale, un percorso luminoso continuo e una scheda che segue la tappa raggiunta. La sequenza comprende 21 permanenze cronologiche e 28 record di stagione: i ritorni nella stessa città restano tappe distinte, perché rappresentano momenti diversi della carriera.</p>
+    <p>La mappa non è un semplice elemento decorativo: percorso, progressione e pannello informativo condividono lo stesso modello di dati. Quando la punta luminosa raggiunge una tappa, la scheda mostra la società, le stagioni e la categoria disponibile; le informazioni controverse non vengono completate per supposizione.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Dall’idea alle iterazioni</h2>
+    <p>Lo sviluppo è stato organizzato in branch e pull request separati, così da isolare gli esperimenti e poter confrontare le direzioni prima di consolidare quella definitiva.</p>
+    <ul class="detail-list">
+      <li><strong>Studio del movimento:</strong> un primo prototipo SVG ha verificato il movimento continuo di una pallina su una sagoma stilizzata dell’Italia, con interpolazione Catmull–Rom, arco di volo, ombra reattiva e controlli di pausa e riavvio. I punti erano dimostrativi, non dati biografici.</li>
+      <li><strong>Direzione visiva 3D:</strong> gli studi successivi hanno esplorato geometria italiana, materiali graphite, illuminazione e composizione tramite Three.js. La pallina e la simulazione fisica sono state valutate come direzioni, non mantenute nel risultato pubblicato.</li>
+      <li><strong>Ricerca della forma definitiva:</strong> il percorso si è spostato verso un unico flusso luminoso verde acido su una superficie cartografica planare. Sono stati rimossi rilievo procedurale, DEM e dettagli che non contribuivano alla leggibilità della traiettoria.</li>
+      <li><strong>Integrazione dei dati:</strong> la traccia dimostrativa è stata sostituita da città e tappe reali, organizzate in entità separate e collegate da riferimenti espliciti.</li>
+      <li><strong>Rifinitura dell’interazione:</strong> sincronizzazione delle tappe, segnali di arrivo, nomi delle città, medaglie promozione e scheda squadra sono stati sviluppati e verificati in passaggi indipendenti.</li>
+    </ul>
+  </section>
+  <section class="detail-section detail-columns">
+    <div>
+      <h2>Architettura tecnica</h2>
+      <p>Il renderer è realizzato con JavaScript e Three.js 0.169.0. WebGL gestisce la scena, la geometria estrusa della cartina, i materiali e il rendering del percorso. Una curva Catmull–Rom chiusa genera la traiettoria; un singolo tubo e uno shader fragment controllano la punta luminosa e la scia, eliminando i frammenti davanti alla direzione di avanzamento.</p>
+      <ul class="detail-list">
+        <li>Three.js, WebGLRenderer e shader GLSL.</li>
+        <li>Geometria cartografica Natural Earth 1:10m, con continente, Sicilia e Sardegna.</li>
+        <li>Catmull–Rom e progressione arc-length per la traiettoria.</li>
+        <li>CanvasTexture e Sprite riutilizzabili per le etichette di arrivo.</li>
+        <li>ResizeObserver, layout responsive e fallback <code>prefers-reduced-motion</code>.</li>
+        <li>File JSON separati per dati della carriera e geometria cartografica.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Modello dei dati</h2>
+      <p>Il modello distingue società, località, stagioni e tappe cronologiche. Ogni tappa contiene riferimenti alle entità pertinenti; il renderer usa una proiezione ordinata delle coordinate, mantenendo distinte le ricorrenze della stessa città.</p>
+      <p>Controlli runtime verificano l’ordine delle tappe e la coerenza tra società, località, stagioni e vertici della mappa. La sincronizzazione usa gli stessi campioni di lunghezza d’arco del percorso: evita che una città ripetuta venga associata al tratto sbagliato.</p>
+    </div>
+  </section>
+  <section class="detail-section">
+    <h2>Problemi affrontati e decisioni</h2>
+    <ul class="detail-list">
+      <li><strong>Continuità del flusso:</strong> lo shader applica un clipping netto davanti alla punta luminosa. Il wrapping ciclico mantiene continua la scia anche nel passaggio dall’ultima alla prima coordinata.</li>
+      <li><strong>Sincronizzazione precisa:</strong> la ricerca del punto più vicino sulla curva si è rivelata inaffidabile in presenza di città ripetute. È stata sostituita da soglie ricavate dagli indici cronologici dei punti di controllo e convertite nel dominio arc-length.</li>
+      <li><strong>Gerarchia visiva:</strong> la cartina mantiene una superficie graphite/sage sobria; il lime è riservato al percorso e ai segnali di arrivo. I nomi delle città compaiono solo quando la tappa viene raggiunta.</li>
+      <li><strong>Informazioni non certe:</strong> le categorie in conflitto restano esplicitamente da verificare. Le coordinate sono riferimenti approssimati ai centri urbani, non coordinate certificate degli impianti.</li>
+    </ul>
+  </section>
+  <section class="detail-section">
+    <h2>Verifiche e limiti</h2>
+    <p>Le verifiche statiche hanno controllato la struttura JSON, i riferimenti tra entità, la corrispondenza tra le 21 tappe e i vertici del renderer e la presenza dei controlli di coerenza. Le iterazioni visive sono state provate nel browser locale su desktop e mobile; la composizione finale della mappa e il comportamento della scheda sono stati confermati prima dell’integrazione nel sito.</p>
+    <p>La geometria Natural Earth è cartografia generalizzata. Le coordinate delle città sono approssimate. Per il periodo Lube 1997–99 le fonti disponibili non concordano sulle categorie: la pagina mantiene la dicitura di verifica, senza attribuire un livello non dimostrato. Il percorso chiuso serve alla continuità dell’animazione e non rappresenta un itinerario geografico reale.</p>
+    <p>La versione pubblicata non contiene simulazione fisica del pallone, rilievo altimetrico DEM, animazione della camera o particelle decorative: sono state esplorazioni progettuali e non caratteristiche del prodotto finale.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Processo di sviluppo</h2>
+    <p>Il lavoro è stato gestito tramite branch tematici e pull request, con modifiche isolate per la direzione visiva, il modello dati, la sincronizzazione, le etichette e il layout. La cronologia tecnica è consultabile nelle principali revisioni:</p>
+    <ul class="detail-list">
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/56" target="_blank" rel="noopener noreferrer">PR #56 — primo studio SVG del movimento</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/59" target="_blank" rel="noopener noreferrer">PR #59 — studio visivo 3D B1</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/64" target="_blank" rel="noopener noreferrer">PR #64 — flusso luminoso e modello delle 21 tappe</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/67" target="_blank" rel="noopener noreferrer">PR #67 — sincronizzazione arc-length delle tappe</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/72" target="_blank" rel="noopener noreferrer">PR #72 — armonizzazione con il design system</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/74" target="_blank" rel="noopener noreferrer">PR #74 — etichette delle città all’arrivo</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/79" target="_blank" rel="noopener noreferrer">PR #79 — rifinitura della scheda squadra e della cartina</a></li>
+      <li><a href="https://github.com/iFabbro/marco-fabroni-site/pull/80" target="_blank" rel="noopener noreferrer">PR #80 — integrazione della pagina Carriera nel sito</a></li>
+    </ul>
+    <p>La pagina interattiva è il risultato pubblico di questo percorso: <a href="../carriera-pallavolistica/">Carriera pallavolistica ↗</a>.</p>
+  </section>
+  <section class="detail-section">
+    <h2>Stack</h2>
+    <div class="tags"><span>JavaScript</span><span>Three.js 0.169</span><span>WebGL</span><span>GLSL</span><span>Natural Earth</span><span>JSON</span><span>HTML5</span><span>CSS3</span><span>GitHub Actions</span></div>
+  </section>
+</main>
+</body>
+</html>
