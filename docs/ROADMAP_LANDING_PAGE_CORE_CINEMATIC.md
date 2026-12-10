@@ -197,6 +197,6 @@ La landing sarà accettabile solo se:
 - [ ] Integrazione IT/EN.
 - [ ] QA, PR e decisione di rilascio.
 
-**Baseline tecnica:** [BASELINE_LANDING_PAGE_CORE_CINEMATIC_2026-12-10.md](BASELINE_LANDING_PAGE_CORE_CINEMATIC_2026-12-10.md).
+**Ricognizione tecnica:** [Ricognizione tecnica](AUDIT_TECNICO_LANDING_2026-12-10.md).
 
 **Stato:** ricognizione del repository completata; nessun codice della landing è stato implementato. main e la produzione non sono stati modificati. Il prossimo gate è l'approvazione della direzione artistica.
