@@ -129,7 +129,6 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
           from urllib.parse import urlparse
-          import re
           import xml.etree.ElementTree as ET
 
           BASE = "https://marcofabroni.com"
@@ -190,7 +189,7 @@ jobs:
               errors.append("404.html: file missing")
           else:
               content = error_page.read_text(encoding="utf-8")
-              if not re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\']noindex,follow["\\']', content, re.I):
+              if 'name="robots" content="noindex,follow"' not in content:
                   errors.append("404.html: must be marked noindex,follow")
               for target in ('href="/"', 'href="/en/"'):
                   if target not in content:
