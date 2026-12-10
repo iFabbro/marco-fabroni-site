@@ -71,9 +71,11 @@ try{
  // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
  const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
- const topMat=mat(0x252e30,.74,.2),sideMat=mat(0x0b1115,.82,.24);
- const coastMaterial=new THREE.LineBasicMaterial({color:0xa8b8ad,transparent:true,opacity:.58});
- const contourMaterial=new THREE.LineBasicMaterial({color:0x91a69a,transparent:true,opacity:.2,depthWrite:false});
+ const topMat=new THREE.MeshPhysicalMaterial({color:0x293436,roughness:.62,metalness:.24,clearcoat:.2,clearcoatRoughness:.76});
+ const sideMat=new THREE.MeshPhysicalMaterial({color:0x0a1114,roughness:.78,metalness:.28,clearcoat:.08,clearcoatRoughness:.9});
+ const coastMaterial=new THREE.LineBasicMaterial({color:0xb8c9bd,transparent:true,opacity:.48,depthWrite:false});
+ const contourMinorMaterial=new THREE.LineBasicMaterial({color:0x91a69a,transparent:true,opacity:.105,depthWrite:false});
+ const contourMajorMaterial=new THREE.LineBasicMaterial({color:0xb2c5b7,transparent:true,opacity:.2,depthWrite:false});
  const scaleGeo=poly=>poly.map(project);
  const worldPolys=LAND.features.flatMap(feature=>{const geometry=feature.geometry;if(geometry.type==="Polygon")return [geometry.coordinates.map(scaleGeo)];if(geometry.type==="MultiPolygon")return geometry.coordinates.map(polygon=>polygon.map(scaleGeo));return [];});
  function makeLand(rings){
@@ -94,13 +96,14 @@ try{
   for(const point of outer2){minX=Math.min(minX,point.x);maxX=Math.max(maxX,point.x);minY=Math.min(minY,point.y);maxY=Math.max(maxY,point.y);}
   const pointInRing=(point,ring)=>{let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a.y>point.y)!==(b.y>point.y)&&point.x<(b.x-a.x)*(point.y-a.y)/(b.y-a.y)+a.x)inside=!inside;}return inside;};
   const insideLand=point=>pointInRing(point,outer2)&&!holes2.some(hole=>pointInRing(point,hole));
-  const field=(x,y)=>Math.sin(x*1.12+Math.sin(y*.82)*.72)*.24+Math.cos(y*1.48-x*.38)*.2+Math.sin((x+y)*2.15)*.08;
-  const step=.105,levels=[-.34,-.22,-.1,.02,.14,.26,.38],segments=[];
+  const field=(x,y)=>Math.sin(x*.72+Math.sin(y*.55)*.32)*.22+Math.cos(y*.88-x*.24)*.17+Math.sin((x+y)*1.25)*.045;
+  const step=.09,levels=[-.32,-.24,-.16,-.08,0,.08,.16,.24,.32],minorSegments=[],majorSegments=[];
   for(let y=minY;y<maxY;y+=step){
    for(let x=minX;x<maxX;x+=step){
     const p=[new THREE.Vector2(x,y),new THREE.Vector2(x+step,y),new THREE.Vector2(x+step,y+step),new THREE.Vector2(x,y+step)];
     const v=p.map(point=>field(point.x,point.y));
-    for(const level of levels){
+    for(let levelIndex=0;levelIndex<levels.length;levelIndex++){
+     const level=levels[levelIndex],targetSegments=levelIndex%3===0?majorSegments:minorSegments;
      const hits=[];
      for(let edge=0;edge<4;edge++){
       const next=(edge+1)%4,a=v[edge]-level,b=v[next]-level;
@@ -111,22 +114,25 @@ try{
      }
      if(hits.length===2){
       const samples=[.15,.5,.85].map(t=>new THREE.Vector2(hits[0].x+(hits[1].x-hits[0].x)*t,hits[0].y+(hits[1].y-hits[0].y)*t));
-      if(samples.every(insideLand)){segments.push(new THREE.Vector3(hits[0].x,hits[0].y,0),new THREE.Vector3(hits[1].x,hits[1].y,0));}
+      if(samples.every(insideLand)){targetSegments.push(new THREE.Vector3(hits[0].x,hits[0].y,0),new THREE.Vector3(hits[1].x,hits[1].y,0));}
      }else if(hits.length===4){
       const pairs=field(x+step*.5,y+step*.5)>=level?[[0,1],[2,3]]:[[0,3],[1,2]];
       for(const [a,b] of pairs){
        const samples=[.15,.5,.85].map(t=>new THREE.Vector2(hits[a].x+(hits[b].x-hits[a].x)*t,hits[a].y+(hits[b].y-hits[a].y)*t));
-       if(samples.every(insideLand))segments.push(new THREE.Vector3(hits[a].x,hits[a].y,0),new THREE.Vector3(hits[b].x,hits[b].y,0));
+       if(samples.every(insideLand))targetSegments.push(new THREE.Vector3(hits[a].x,hits[a].y,0),new THREE.Vector3(hits[b].x,hits[b].y,0));
       }
      }
     }
    }
   }
-  if(segments.length){
-   const contourGeometry=new THREE.BufferGeometry().setFromPoints(segments);
-   const contours=new THREE.LineSegments(contourGeometry,contourMaterial);
-   contours.rotation.x=-Math.PI/2;contours.position.y=.319;map.add(contours);
-  }
+  const addContourLayer=(points,material,height)=>{
+   if(!points.length)return;
+   const geometry=new THREE.BufferGeometry().setFromPoints(points);
+   const lines=new THREE.LineSegments(geometry,material);
+   lines.rotation.x=-Math.PI/2;lines.position.y=height;lines.renderOrder=2;map.add(lines);
+  };
+  addContourLayer(minorSegments,contourMinorMaterial,.319);
+  addContourLayer(majorSegments,contourMajorMaterial,.321);
  }
  worldPolys.forEach(makeLand);
  
