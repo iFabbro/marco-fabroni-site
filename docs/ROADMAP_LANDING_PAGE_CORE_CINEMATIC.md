@@ -220,3 +220,28 @@ The refined study implements:
 The previous renderer decision remains: Three.js is the intended primary renderer; SVG remains the original visual baseline and fallback reference. The refined scene is still an experiment, not production-ready.
 
 **Scope unchanged:** no production routes, homepage, shared assets, main branch, PR, merge, hosting or deployment changes.
+
+
+## 14. THE CUBE ASSEMBLY — nuova direzione geometrica — 10 dicembre 2026
+
+A seguito della revisione visiva dell'utente, la scena a tre superfici è stata giudicata non coerente con l'idea originale. La direzione geometrica viene quindi sostituita, senza modificare palette, linguaggio materico o scelta Three.js.
+
+Nuova prova isolata: `lab/the-cube-assembly/index.html`.
+
+- [x] Sei pannelli indipendenti, ciascuno con spessore, telaio perimetrale, vetro fumé e dettagli di fissaggio.
+- [x] Orientamento tridimensionale delle facce sui sei normali del cubo.
+- [x] Dodici aste strutturali sugli spigoli.
+- [x] Otto blocchi di giunzione angolare.
+- [x] Nucleo centrale visibile, con emissione lime contenuta.
+- [x] Camera prospettica, luci direzionali e materiali metallici/traslucidi.
+- [x] Stato iniziale frammentato con componenti separati nello spazio e orientati diversamente.
+- [x] Attivazione semantica da tastiera/puntatore/touch e sequenza deterministica di assemblaggio.
+- [x] Reset, responsive resize, pixel-ratio cap, pausa quando la pagina è nascosta e fallback statico se WebGL/Three.js non inizializza.
+- [ ] Verifica esecuzione reale in browser; nessun test visivo o FPS è stato eseguito dal connettore.
+- [ ] Revisione dell'utente: riconoscibilità del cubo, qualità dei giunti, credibilità delle traiettorie e gerarchia del nucleo.
+- [ ] Test su iMac Intel di riferimento e dispositivo mobile; misurare caricamento, FPS e memoria.
+- [ ] Verificare console, perdita del contesto WebGL, reduced-motion e comportamento del fallback.
+
+**Limiti attuali:** studio di geometria, non landing pronta. Three.js 0.169.0 è caricato da jsDelivr; serve rete. Il fallback è una rappresentazione CSS semplificata. La transizione è dimostrativa e non naviga ancora alla homepage. Le traiettorie sono deterministicamente interpolate, ma devono essere valutate visivamente e regolate dopo il test reale.
+
+**Scope:** i prototipi precedenti, homepage, route pubbliche, asset condivisi, `main`, hosting e produzione restano invariati. Nessuna PR, merge o deploy autorizzato.
