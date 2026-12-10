@@ -147,8 +147,8 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    const lockTurn=new T.Quaternion().setFromAxisAngle(lockAxis,.028*Math.sin(Math.PI*seat));
    p.group.quaternion.copy(p.finalQuat).multiply(lockTurn).multiply(q);
   });
-  const power=phase==="activating"?1.5+elapsed/220:phase==="assembling"?2.4:phase==="locking"||phase==="transitioning"||phase==="complete"?3.4:1;
-  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="assembling"?.18:.3;coreLight.intensity=power*1.35;
+  const power=phase==="activating"?1.5+elapsed/220:phase==="assembling"?2.4:phase==="locking"?2.2:phase==="transitioning"?1.8:phase==="complete"?1.6:1;
+  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="assembling"?.18:phase==="locking"?.14:.1;coreLight.intensity=power*1.15;
  }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during assembly, then stabilizes
