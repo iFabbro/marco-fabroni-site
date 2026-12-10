@@ -20,7 +20,7 @@
 <div class="skill-proof" aria-label="Tecnologie e competenze dimostrate"><span>THREE.JS</span><span>WEBGL</span><span>JAVASCRIPT</span><span>DATA-DRIVEN VISUALIZATION</span></div>
 </div>
 <div class="career-visual">
-<section class="stage" id="stage" aria-label="Modello tridimensionale dell'Italia con rilievo altimetrico e flusso luminoso animato">
+<section class="stage" id="stage" aria-label="Cartina tecnica dell'Italia con superficie uniforme e flusso luminoso animato">
 <div class="stage-label tl">IL MIO PERCORSO · ITALIA</div><div class="stage-label tr">CARRIERA PALLAVOLISTICA</div><div class="stage-label bl">CITTÀ COLLEGATE DAL PERCORSO</div><div class="stage-label br" id="status">RENDER INITIALISING</div>
 <div class="fallback" id="fallback">Caricamento della scena 3D…</div>
 </section>
@@ -119,7 +119,7 @@ function elevationAt(lon,lat,cache){
  const b=read(x0,y1)*(1-fx)+read(x1,y1)*fx;
  return a*(1-fy)+b*fy;
 }
-// Uniform graphite-sage terrain finish; relief and grazing light carry elevation information.
+// Uniform planar graphite-sage surface; the luminous route is the primary visual focus.
 function ringIntervals(latitude,ring){
  const crossings=[];
  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
@@ -135,7 +135,7 @@ function intervalContains(longitude,intervals){
  for(const [west,east] of intervals)if(longitude>=west&&longitude<=east)return true;
  return false;
 }
-function makeTerrainMesh(polygon,cache,map,terrainMaterial){
+function makeTerrainMesh(polygon,map,terrainMaterial){
  const outer=polygon.rings[0],lons=outer.map(p=>p[0]),lats=outer.map(p=>p[1]);
  const minLon=Math.min(...lons),maxLon=Math.max(...lons),minLat=Math.min(...lats),maxLat=Math.max(...lats);
  if((maxLon-minLon)*(maxLat-minLat)<.035)return 0;
@@ -179,7 +179,7 @@ try{
  const rawLandPolygons=polygonsFromGeoJSON(LAND);
  if(!rawLandPolygons.length)throw new Error("Italy geometry contains no valid polygons");
  // The map is intentionally planar: no elevation tiles or mountain relief are loaded.
- const terrainAvailable=true;
+ // No DEM data is requested or used by this renderer.
  if(!Array.isArray(ROUTE.cities)||ROUTE.cities.length<4||ROUTE.cities.some(city=>!Array.isArray(city.coordinates)||city.coordinates.length!==2||!city.coordinates.every(Number.isFinite)))throw new Error("Career route data is invalid");
  const scene=new THREE.Scene();
  // The camera is on the map's south side (+Y), with geographic north kept vertical on screen (+Z).
@@ -218,7 +218,7 @@ try{
   // Graphite base silhouette with a restrained, precise extrusion.
   const base=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.16,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.012,bevelThickness:.012}),[topMat,sideMat]);
   base.rotation.x=-Math.PI/2;base.position.y=.143;map.add(base);
-  makeTerrainMesh(rawPolygon,null,map,terrainMaterial);
+  makeTerrainMesh(rawPolygon,map,terrainMaterial);
   const outer2=outer.map(([x,z])=>new THREE.Vector2(x,-z));
   const coastGeometry=new THREE.BufferGeometry().setFromPoints(outer2.map(point=>new THREE.Vector3(point.x,point.y,0)));
   const coast=new THREE.LineLoop(coastGeometry,coastMaterial);
