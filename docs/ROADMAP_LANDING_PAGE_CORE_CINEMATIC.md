@@ -183,17 +183,20 @@ La landing sarà accettabile solo se:
 - Modifiche a dominio, hosting, DNS, analytics, privacy o contatti.
 - Pubblicazione in produzione prima di una revisione e autorizzazione separate.
 
-## 9. Stato iniziale
+## 9. Stato aggiornato — 10 dicembre 2026
 
 - [x] Direzione A + C approvata.
 - [x] Intensità Premium approvata.
 - [x] Branch dedicato creato da main: feature/landing-page-core-cinematic.
 - [x] Obiettivo e criteri iniziali registrati in questo documento.
-- [ ] Baseline tecnica dettagliata e ricognizione degli asset.
+- [x] Ricognizione tecnica del repository e inventario degli asset completati.
+- [ ] Configurazione effettiva hosting/DNS e baseline Lighthouse/Core Web Vitals (non bloccanti per la direzione artistica; da verificare prima del rilascio).
 - [ ] Art direction e storyboard.
 - [ ] Prototipo isolato.
 - [ ] Revisione e approvazione del prototipo.
 - [ ] Integrazione IT/EN.
 - [ ] QA, PR e decisione di rilascio.
 
-**Stato:** solo pianificazione registrata. Nessun codice della landing è stato implementato; main e la produzione non sono stati modificati.
+**Baseline tecnica:** [BASELINE_LANDING_PAGE_CORE_CINEMATIC_2026-12-10.md](BASELINE_LANDING_PAGE_CORE_CINEMATIC_2026-12-10.md).
+
+**Stato:** ricognizione del repository completata; nessun codice della landing è stato implementato. main e la produzione non sono stati modificati. Il prossimo gate è l'approvazione della direzione artistica.
