@@ -64,18 +64,30 @@ try{
  camera.up.set(0,0,1);
  camera.position.set(0,15,0);
  camera.lookAt(0,0,0);
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;stage.appendChild(renderer.domElement);fallback.remove();
- scene.add(new THREE.HemisphereLight(0xd5ddd7,0x080d10,1.08));
- const key=new THREE.DirectionalLight(0xe8eee8,1.9);key.position.set(-6,11,7);scene.add(key);
- const rim=new THREE.DirectionalLight(0xc7ef76,.42);rim.position.set(7,5,-8);scene.add(rim);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.94;stage.appendChild(renderer.domElement);fallback.remove();
+ scene.add(new THREE.HemisphereLight(0xaeb9b2,0x05090b,.72));
+ const key=new THREE.DirectionalLight(0xc5cec7,1.12);key.position.set(-6,11,7);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9eae9f,.18);rim.position.set(7,5,-8);scene.add(rim);
  // Positive X rotation tilts geographic north away from the south-facing camera; south remains foreground.
  const geography=new THREE.Group();geography.scale.x=-1;geography.rotation.x=0.36;scene.add(geography);
  const map=new THREE.Group();geography.add(map);
- const topMat=new THREE.MeshPhysicalMaterial({color:0x293436,roughness:.62,metalness:.24,clearcoat:.2,clearcoatRoughness:.76});
- const sideMat=new THREE.MeshPhysicalMaterial({color:0x0a1114,roughness:.78,metalness:.28,clearcoat:.08,clearcoatRoughness:.9});
- const coastMaterial=new THREE.LineBasicMaterial({color:0xb8c9bd,transparent:true,opacity:.48,depthWrite:false});
- const contourMinorMaterial=new THREE.LineBasicMaterial({color:0x91a69a,transparent:true,opacity:.105,depthWrite:false});
- const contourMajorMaterial=new THREE.LineBasicMaterial({color:0xb2c5b7,transparent:true,opacity:.2,depthWrite:false});
+ const topMat=new THREE.MeshPhysicalMaterial({color:0x1d2728,roughness:.82,metalness:.16,clearcoat:.06,clearcoatRoughness:.94});
+  // Subtle procedural micrograin: the surface stays graphite, with no photographic texture
+  // and no dependence on external assets. The top material is isolated from the extrusion sides.
+  topMat.onBeforeCompile=shader=>{
+   shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\\nvarying vec2 vSurfaceUv;");
+   shader.vertexShader=shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\\nvSurfaceUv=uv;");
+   shader.fragmentShader=shader.fragmentShader.replace("#include <common>",`#include <common>
+varying vec2 vSurfaceUv;
+float surfaceGrain(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`);
+   shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>",`#include <color_fragment>
+float grain=(surfaceGrain(floor(vSurfaceUv*680.0))-.5)*.014;
+diffuseColor.rgb*=.992+grain;`);
+  };
+ const sideMat=new THREE.MeshPhysicalMaterial({color:0x080e10,roughness:.9,metalness:.18,clearcoat:0,clearcoatRoughness:1});
+ const coastMaterial=new THREE.LineBasicMaterial({color:0xaab9ae,transparent:true,opacity:.27,depthWrite:false});
+ const contourMinorMaterial=new THREE.LineBasicMaterial({color:0x91a69a,transparent:true,opacity:.052,depthWrite:false});
+ const contourMajorMaterial=new THREE.LineBasicMaterial({color:0xb2c5b7,transparent:true,opacity:.095,depthWrite:false});
  const scaleGeo=poly=>poly.map(project);
  const worldPolys=LAND.features.flatMap(feature=>{const geometry=feature.geometry;if(geometry.type==="Polygon")return [geometry.coordinates.map(scaleGeo)];if(geometry.type==="MultiPolygon")return geometry.coordinates.map(polygon=>polygon.map(scaleGeo));return [];});
  function makeLand(rings){
@@ -97,7 +109,7 @@ try{
   const pointInRing=(point,ring)=>{let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a.y>point.y)!==(b.y>point.y)&&point.x<(b.x-a.x)*(point.y-a.y)/(b.y-a.y)+a.x)inside=!inside;}return inside;};
   const insideLand=point=>pointInRing(point,outer2)&&!holes2.some(hole=>pointInRing(point,hole));
   const field=(x,y)=>Math.sin(x*.72+Math.sin(y*.55)*.32)*.22+Math.cos(y*.88-x*.24)*.17+Math.sin((x+y)*1.25)*.045;
-  const step=.09,levels=[-.32,-.24,-.16,-.08,0,.08,.16,.24,.32],minorSegments=[],majorSegments=[];
+  const step=.13,levels=[-.30,-.20,-.10,0,.10,.20,.30],minorSegments=[],majorSegments=[];
   for(let y=minY;y<maxY;y+=step){
    for(let x=minX;x<maxX;x+=step){
     const p=[new THREE.Vector2(x,y),new THREE.Vector2(x+step,y),new THREE.Vector2(x+step,y+step),new THREE.Vector2(x,y+step)];
