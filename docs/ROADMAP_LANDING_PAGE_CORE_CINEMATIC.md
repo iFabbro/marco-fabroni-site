@@ -329,3 +329,25 @@ La direzione precedente, basata sull'arrivo davanti a un cubo frammentato che si
 - [ ] Far eseguire all'utente la revisione visiva prima di qualsiasi integrazione.
 
 **Decisione di scope:** nessuna modifica a homepage, route pubbliche, asset condivisi, main, PR, merge, hosting o deploy. Questo aggiornamento rende ufficiale il concept e autorizza lo studio isolato, non l'integrazione in produzione.
+
+
+## 19. Mechanical Opening Study — 11 dicembre 2026
+
+Nuovo prototipo isolato: lab/the-core-opening/index.html. È derivato dallo studio approvato del cubo e parte con la struttura già completamente chiusa e assemblata.
+
+- [x] Riutilizzo delle sei facce, dodici aste, otto connettori e nucleo centrale.
+- [x] Riutilizzo di geometrie, proporzioni, bevel, materiali graphite/smoked glass/satin metal, palette lime, illuminazione e camera dello studio precedente.
+- [x] Stato iniziale assembled idle; nessun assemblaggio in ingresso.
+- [x] Attivazione del nucleo come controllo primario.
+- [x] Rilascio sequenziale: facce, aste, connettori.
+- [x] Traslazione e rotazione coordinate dei gruppi per una prima prova di apertura.
+- [x] Reset, responsive resize, pixel-ratio cap, pausa su scheda nascosta, reduced-motion e fallback statico.
+- [x] Transizione radiale dimostrativa al termine dell'apertura; nessuna navigazione reale.
+- [ ] Revisione visiva dell'utente su desktop e mobile.
+- [ ] Verificare che l'apertura sia percepita come meccanica e non come dispersione dei componenti.
+- [ ] Se necessario, definire fulcri/assi di cerniera più espliciti e correggere le traiettorie in base alla revisione.
+- [ ] Test browser, console, WebGL failure/context loss, reduced motion e prestazioni su iMac Intel e mobile.
+
+**Limite noto della prima iterazione:** i gruppi vengono traslati e ruotati in modo coordinato, ma le facce non sono ancora vincolate a cerniere fisiche con fulcri dedicati. Questo è intenzionale come primo proof of motion; la credibilità meccanica va giudicata visivamente prima di raffinare gli assi.
+
+Lo studio di assemblaggio originale resta intatto in lab/the-cube-assembly/index.html. Nessuna integrazione in homepage, route pubblica, modifica a main, PR, merge o deploy.
