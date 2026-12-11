@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101311">
+<title>THE CORE — Five Cube Comparison</title>
+<style>
+:root{color-scheme:dark;--bg:#101311;--panel:#171d19;--line:#ffffff18;--text:#edf0e9;--muted:#a0aaa0;--accent:#c6d9a1}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,"Avenir Next",system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% 30%,#39483b35,transparent 55%),#101311}
+main{width:min(1440px,100%);margin:auto;padding:28px clamp(16px,4vw,56px) 42px}
+header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;color:#8f9b90;font:10px ui-monospace,monospace;letter-spacing:.14em}
+h1{font-size:clamp(34px,5vw,62px);font-weight:430;letter-spacing:-.065em;line-height:.98;margin:36px 0 12px}
+h1 span{color:#c6d9a1}
+.intro{max-width:760px;color:#aab4aa;font-size:14px;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:30px}
+.study{grid-column:span 2;min-width:0;border:1px solid var(--line);background:linear-gradient(145deg,#1b241e,#141a16 75%);position:relative;overflow:hidden;padding:18px 16px 16px;min-height:390px}
+.study:nth-child(4){grid-column:2 / span 2}
+.study:nth-child(5){grid-column:4 / span 2}
+.study:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,#a7c69a12,transparent 58%);pointer-events:none}
+.topline{display:flex;justify-content:space-between;gap:8px;color:#829084;font:9px ui-monospace,monospace;letter-spacing:.12em;position:relative}
+.cube-stage{height:220px;display:grid;place-items:center;position:relative;perspective:850px}
+.cube{width:142px;height:142px;position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(34deg);animation:idle 38s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:rotateX(-24deg) rotateY(34deg)}50%{transform:rotateX(-21deg) rotateY(40deg)}}
+.face{position:absolute;left:0;top:0;width:142px;height:142px;overflow:hidden;border:1px solid #d0dfc044;background:#202a22;box-shadow:inset 0 0 26px #b6d2a20b}
+.face svg{display:block;width:100%;height:100%}
+.front{transform:translateZ(71px)}.back{transform:rotateY(180deg) translateZ(71px)}.right{transform:rotateY(90deg) translateZ(71px)}.left{transform:rotateY(-90deg) translateZ(71px)}.top{transform:rotateX(90deg) translateZ(71px)}.bottom{transform:rotateX(-90deg) translateZ(71px)}
+.core{position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%) rotate(45deg);background:radial-gradient(circle at 35% 35%,#f1f5d9,#c6d9a1 55%,#7d9365);box-shadow:0 0 22px #c6d9a150;z-index:5}
+.core:after{content:"";position:absolute;inset:-7px;border:1px solid #c6d9a17a}
+h2{font-size:17px;font-weight:470;letter-spacing:-.025em;margin:2px 0 8px;position:relative}
+.desc{color:#a7b0a6;font-size:12px;line-height:1.58;margin:0;min-height:58px;position:relative}
+.signature{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;color:#829084;font:9px ui-monospace,monospace;letter-spacing:.08em;position:relative}
+.footer{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;color:#7f8a80;font:9px ui-monospace,monospace;letter-spacing:.09em;line-height:1.7}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study,.study:nth-child(4),.study:nth-child(5){grid-column:auto}.study:last-child{grid-column:1 / -1}.study{min-height:370px}}
+@media(max-width:560px){main{padding:18px 12px 30px}.grid{grid-template-columns:1fr;gap:12px}.study,.study:nth-child(4),.study:nth-child(5),.study:last-child{grid-column:auto;min-height:360px}.cube-stage{height:205px}.desc{min-height:0}header{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.cube{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span>MF / THE CORE</span><span>SOFT COMPUTATIONAL GEOMETRY · COMPARISON 02</span></header>
+<h1>One object.<br><span>Five visual languages.</span></h1>
+<p class="intro">Questa volta non devi immaginare il risultato da un dettaglio astratto: ogni proposta è applicata a un cubo completo. Dimensioni, sei facciate, prospettiva, rotazione, nucleo, illuminazione e movimento sono mantenuti uguali. Cambia soltanto il disegno matematico delle superfici.</p>
+<section class="grid" id="studies" aria-label="Cinque cubi comparativi"></section>
+<div class="footer">ASSEMBLED / IDLE · SAME CUBE GEOMETRY · SAME CAMERA · SAME SCALE · SAME CORE<br>STUDIO VISIVO ISOLATO · NESSUNA MODIFICA ALLA GEOMETRIA O ALL'APERTURA MECCANICA</div>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const studies=[
+{key:"contours",n:"01",title:"Parametric Contours",desc:"Strati di curve continue, come isolinee che descrivono una superficie invisibile. Ritmo calmo, profondità progressiva, nessuna direzione dominante.",tag:"ISO-CURVES / CONTINUOUS SURFACES"},
+{key:"flow",n:"02",title:"Vector Flow",desc:"Tracce che seguono un campo vettoriale: linee orientate, vortici e correnti. La superficie sembra attraversata da una forza coerente.",tag:"VECTOR FIELD / FLOW LINES"},
+{key:"symmetry",n:"03",title:"Symmetry Fields",desc:"Onde radiali e assiali si incontrano in nodi e interferenze. Più centrato e ornamentale, con una simmetria riconoscibile a colpo d'occhio.",tag:"RADIAL SYMMETRY / INTERFERENCE"},
+{key:"voronoi",n:"04",title:"Soft Voronoi",desc:"Una rete di celle organiche, con bordi morbidi e piccoli nuclei. La struttura emerge per campiture e confini, non per linee sovrapposte.",tag:"ORGANIC CELLS / SPATIAL PARTITION"},
+{key:"attractor",n:"05",title:"Attractor Traces",desc:"Traiettorie di un sistema dinamico che si avvolgono e si intersecano. Più intenso e complesso; va dosato per non diventare rumore.",tag:"DYNAMIC SYSTEM / TRAJECTORIES"}
+];
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(parent)parent.append(e);return e}
+function path(s,d,color,opacity=.4,width=1){el("path",{d,fill:"none",stroke:color,"stroke-opacity":opacity,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round"},s)}
+function circle(s,x,y,r,stroke,opacity=.4,fill="none"){el("circle",{cx:x,cy:y,r,fill,stroke,"stroke-opacity":opacity,"stroke-width":.9},s)}
+function makeSvg(key,seed){
+ const s=el("svg",{viewBox:"0 0 142 142","aria-hidden":"true"});
+ const defs=el("defs",{},s),grad=el("linearGradient",{id:"g-"+key+"-"+seed,x1:"0",y1:"0",x2:"1",y2:"1"},defs);
+ el("stop",{offset:"0","stop-color":"#334238"},grad);el("stop",{offset:"1","stop-color":"#17221b"},grad);
+ el("rect",{width:142,height:142,fill:"url(#g-"+key+"-"+seed+")"},s);
+ const accent="#d0dfa9",line="#a9c5aa";
+ if(key==="contours"){
+  for(let k=0;k<11;k++){let d="";for(let i=0;i<=100;i++){let x=4+i*1.34,y=71+Math.sin(i*.075+k*.43+seed*.3)*(8+Math.abs(k-5)*3)+Math.sin(i*.027+k*.6)*9;d+=(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)}path(s,d,k%3===0?accent:line,k%3===0?.55:.28,k%3===0?1.05:.75)}
+  for(let k=0;k<4;k++)circle(s,71,71,15+k*13,accent,.22);
+ }
+ if(key==="flow"){
+  for(let n=0;n<27;n++){let x=5+(n*31+seed*17)%132,y=5+(n*47+seed*11)%132,d="M"+x+" "+y;for(let j=0;j<38;j++){let a=Math.atan2(y-71,x-71)+Math.sin(x*.035+y*.027+seed)*.72; x+=Math.cos(a)*1.8;y+=Math.sin(a)*1.8;d+="L"+x.toFixed(1)+" "+y.toFixed(1)}path(s,d,n%6===0?accent:line,n%6===0?.55:.27,.8)}
+ }
+ if(key==="symmetry"){
+  for(let k=0;k<8;k++){let pts=[];for(let i=0;i<=180;i++){let a=i*Math.PI/90,r=12+k*7+Math.sin(a*(5+seed%3))*4+Math.cos(a*8)*2;pts.push((71+Math.cos(a)*r).toFixed(2)+","+(71+Math.sin(a)*r).toFixed(2))}el("polyline",{points:pts.join(" "),fill:"none",stroke:k%2?line:accent,"stroke-opacity":.38,"stroke-width":.85},s)}
+  for(let i=0;i<32;i++){let a=i*Math.PI/16;path(s,"M71 71L"+(71+Math.cos(a)*67).toFixed(2)+" "+(71+Math.sin(a)*67).toFixed(2),line,.22,.65)}
+ }
+ if(key==="voronoi"){
+  const pts=[];for(let y=0;y<4;y++)for(let x=0;x<4;x++)pts.push({x:17+x*36+Math.sin(x*2.7+y+seed)*7,y:17+y*36+Math.cos(y*2+x+seed)*7});
+  for(let i=0;i<pts.length;i++){const site=pts[i];let poly=[[0,0],[142,0],[142,142],[0,142]];
+   for(let j=0;j<pts.length&&poly.length;j++){if(i===j)continue;const o=pts[j],a=2*(o.x-site.x),b=2*(o.y-site.y),c=o.x*o.x+o.y*o.y-site.x*site.x-site.y*site.y,next=[];
+    for(let k=0;k<poly.length;k++){const p=poly[k],q=poly[(k+1)%poly.length],fp=a*p[0]+b*p[1]-c,fq=a*q[0]+b*q[1]-c;if(fp<=0)next.push(p);if((fp<0&&fq>0)||(fp>0&&fq<0)){const t=fp/(fp-fq);next.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}poly=next}
+   if(poly.length>2){const d="M"+poly.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join("L")+"Z";el("path",{d,fill:i%5===0?accent:line,"fill-opacity":i%5===0?.12:.045,stroke:i%5===0?accent:line,"stroke-opacity":.48,"stroke-width":.85},s);circle(s,site.x,site.y,1.7,accent,.55)}
+  }
+ }
+ if(key==="attractor"){
+  for(let n=0;n<5;n++){let x=71+(n-2)*3,y=71+(2-n)*4,d="M"+x+" "+y;for(let i=0;i<680;i++){let dx=Math.sin(y*.052+seed*.17)*1.42,dy=Math.cos(x*.049-seed*.13)*1.34;x+=dx;y+=dy;d+="L"+x.toFixed(2)+" "+y.toFixed(2)}path(s,d,n===2?accent:line,n===2?.55:.2,.62)}
+ }
+ el("rect",{x:5,y:5,width:132,height:132,fill:"none",stroke:"#d0dfa9","stroke-opacity":.22,"stroke-width":.65},s);
+ return s;
+}
+const host=document.querySelector("#studies");
+for(const item of studies){
+ const card=document.createElement("article");card.className="study";
+ card.innerHTML='<div class="topline"><span>THE CORE / SURFACE STUDY</span><span>'+item.n+' / 05</span></div><div class="cube-stage"><div class="cube"><div class="face front"></div><div class="face back"></div><div class="face right"></div><div class="face left"></div><div class="face top"></div><div class="face bottom"></div><div class="core"></div></div></div><h2>'+item.title+'</h2><p class="desc">'+item.desc+'</p><div class="signature">'+item.tag+'</div>';
+ const faces=card.querySelectorAll(".face");faces.forEach((face,i)=>face.append(makeSvg(item.key,i+1)));
+ host.append(card);
+}
+</script>
+</body>
+</html>
