@@ -167,7 +167,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
    // Only the six face assemblies move. They release in a short, deliberate stagger.
-   const delay=i*72,duration=1320;
+   const delay=i*42,duration=780;
    const target=phase==="activating"?0:phase==="opening"?smooth((elapsed-delay)/duration):1;
    p.progress=Math.max(p.progress,target);
    const k=out(p.progress),eased=smooth(p.progress);
