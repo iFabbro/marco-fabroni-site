@@ -53,3 +53,20 @@ This first proof uses coordinated group translation and rotation. Face panels ar
 - Reference Intel iMac and modern mobile performance, including initialization time, FPS and memory behavior.
 
 **No homepage integration, main-branch change, PR, merge, hosting or deployment.**
+
+
+## Seam-light refinement — v1.1
+
+**Branch:** `feature/the-core-opening-v1-seam-light`  
+**Baseline:** approved expansion/speed variant `5bb75b552e7d267b6c5ce6a5730a6ef87bfbae5b`.
+
+The closed cube now has four narrow lime light channels on the inner perimeter of each face. The channels sit just inside the existing graphite rails, in front of the smoked-glass inset, and are deliberately low-intensity in the idle state. Their opacity rises during unlock and opening, making the internal nucleus appear to illuminate the joints.
+
+Structural geometry is unchanged:
+- all six complete face assemblies remain;
+- all twelve edge rails remain;
+- all eight corner locks remain;
+- no frame, panel, rod, connector or support has been removed or repositioned;
+- the previously approved opening distances and timings remain unchanged.
+
+The channels are visual light guides, not physical gaps or load-bearing components. This iteration tests the perception of light escaping through the seams while preserving the original closed silhouette. Visual approval is still required; no production integration or deployment.
