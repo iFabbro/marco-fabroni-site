@@ -141,7 +141,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  // floats with a restrained pitch. On activation the idle offsets ease to
  // the neutral handoff pose; the opening choreography below remains untouched.
  const idleBlend=reduced?0:phase==="idle"?1:phase==="activating"?1-smooth(elapsed/780):0;
- root.position.y=(!reduced?.045*Math.sin(t*.62):0)*idleBlend;
+ root.position.y=reduced?0:.045*Math.sin(t*.62)*idleBlend;
  root.rotation.set(
    -.08+Math.sin(t*.34)*.022*idleBlend,
    .12+t*.16*idleBlend,
