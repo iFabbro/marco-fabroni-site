@@ -92,7 +92,7 @@ function applyCornerTension(meshes,t,phase,fade){
   }
   attribute.needsUpdate=true;
  }
- return clamp(maxStrain/.055);
+ return clamp(maxStrain/.055)*amp;
 }
 function createSeamLeak(group){
  const haloMat=new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
