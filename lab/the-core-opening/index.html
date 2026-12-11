@@ -46,13 +46,19 @@
 <script type="module">
 const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,timers=[],lastFrame=0;
+let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,timers=[],lastFrame=0,hoverTarget=0,hoverBlend=0,pointerX=0,pointerY=0;
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
 const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"HANDOFF",complete:"OPEN"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"SYSTEM OPEN":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(120,()=>setPhase("complete"));return}later(520,()=>setPhase("opening"));later(2300,()=>setPhase("transitioning"));later(3350,()=>setPhase("complete"))}
 function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=1.1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
+// Desktop hover interaction: entering the cube accelerates its yaw and lets the pointer gently steer its viewing angle. The blend eases out on leave; touch and reduced-motion users keep the stable idle pose.
+if(matchMedia("(hover: hover) and (pointer: fine)").matches){
+ panel.addEventListener("pointerenter",()=>{hoverTarget=1});
+ panel.addEventListener("pointermove",e=>{const r=panel.getBoundingClientRect();pointerX=clamp(((e.clientX-r.left)/r.width-.5)*2);pointerY=clamp(((e.clientY-r.top)/r.height-.5)*2)});
+ panel.addEventListener("pointerleave",()=>{hoverTarget=0;pointerX=0;pointerY=0});
+}
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?.92:kind==="edge"?.40:.48;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
@@ -141,11 +147,14 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  // floats with a restrained pitch. On activation the idle offsets ease to
  // the neutral handoff pose; the opening choreography below remains untouched.
  const idleBlend=reduced?0:phase==="idle"?1:phase==="activating"?1-smooth(elapsed/780):0;
+ hoverBlend+=(hoverTarget-hoverBlend)*(1-Math.exp(-delta*5.5));
+ const hoverYaw=reduced?0:pointerX*.10*hoverBlend;
+ const hoverPitch=reduced?0:-pointerY*.055*hoverBlend;
  root.position.y=reduced?0:.045*Math.sin(t*.62)*idleBlend;
  root.rotation.set(
-   -.08+Math.sin(t*.34)*.022*idleBlend,
-   .12+t*.20*idleBlend,
-   .02+Math.sin(t*.27)*.012*idleBlend
+   -.08+Math.sin(t*.34)*.022*idleBlend+hoverPitch*idleBlend,
+   .12+t*(.24+.20*hoverBlend)*idleBlend+hoverYaw*idleBlend,
+   .02+Math.sin(t*.27)*.012*idleBlend+pointerX*.018*hoverBlend*idleBlend
  );
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during opening, then stabilizes.
