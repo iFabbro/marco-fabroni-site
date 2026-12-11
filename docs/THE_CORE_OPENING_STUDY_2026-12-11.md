@@ -53,3 +53,7 @@ This first proof uses coordinated group translation and rotation. Face panels ar
 - Reference Intel iMac and modern mobile performance, including initialization time, FPS and memory behavior.
 
 **No homepage integration, main-branch change, PR, merge, hosting or deployment.**
+
+## Edge-light refinement — structural rods replaced
+
+The edge-light direction is implemented as a dedicated iteration from the approved expansion-speed baseline. The twelve opaque cylindrical edge rods are replaced by twelve narrow emissive seam elements positioned along the cube edges. These elements are luminous channels, not structural rods. The six complete framed face assemblies and all eight corner locks remain present and unchanged. The channels are kept subdued while idle and intensify during unlock/opening, then release with the existing edge phase of the sequence. No in-face light strips are used. This remains a visual prototype and requires browser/visual validation on desktop and mobile before approval.
