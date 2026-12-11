@@ -33,3 +33,17 @@ This is an art-directed procedural hinge micro-motion, not a physical simulation
 ## Decision gate
 
 The first amplitude trial was not perceptible to the user. This revision increases hinge motion while retaining the same pivots and timing. The revised branch remains experimental and is not approved until the user visually reviews it. Do not merge, deploy, integrate into the homepage or modify the approved checkpoints.
+
+
+## Revision — Natural hinge response
+
+Following the user's visual confirmation that the motion is finally legible, this revision changes only its temporal character:
+
+- Replaces the two regular sine cycles with three slower, phase-shifted components at 0.92, 1.47 and 0.41 rad/s.
+- Adds a small phase offset to the secondary component, producing a less symmetrical return and avoiding a metronomic rhythm.
+- Keeps the combined theoretical angular envelope at 0.028 rad (approximately 1.60°); no amplitude increase.
+- Couples the vertical compliance to the slow and primary components, retaining the same 0.004 scene-unit maximum.
+- Keeps per-face phase offsets, pivot axes, activation fade (780 ms), reduced-motion behavior and opening choreography unchanged.
+- No geometry, materials, lighting, camera, idle cube rotation or interaction changes.
+
+**Validation:** source anchors and scoped diff are checked. Browser/runtime, visual, console, mobile and FPS checks remain pending user review; no physical simulation is claimed.
