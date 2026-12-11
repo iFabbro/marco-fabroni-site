@@ -49,8 +49,13 @@ let T,renderer,scene,camera,root,parts=[],coreMat,coreLight,coreMesh,innerMesh,r
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
 const setPhase=p=>{phase=p;phaseStart=performance.now();if(p==="opening"&&camera&&!reduced){handoffStart=camera.position.clone();handoffDirection=handoffStart.clone().negate().normalize();handoffEnd=handoffDirection.clone().multiplyScalar(-0.16);handoffStartTime=phaseStart;handoffFov=camera.fov;}panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"ENTERING CORE",complete:"HOME"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"ENTERING HOMEPAGE":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
-function activateCore(){if(fallbackMode){setPhase("activating");later(180,()=>setPhase("transitioning"));later(2100,()=>window.location.assign("/"));return}if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(520,()=>window.location.assign("/"));return}later(520,()=>setPhase("opening"));later(3300,()=>setPhase("transitioning"));later(3850,()=>window.location.assign("/"))}
-function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;handoffStart=null;handoffDirection=null;handoffEnd=null;handoffStartTime=0;if(camera){camera.fov=36;camera.updateProjectionMatrix()}parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreLight.intensity=.8;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
+const transition=document.querySelector(".transition");
+let navigationStarted=false;
+function navigateHome(){if(navigationStarted)return;navigationStarted=true;window.location.assign(new URL("/",window.location.origin).href)}
+transition.addEventListener("animationend",event=>{if(event.animationName==="handoff-fade"&&phase==="transitioning")navigateHome()});
+function beginFinalTransition(){setPhase("transitioning");later(900,navigateHome)}
+function activateCore(){navigationStarted=false;if(fallbackMode){setPhase("activating");later(180,beginFinalTransition);return}if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,beginFinalTransition);return}later(520,()=>setPhase("opening"));later(3300,beginFinalTransition)}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;handoffStart=null;handoffDirection=null;handoffEnd=null;handoffStartTime=0;if(camera){camera.fov=36;camera.updateProjectionMatrix()}parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.55;coreLight.intensity=1.15;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -126,7 +131,7 @@ function build(){
  const key=new T.DirectionalLight(0xe5eee8,1.45);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
  const rim=new T.DirectionalLight(0x9aaca3,.42);rim.position.set(5,3,-5);scene.add(rim);
  const fill=new T.DirectionalLight(0x718a7a,.16);fill.position.set(-5,-2,-3);scene.add(fill);
- coreLight=new T.PointLight(0xc7ef76,.8,5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
+ coreLight=new T.PointLight(0xc7ef76,1.15,5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
  root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
  const materials={graphite:mat(0x252d29,.16,.68),dark:mat(0x111714,.12,.78),satin:mat(0x303a35,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x26342e,metalness:.04,roughness:.38,transparent:true,opacity:.42,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x71894d,.28,.5)};
  // Six independent face assemblies; local +Z is rotated onto each cube normal.
@@ -137,7 +142,7 @@ function build(){
  const corners=[];for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])corners.push(new T.Vector3(x*.99,y*.99,z*.99));
  // The cube is composed only of six independent face assemblies. Corner connectors are intentionally absent.
  // Suspended nucleus: a single interlocked MF monogram, without an outer cage.
- coreMat=new T.MeshStandardMaterial({color:0xa7d66a,metalness:.25,roughness:.2,emissive:0x526f22,emissiveIntensity:.22});
+ coreMat=new T.MeshStandardMaterial({color:0xb5e879,metalness:.22,roughness:.18,emissive:0x83b83d,emissiveIntensity:.55});
  coreMesh=new T.Group();
  const monogramDepth=.14,monogramBevel=.025;
  const mShape=new T.Shape();
@@ -192,8 +197,8 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    const opened=p.finalQuat.clone().multiply(p.openRot);
    p.group.quaternion.copy(p.finalQuat).slerp(opened,eased);
   });
-  const power=phase==="activating"?1.15+elapsed/420:phase==="opening"?1.55:phase==="transitioning"?.9:phase==="complete"?.65:1;
-  coreMat.emissiveIntensity=power;coreLight.intensity=power*1.15;
+  const power=phase==="activating"?1.55+elapsed/420:phase==="opening"?1.95:phase==="transitioning"?1.2:phase==="complete"?.85:1.35;
+  coreMat.emissiveIntensity=power;coreLight.intensity=power*1.3;
  }
  // Study 06 — assembled idle motion. The complete cube slowly yaws and
  // floats with a restrained pitch. On activation the idle offsets ease to
