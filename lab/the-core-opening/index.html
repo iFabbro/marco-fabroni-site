@@ -55,7 +55,7 @@ function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEac
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?.78:kind==="edge"?.34:.42;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
+function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?.92:kind==="edge"?.40:.48;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
 function makeFace(normal,index,materials){
  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
  const group=new T.Group();root.add(group);
@@ -131,9 +131,9 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   parts.forEach((p,i)=>{
    // Closed at rest. Faces release first, then edge rails, then corner locks.
    let delay=0,duration=1450;
-   if(p.kind==="face"){delay=i*72;duration=1500}
-   else if(p.kind==="edge"){delay=470+(i-6)*48;duration=1150}
-   else{delay=1080+(i-18)*34;duration=850}
+   if(p.kind==="face"){delay=i*72;duration=1320}
+   else if(p.kind==="edge"){delay=470+(i-6)*48;duration=980}
+   else{delay=1080+(i-18)*34;duration=720}
    const target=phase==="activating"?0:phase==="opening"?smooth((elapsed-delay)/duration):1;
    p.progress=Math.max(p.progress,target);
    const k=out(p.progress),eased=smooth(p.progress);
