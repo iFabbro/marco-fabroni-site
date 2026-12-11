@@ -1,0 +1,37 @@
+# THE CORE — Animation Study 06: Floating Idle
+
+**Date:** 11 December 2026  
+**Branch:** `feature/the-core-study-06-floating-idle`  
+**Baseline:** `checkpoint/the-core-opening-faces-only-approved-2026-12-11`  
+**Scope:** isolated motion study; no homepage or production integration.
+
+## Objective
+
+Give the already assembled six-face cube a restrained sense of suspended presence before activation, without changing its approved geometry, materials, lighting, nucleus, camera framing, or opening choreography.
+
+## Implemented
+
+- Slow continuous rotation around the vertical axis (0.16 rad/s).
+- Very small vertical float (0.045 scene units, sinusoidal).
+- Minimal pitch and roll drift, deliberately lower in amplitude than the yaw.
+- Motion is deterministic and frame-time based; it does not depend on frame count.
+- On nucleus activation, all idle offsets ease to the neutral handoff pose over 780 ms. The existing activation and face-opening sequence is otherwise unchanged.
+- `prefers-reduced-motion` disables the idle movement and preserves the existing reduced-motion interaction path.
+- Existing hidden-tab animation pause is retained.
+
+## Explicitly unchanged
+
+- Six face assemblies and their perimeter frames.
+- Face opening order, stagger, travel distances and duration.
+- Core geometry, materials, lighting and camera configuration.
+- Activation control, reset, transition overlay and fallback.
+- No particles, new lights, post-processing, sound, hover tracking or homepage navigation.
+
+## Validation status
+
+- [x] Change isolated on a branch based on the approved faces-only checkpoint.
+- [x] Source-level anchor and replacement checked.
+- [ ] Browser runtime and visual review by the user.
+- [ ] Performance check on the reference Intel iMac and a mobile device.
+
+This is a prototype for visual review, not a production-ready release. No PR, merge, main-branch change or deployment has been performed.
