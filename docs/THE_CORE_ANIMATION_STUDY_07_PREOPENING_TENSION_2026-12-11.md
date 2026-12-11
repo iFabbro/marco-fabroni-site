@@ -15,8 +15,8 @@ The assembled cube remains closed and continues the approved idle yaw/floating m
 - The pivot is placed on one vertical edge of the face; the visual assembly is offset locally so its closed world-space position is preserved.
 - Alternating faces use opposite local X edges as their hinge location.
 - Idle tension is a deterministic sum of two low-frequency sine components with a per-face phase offset.
-- Maximum angular movement is approximately 0.42 degrees plus a smaller secondary component.
-- A very small vertical displacement adds a restrained sense of mechanical compliance.
+- Maximum angular movement is approximately 1.60 degrees at peak (0.020 rad primary + 0.008 rad secondary), increased from the first trial's approximately 0.42 degrees after the user's report that the motion was imperceptible.
+- A small vertical displacement of up to 0.004 scene units adds a restrained sense of mechanical compliance.
 - The motion is applied only in `idle` and `activating`; it fades to neutral over the existing 780 ms activation handoff.
 - The existing opening choreography, face release order, distances, durations, nucleus behavior, camera motion, materials and lighting are otherwise unchanged.
 - Reduced-motion mode disables the added motion.
@@ -32,4 +32,4 @@ This is an art-directed procedural hinge micro-motion, not a physical simulation
 
 ## Decision gate
 
-This branch is experimental and not approved until the user visually reviews it. Do not merge, deploy, integrate into the homepage or modify the approved checkpoints.
+The first amplitude trial was not perceptible to the user. This revision increases hinge motion while retaining the same pivots and timing. The revised branch remains experimental and is not approved until the user visually reviews it. Do not merge, deploy, integrate into the homepage or modify the approved checkpoints.
