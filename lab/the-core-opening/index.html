@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101416">
-<title>THE CORE — Mechanical Opening Study</title>
+<title>THE CORE — Study 09 / Camera Ingress</title>
 <style>
 :root{color-scheme:dark;--bg:#101416;--text:#eef1eb;--muted:#99a59e;--line:#ffffff20;--lime:#c7ef76;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:"Avenir Next",Avenir,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 48%,#29372f70,transparent 48%),#101416}
@@ -29,9 +29,9 @@
 </head>
 <body>
 <main class="shell">
-<header class="top"><strong>MF / THE CORE</strong><span>INTERACTION STUDY · 007</span></header>
-<section class="intro"><h1>THE CORE<br><span>OPENS.</span></h1><p>The system is already complete. Activate its nucleus to release the structure and open the cube through a controlled mechanical sequence.</p></section>
-<section class="scene-panel" id="panel" data-state="idle" aria-label="Three.js study of a fully assembled cube opening mechanically">
+<header class="top"><strong>MF / THE CORE</strong><span>CAMERA INGRESS STUDY · 009</span></header>
+<section class="intro"><h1>THE CORE<br><span>OPENS.</span></h1><p>The structure releases mechanically. Once the six faces are open, the camera advances toward the nucleus and crosses into the site.</p></section>
+<section class="scene-panel" id="panel" data-state="idle" aria-label="Three.js study: mechanical opening followed by camera ingress toward the nucleus">
 <div class="scene-meta"><span>ASSEMBLED / IDLE</span><span>GRAPHITE · SMOKED GLASS · SATIN METAL</span></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="fallback" id="fallback" aria-hidden="true"><div class="fallback-cube"></div></div>
@@ -48,9 +48,9 @@ const panel=document.querySelector("#panel"),canvas=document.querySelector("#sce
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,timers=[],lastFrame=0;
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
-const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"HANDOFF",complete:"OPEN"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"SYSTEM OPEN":"RELEASING STRUCTURE";};
+const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",ingress:"CAMERA INGRESS",transitioning:"CORE CROSSING",complete:"HOMEPAGE"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"HANDOFF COMPLETE":p==="ingress"?"ENTERING THE CORE":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
-function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(120,()=>setPhase("complete"));return}later(520,()=>setPhase("opening"));later(2300,()=>setPhase("transitioning"));later(3350,()=>setPhase("complete"))}
+function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("ingress"));later(120,()=>setPhase("transitioning"));later(1250,()=>{setPhase("complete");window.location.assign("/")});return}later(520,()=>setPhase("opening"));later(2300,()=>setPhase("ingress"));later(4200,()=>setPhase("transitioning"));later(5300,()=>{setPhase("complete");window.location.assign("/")})}
 function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=1.1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
@@ -144,28 +144,33 @@ function build(){
  innerMesh=new T.Mesh(new T.OctahedronGeometry(.13,0),new T.MeshBasicMaterial({color:0xe5ffb9}));root.add(innerMesh);
  coreGlow=new T.Mesh(new T.SphereGeometry(.52,24,16),new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.055,depthWrite:false}));root.add(coreGlow);
  const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
- reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 0 EDGE RODS / 0 CONNECTORS";
+ reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / CAMERA INGRESS ENABLED";
 }
 function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  const delta=lastFrame?Math.min((now-lastFrame)*.001,.05):0;lastFrame=now;
  const elapsed=now-phaseStart;
- // One continuous camera rig: restrained idle parallax, then a measured push-in
- // and a small orbit as the mechanical structure closes.
- let assembly=0;
- if(phase==="assembling")assembly=smooth(elapsed/2250);
- else if(["locking","transitioning","complete"].includes(phase))assembly=1;
- const idleDrift=!reduced?Math.sin(t*.32)*.035*(phase==="idle"?1:phase==="activating"?1-smooth(elapsed/520):0):0;
- const orbit=reduced?0:idleDrift+assembly*.075;
- const distance=1-assembly*.045;
- const homeX=5.8,homeY=4.7,homeZ=7.2;
- const c=Math.cos(orbit),sn=Math.sin(orbit);
- camera.position.set((homeX*c-homeZ*sn)*distance,
-   homeY+(!reduced?Math.sin(t*.24)*.025*(1-assembly):0)-assembly*.12,
-   (homeX*sn+homeZ*c)*distance);
- camera.lookAt(0,assembly*.015,0);
+ // The camera remains at its established viewing position through the
+ // mechanical opening. Only after all six faces have released does it move
+ // toward the nucleus. The cube itself is not translated or scaled.
+ const home=new T.Vector3(5.8,4.7,7.2);
+ const idleDrift=!reduced&&phase==="idle"?Math.sin(t*.32)*.035:0;
+ const idleAngle=idleDrift;
+ const homeCamera=new T.Vector3(home.x*Math.cos(idleAngle)-home.z*Math.sin(idleAngle),home.y,home.x*Math.sin(idleAngle)+home.z*Math.cos(idleAngle));
+ let ingress=0;
+ if(phase==="ingress")ingress=smooth(elapsed/1850);
+ else if(phase==="transitioning"||phase==="complete")ingress=1;
+ if(ingress>0){
+  const direction=home.clone().normalize();
+  const target=direction.multiplyScalar(.68);
+  camera.position.copy(home).lerp(target,out(ingress));
+  camera.lookAt(0,0,0);
+ }else{
+  camera.position.copy(homeCamera);
+  camera.lookAt(0,0,0);
+ }
  if(phase==="idle"){coreGlow.material.opacity=.045+.025*(.5+.5*Math.sin(t*2));coreLight.intensity=1.05+.2*(.5+.5*Math.sin(t*2))}
- if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
+ if(["activating","opening","ingress","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
    // Only the six face assemblies move. They release in a short, deliberate stagger.
    const delay=i*72,duration=1320;
@@ -176,7 +181,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    const opened=p.finalQuat.clone().multiply(p.openRot);
    p.group.quaternion.copy(p.finalQuat).slerp(opened,eased);
   });
-  const power=phase==="activating"?1.5+elapsed/220:phase==="opening"?2.15:phase==="transitioning"?1.8:phase==="complete"?1.45:1;
+  const power=phase==="activating"?1.5+elapsed/220:phase==="opening"?2.15:phase==="ingress"?2.35:phase==="transitioning"?2.8:phase==="complete"?1.45:1;
   coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="opening"?.15:.1;coreLight.intensity=power*1.15;
  }
  // Study 06 — assembled idle motion. The complete cube slowly yaws and
@@ -203,8 +208,8 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during opening, then stabilizes.
- const active=reduced?0:phase==="activating"?out(elapsed/520):phase==="opening"?1:phase==="transitioning"?.28:0;
- const pulse=reduced?1:phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="opening"?1+Math.sin(t*5.2)*.04:1;
+ const active=reduced?0:phase==="activating"?out(elapsed/520):phase==="opening"||phase==="ingress"?1:phase==="transitioning"?.28:0;
+ const pulse=reduced?1:phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="opening"||phase==="ingress"?1+Math.sin(t*5.2)*.04:1;
  if(phase==="idle"){
   const idlePulse=reduced?1:1+.018*Math.sin(t*1.7);
   coreMesh.scale.setScalar(idlePulse);if(!reduced){cageMesh.rotation.y=t*.045;innerMesh.rotation.y=-t*.08;}
@@ -216,7 +221,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   coreGlow.scale.setScalar(1+active*(.16+.04*Math.sin(t*7)));
  }
  renderer.render(scene,camera)}
-async function init(){try{T=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");build();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(animate)});raf=requestAnimationFrame(animate)}catch(e){console.error("Cube assembly WebGL init failed",e);canvas.hidden=true;fallback.style.display="grid";status.textContent="STATIC FALLBACK · WEBGL UNAVAILABLE";ready=true;activate.addEventListener("click",()=>{if(phase!=="idle")return;setPhase("activating");later(100,()=>setPhase("complete"))})}}
+async function init(){try{T=await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");build();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(animate)});raf=requestAnimationFrame(animate)}catch(e){console.error("Cube assembly WebGL init failed",e);canvas.hidden=true;fallback.style.display="grid";status.textContent="STATIC FALLBACK · WEBGL UNAVAILABLE";ready=true;activate.addEventListener("click",()=>{if(phase!=="idle")return;setPhase("activating");later(100,()=>setPhase("opening"));later(220,()=>setPhase("ingress"));later(700,()=>setPhase("transitioning"));later(1800,()=>{setPhase("complete");window.location.assign("/")})})}}
 init();
 </script>
 <noscript><style>.fallback{display:grid}</style></noscript>
