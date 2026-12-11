@@ -92,12 +92,10 @@ function build(){
  // Six independent face assemblies; local +Z is rotated onto each cube normal.
  const normals=[new T.Vector3(1,0,0),new T.Vector3(-1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,-1,0),new T.Vector3(0,0,1),new T.Vector3(0,0,-1)];
  normals.forEach((n,i)=>makeFace(n,i,materials));
- // Twelve structural edge rails, each with a matching animated carrier.
- const edgeMat=mat(0x39443d,.34,.56);
+ // The face assemblies retain their own complete perimeter frames.
+ // No independent rods or rails bridge the twelve cube edges.
  const corners=[];for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])corners.push(new T.Vector3(x*.99,y*.99,z*.99));
- const pairs=[];for(let i=0;i<corners.length;i++)for(let j=i+1;j<corners.length;j++){const d=corners[i].clone().sub(corners[j]);if(Math.abs(d.x)+Math.abs(d.y)+Math.abs(d.z)<2.1)pairs.push([corners[i],corners[j]])}
- for(const [a,b] of pairs){const g=new T.Group();root.add(g);const dir=b.clone().sub(a),length=dir.length();const rod=new T.Mesh(new T.CylinderGeometry(.035,.035,length,10),edgeMat);rod.castShadow=true;rod.receiveShadow=true;rod.position.copy(a).add(b).multiplyScalar(.5);rod.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());g.add(rod);const finalPos=new T.Vector3(0,0,0),offset=new T.Vector3((a.x+b.x)*.12,.62,(a.z+b.z)*.12);addAnimated(g,finalPos,new T.Quaternion(),offset,new T.Quaternion().setFromEuler(new T.Euler(.12,-.1,.08)),"edge");g.children[0].position.copy(a).add(b).multiplyScalar(.5);g.children[0].quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize())}
- // Eight corner locks: compact machined blocks with a lime contact pin.
+ // Eight corner locks remain as the only separate edge-junction elements.
  for(const c of corners){const g=new T.Group();root.add(g);box(g,.24,.24,.24,materials.satin,0,0,0,.025);box(g,.13,.13,.28,materials.dark,0,0,0,.015);const pin=new T.Mesh(new T.SphereGeometry(.055,12,10),materials.limeMetal);g.add(pin);addAnimated(g,c.clone(),new T.Quaternion(),c.clone().multiplyScalar(1.38),new T.Quaternion().setFromEuler(new T.Euler(.32,-.24,.2)),"lock")}
  // Visible suspended nucleus: nested metal cage and a restrained emissive polyhedron.
  cageMesh=new T.Mesh(new T.IcosahedronGeometry(.42,1),materials.satin);cageMesh.castShadow=true;root.add(cageMesh);
@@ -106,7 +104,7 @@ function build(){
  innerMesh=new T.Mesh(new T.OctahedronGeometry(.13,0),new T.MeshBasicMaterial({color:0xe5ffb9}));root.add(innerMesh);
  coreGlow=new T.Mesh(new T.SphereGeometry(.52,24,16),new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.055,depthWrite:false}));root.add(coreGlow);
  const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
- reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 12 EDGES / 8 LOCKS";
+ reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 0 EDGE RODS / 8 LOCKS";
 }
 function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
@@ -129,11 +127,10 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  if(phase==="idle"){coreGlow.material.opacity=.045+.025*(.5+.5*Math.sin(t*2));coreLight.intensity=1.05+.2*(.5+.5*Math.sin(t*2))}
  if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
-   // Closed at rest. Faces release first, then edge rails, then corner locks.
+   // Closed at rest. Faces release first; corner locks follow after the face sequence.
    let delay=0,duration=1450;
    if(p.kind==="face"){delay=i*72;duration=1320}
-   else if(p.kind==="edge"){delay=470+(i-6)*48;duration=980}
-   else{delay=1080+(i-18)*34;duration=720}
+   else{delay=1420+(i-6)*34;duration=720}
    const target=phase==="activating"?0:phase==="opening"?smooth((elapsed-delay)/duration):1;
    p.progress=Math.max(p.progress,target);
    const k=out(p.progress),eased=smooth(p.progress);
