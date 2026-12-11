@@ -16,6 +16,21 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Validate branch naming convention
+        if: github.event_name == 'pull_request'
+        env:
+          SOURCE_BRANCH: ${{ github.head_ref }}
+        run: |
+          case "$SOURCE_BRANCH" in
+            feature/*|fix/*|docs/*|chore/*|prototype/*|study/*)
+              echo "PASS: accepted branch prefix for $SOURCE_BRANCH"
+              ;;
+            *)
+              echo "::error::Unsupported branch name '$SOURCE_BRANCH'. Use feature/, fix/, docs/, chore/, prototype/ or study/."
+              exit 1
+              ;;
+          esac
+
       - name: Verify Plausible tracker installation
         run: |
           python - <<'PY'
