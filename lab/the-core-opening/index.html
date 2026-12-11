@@ -56,7 +56,7 @@ activate.addEventListener("click",activateCore);document.querySelector("#reset")
 // Desktop hover interaction: entering the cube accelerates its yaw and lets the pointer gently steer its viewing angle. The blend eases out on leave; touch and reduced-motion users keep the stable idle pose.
 if(matchMedia("(hover: hover) and (pointer: fine)").matches){
  panel.addEventListener("pointerenter",()=>{hoverTarget=1});
- panel.addEventListener("pointermove",e=>{const r=panel.getBoundingClientRect();pointerX=clamp(((e.clientX-r.left)/r.width-.5)*2);pointerY=clamp(((e.clientY-r.top)/r.height-.5)*2)});
+ panel.addEventListener("pointermove",e=>{const r=panel.getBoundingClientRect();pointerX=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));pointerY=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2))});
  panel.addEventListener("pointerleave",()=>{hoverTarget=0;pointerX=0;pointerY=0});
 }
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
