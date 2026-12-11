@@ -110,7 +110,7 @@ function makePanel(normal,index){
 function init(){
  try{
   renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
- }catch(e){document.querySelector("#fallback").classList.add("visible");button.hidden=true;return}
+ }catch(e){console.error("THE CORE: WebGL renderer initialization failed.",e);document.querySelector("#fallback").classList.add("visible");button.hidden=true;return}
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  host.append(renderer.domElement);
@@ -130,10 +130,11 @@ function init(){
  else render();
  render();
  document.body.classList.add("webgl-ready");
+ button.hidden=false;
  document.querySelector("#fallback").classList.remove("visible");
  addEventListener("resize",resize,{passive:true});
  }
- catch(e){document.querySelector("#fallback").classList.add("visible");button.hidden=true}
+ catch(e){console.error("THE CORE: scene initialization failed.",e);document.querySelector("#fallback").classList.add("visible");document.querySelector("#fallback p").textContent="Il motore 3D ha incontrato un errore durante l’avvio. È mostrata una versione grafica di riserva; puoi comunque proseguire direttamente al sito.";button.hidden=true}
 }
 function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));render()}
 function render(){if(renderer&&scene)renderer.render(scene,camera)}
