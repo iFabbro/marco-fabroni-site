@@ -118,7 +118,7 @@ function makeFace(normal,index,materials){
  group.position.x=-hingeX;
  // A recessed glass plate sits inside a substantial machined perimeter frame.
  box(group,1.82,1.82,.095,materials.dark,0,0,0,.035);
- const waveSurface=new T.Mesh(new T.PlaneGeometry(1.55,1.55,24,24),materials.glass);waveSurface.position.set(0,0,.078);waveSurface.userData.waveSurface=true;group.add(waveSurface);
+ box(group,1.55,1.55,.026,materials.glass,0,0,.061,0);\n const waveMaterial=new T.MeshPhysicalMaterial({color:0x718078,metalness:.02,roughness:.48,transparent:true,opacity:.22,transmission:0,clearcoat:.12,depthWrite:false,side:T.DoubleSide});\n const waveSurface=new T.Mesh(new T.PlaneGeometry(1.55,1.55,24,24),waveMaterial);waveSurface.position.set(0,0,.079);waveSurface.userData.waveSurface=true;group.add(waveSurface);
  const rail=.105,depth=.15,edge=0.91;
  box(group,1.88,rail,depth,materials.graphite,0,edge,0,.025);
  box(group,1.88,rail,depth,materials.graphite,0,-edge,0,.025);
