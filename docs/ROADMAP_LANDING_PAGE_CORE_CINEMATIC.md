@@ -373,3 +373,19 @@ Nuovo studio isolato sul branch `feature/the-core-study-06-floating-idle`, deriv
 - [ ] Test runtime e prestazioni su iMac Intel di riferimento e mobile.
 
 **Stato:** baseline 0,16 rad/s approvata e salvata; variante 0,20 rad/s isolata per confronto. Non è stato eseguito un test browser/runtime né un controllo FPS. Nessuna PR, merge, modifica a main, homepage o deploy.
+
+
+## 21. Animation Study 07 — Pre-opening Mechanical Tension — 11 dicembre 2026
+
+Nuovo esperimento isolato sul branch `feature/the-core-study-07-mechanical-tension`, basato sulla variante Study 06 senza hover.
+
+- [x] Inseriti sei pivot cinematici sui bordi verticali delle facciate, con lati alternati.
+- [x] Conservata la posa chiusa iniziale tramite offset locale dei gruppi visuali.
+- [x] Aggiunta micro-rotazione indipendente per facciata, con due frequenze lente e sfasamento deterministico.
+- [x] Aggiunto un micro-spostamento secondario, di entità molto contenuta.
+- [x] Vibrazione attiva solo in idle e in dissolvenza durante l'attivazione; non interferisce con la sequenza di apertura.
+- [x] Reduced motion disabilita il movimento aggiunto; hover resta disabilitato.
+- [ ] Revisione visiva dell'utente: naturalezza, ampiezza e leggibilità da più angolazioni.
+- [ ] Verifica browser/runtime, console, mobile e prestazioni su iMac Intel.
+
+**Stato:** prototipo sperimentale non ancora approvato. La vibrazione è una micro-cinematica procedurale, non una simulazione fisica. Nessuna PR, merge, homepage, main o deploy.
