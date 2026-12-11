@@ -102,11 +102,13 @@ function makeFace(normal,index,materials){
  // so its world-space closed pose remains identical to the previous study.
  const hingeX=index%2===0?.91:-.91;
  group.position.x=-hingeX;
- // Preserve a real optical clearance between adjacent face assemblies.
- // No light geometry is added: the gap is empty space, widened by corner flex.
- group.scale.setScalar(.94);
+ // Keep the approved external dimensions: the six face assemblies must
+ // meet as a closed cube. Optical clearance is created inside the frame,
+ // not by scaling down the complete face.
  // A recessed glass plate sits inside a substantial machined perimeter frame.
- box(group,1.68,1.68,.095,materials.dark,0,0,0,.035);
+ // Recess the opaque backing inside the unchanged outer frame.
+ // The narrow internal channel admits core light without opening the cube silhouette.
+ box(group,1.58,1.58,.095,materials.dark,0,0,0,.035);
  box(group,1.40,1.40,.026,materials.glass,0,0,.061,0);
  const rail=.105,depth=.15,edge=0.80;
  box(group,1.68,rail,depth,materials.graphite,0,edge,0,.025);
