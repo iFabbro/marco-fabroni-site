@@ -29,7 +29,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="top"><strong>MF / THE CORE</strong><span>INTERACTION STUDY · 006</span></header>
+<header class="top"><strong>MF / THE CORE</strong><span>INTERACTION STUDY · 007</span></header>
 <section class="intro"><h1>THE CORE<br><span>OPENS.</span></h1><p>The system is already complete. Activate its nucleus to release the structure and open the cube through a controlled mechanical sequence.</p></section>
 <section class="scene-panel" id="panel" data-state="idle" aria-label="Three.js study of a fully assembled cube opening mechanically">
 <div class="scene-meta"><span>ASSEMBLED / IDLE</span><span>GRAPHITE · SMOKED GLASS · SATIN METAL</span></div>
@@ -58,7 +58,12 @@ function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape()
 function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?.92:kind==="edge"?.40:.48;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
 function makeFace(normal,index,materials){
  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
- const group=new T.Group();root.add(group);
+ const pivot=new T.Group();root.add(pivot);
+ const group=new T.Group();pivot.add(group);
+ // The face is carried by a vertical edge hinge. Offset the visual assembly
+ // so its world-space closed pose remains identical to the previous study.
+ const hingeX=index%2===0?.91:-.91;
+ group.position.x=-hingeX;
  // A recessed glass plate sits inside a substantial machined perimeter frame.
  box(group,1.82,1.82,.095,materials.dark,0,0,0,.035);
  box(group,1.55,1.55,.026,materials.glass,0,0,.061,0);
@@ -73,10 +78,12 @@ function makeFace(normal,index,materials){
   box(group,.16,.16,.19,accent,x,y,.025,.018);
   const pin=new T.Mesh(new T.CylinderGeometry(.026,.026,.018,12),materials.limeMetal);pin.rotation.z=Math.PI/2;pin.position.set(x,y,.13);group.add(pin)
  }
- const pos=normal.clone().multiplyScalar(1.02);
+ const hingeOffset=new T.Vector3(hingeX,0,0).applyQuaternion(q);
+ const pos=normal.clone().multiplyScalar(1.02).add(hingeOffset);
  const offset=normal.clone().multiplyScalar(1.05).add(new T.Vector3((index%2?1:-1)*.34,(index%3?1:-1)*.22,(index%2?-.5:.5)*.24));
  const rot=new T.Quaternion().setFromEuler(new T.Euler((index%2?1:-1)*.34,(index%3?1:-1)*.28,(index%2?-.5:.5)*.3));
- addAnimated(group,pos,q,offset,rot,"face");
+ addAnimated(pivot,pos,q,offset,rot,"face");
+ const part=parts[parts.length-1];part.hingeAxis=new T.Vector3(0,1,0);part.vibrationPhase=index*1.137;part.hingeX=hingeX;
 }
 function build(){
  scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
@@ -147,6 +154,20 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    .12+t*.24*idleBlend,
    .02+Math.sin(t*.27)*.012*idleBlend
  );
+ // Study 07 — subtle independent hinge tension while the assembled cube idles.
+ // Each face breathes around its own edge pivot; the effect fades before release.
+ if(!reduced&&(phase==="idle"||phase==="activating")){
+  const tensionFade=phase==="idle"?1:1-smooth(elapsed/780);
+  parts.forEach(p=>{
+   const a=t*1.34+p.vibrationPhase;
+   const b=t*.79+p.vibrationPhase*1.61;
+   const angle=(Math.sin(a)*.0052+Math.sin(b)*.0021)*tensionFade;
+   const micro=new T.Quaternion().setFromAxisAngle(p.hingeAxis,angle);
+   p.group.quaternion.copy(p.finalQuat).multiply(micro);
+   p.group.position.copy(p.finalPos);
+   p.group.position.add(new T.Vector3(0,Math.sin(b)*.0018*tensionFade,0).applyQuaternion(p.finalQuat));
+  });
+ }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during opening, then stabilizes.
  const active=reduced?0:phase==="activating"?out(elapsed/520):phase==="opening"?1:phase==="transitioning"?.28:0;
