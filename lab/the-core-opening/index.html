@@ -46,12 +46,12 @@
 <script type="module">
 const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,fallbackMode=false,timers=[],lastFrame=0,assembly=0,handoffStart=null,handoffDirection=null,handoffEnd=null,handoffFov=36;
+let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,fallbackMode=false,timers=[],lastFrame=0,assembly=0,handoffStart=null,handoffDirection=null,handoffEnd=null,handoffFov=36;
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
 const setPhase=p=>{phase=p;phaseStart=performance.now();if(p==="transitioning"&&camera){handoffStart=camera.position.clone();handoffDirection=handoffStart.clone().negate().normalize();handoffEnd=handoffDirection.clone().multiplyScalar(-2.35);handoffFov=camera.fov;}panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"ENTERING CORE",complete:"HOME"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"ENTERING HOMEPAGE":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function activateCore(){if(fallbackMode){setPhase("activating");later(180,()=>setPhase("transitioning"));later(2100,()=>window.location.assign("/"));return}if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(520,()=>window.location.assign("/"));return}later(520,()=>setPhase("opening"));later(2300,()=>setPhase("transitioning"));later(4250,()=>window.location.assign("/"))}
-function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=.8;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=.8;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -137,11 +137,28 @@ function build(){
  // No independent rods or rails bridge the twelve cube edges.
  const corners=[];for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])corners.push(new T.Vector3(x*.99,y*.99,z*.99));
  // The cube is composed only of six independent face assemblies. Corner connectors are intentionally absent.
- // Visible suspended nucleus: nested metal cage and a restrained emissive polyhedron.
- cageMesh=new T.Mesh(new T.IcosahedronGeometry(.42,1),materials.satin);cageMesh.castShadow=true;root.add(cageMesh);
+ // Suspended nucleus: a single interlocked MF monogram, without an outer cage.
  coreMat=new T.MeshStandardMaterial({color:0xa7d66a,metalness:.25,roughness:.2,emissive:0x526f22,emissiveIntensity:.22});
- coreMesh=new T.Mesh(new T.IcosahedronGeometry(.25,1),coreMat);coreMesh.castShadow=true;root.add(coreMesh);
- innerMesh=new T.Mesh(new T.OctahedronGeometry(.13,0),new T.MeshBasicMaterial({color:0xe5ffb9}));root.add(innerMesh);
+ coreMesh=new T.Group();
+ const monogramDepth=.14,monogramBevel=.025;
+ const mShape=new T.Shape();
+ [[-.48,-.29],[-.48,.29],[-.37,.29],[-.20,-.02],[-.03,.29],[.08,.29],[.08,-.29],[-.05,-.29],[-.05,.05],[-.20,-.17],[-.36,.05],[-.36,-.29]].forEach(([x,y],i)=>i?mShape.lineTo(x,y):mShape.moveTo(x,y));
+ mShape.closePath();
+ const fShape=new T.Shape();
+ [[.12,-.29],[.12,.29],[.49,.29],[.49,.16],[.26,.16],[.26,.045],[.445,.045],[.445,-.085],[.26,-.085],[.26,-.29]].forEach(([x,y],i)=>i?fShape.lineTo(x,y):fShape.moveTo(x,y));
+ fShape.closePath();
+ const extrude={depth:monogramDepth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:monogramBevel,bevelThickness:monogramBevel,curveSegments:2};
+ const mLetter=new T.Mesh(new T.ExtrudeGeometry(mShape,extrude),coreMat);
+ mLetter.position.set(-.035,0,-monogramDepth/2);
+ const fLetter=new T.Mesh(new T.ExtrudeGeometry(fShape,extrude),coreMat);
+ fLetter.position.set(-.035,0,-monogramDepth/2+.018);
+ mLetter.castShadow=fLetter.castShadow=true;
+ coreMesh.add(mLetter,fLetter);
+ coreMesh.rotation.set(-.04,0,0);
+ // Face the monogram toward the approach side of the camera.
+ coreMesh.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(5.8,4.7,7.2).normalize());
+ root.add(coreMesh);
+ innerMesh=new T.Group();root.add(innerMesh);
  coreGlow=new T.Mesh(new T.SphereGeometry(.52,24,16),new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.055,depthWrite:false}));root.add(coreGlow);
  const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
  reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 0 EDGE RODS / 0 CONNECTORS";
@@ -207,10 +224,10 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  const pulse=reduced?1:phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="opening"?1+Math.sin(t*5.2)*.04:1;
  if(phase==="idle"){
   const idlePulse=reduced?1:1+.018*Math.sin(t*1.7);
-  coreMesh.scale.setScalar(idlePulse);if(!reduced){cageMesh.rotation.y=t*.045;innerMesh.rotation.y=-t*.08;}
+  coreMesh.scale.setScalar(idlePulse);if(!reduced){innerMesh.rotation.y=-t*.08;}
  }else{
   coreMesh.rotation.y+=.72*active*delta;coreMesh.rotation.x+=.24*active*delta;
-  cageMesh.rotation.y+=.36*active*delta;cageMesh.rotation.x-=.15*active*delta;
+  
   innerMesh.rotation.y-=1.32*active*delta;innerMesh.rotation.x+=.54*active*delta;
   coreMesh.scale.setScalar(pulse);
   coreGlow.scale.setScalar(1+active*(.16+.04*Math.sin(t*7)));
