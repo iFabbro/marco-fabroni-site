@@ -56,6 +56,41 @@ activate.addEventListener("click",activateCore);document.querySelector("#reset")
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?.92:kind==="edge"?.40:.48;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
+function prepareCornerTension(group){
+ const meshes=[];
+ group.traverse(o=>{
+  if(!o.isMesh||!o.geometry?.attributes?.position)return;
+  o.geometry=o.geometry.clone();
+  const attr=o.geometry.attributes.position;
+  meshes.push({mesh:o,base:attr.array.slice(),position:o.position.clone(),attribute:attr});
+ });
+ return meshes;
+}
+function applyCornerTension(meshes,t,phase,fade){
+ const amp=fade;
+ for(const item of meshes){
+  const {mesh,base,attribute,position}=item;
+  const arr=attribute.array;
+  for(let j=0;j<4;j++){
+   const speed=11.8+j*1.35;
+   const p=t*speed+phase+j*1.71;
+   item["d"+j]=[
+    Math.sin(p)*.030+Math.sin(p*1.73+.4)*.009,
+    Math.cos(p*1.19+j)*.026,
+    Math.sin(p*1.41-.7)*.036
+   ];
+  }
+  for(let i=0;i<base.length;i+=3){
+   const x=position.x+base[i],y=position.y+base[i+1];
+   const u=clamp((x+.94)/1.88),v=clamp((y+.94)/1.88);
+   const w=[(1-u)*(1-v),u*(1-v),(1-u)*v,u*v];
+   let dx=0,dy=0,dz=0;
+   for(let j=0;j<4;j++){dx+=w[j]*item["d"+j][0];dy+=w[j]*item["d"+j][1];dz+=w[j]*item["d"+j][2]}
+   arr[i]=base[i]+dx*amp;arr[i+1]=base[i+1]+dy*amp;arr[i+2]=base[i+2]+dz*amp;
+  }
+  attribute.needsUpdate=true;
+ }
+}
 function makeFace(normal,index,materials){
  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
  const pivot=new T.Group();root.add(pivot);
@@ -83,7 +118,7 @@ function makeFace(normal,index,materials){
  const offset=normal.clone().multiplyScalar(1.05).add(new T.Vector3((index%2?1:-1)*.34,(index%3?1:-1)*.22,(index%2?-.5:.5)*.24));
  const rot=new T.Quaternion().setFromEuler(new T.Euler((index%2?1:-1)*.34,(index%3?1:-1)*.28,(index%2?-.5:.5)*.3));
  addAnimated(pivot,pos,q,offset,rot,"face");
- const part=parts[parts.length-1];part.hingeAxis=new T.Vector3(0,1,0);part.vibrationPhase=index*1.137;part.hingeX=hingeX;
+ const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);
 }
 function build(){
  scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
@@ -154,23 +189,16 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    .12+t*.24*idleBlend,
    .02+Math.sin(t*.27)*.012*idleBlend
  );
- // Study 07 — subtle independent hinge tension while the assembled cube idles.
- // Each face breathes around its own edge pivot; the effect fades before release.
+ // Study 08 — four-corner structural tension.
+ // Each face remains attached to its hinge, while all four corners flex
+ // independently and out of phase. The panel no longer swings as one piece
+ // during idle: its perimeter visibly strains like a loaded structure.
  if(!reduced&&(phase==="idle"||phase==="activating")){
   const tensionFade=phase==="idle"?1:1-smooth(elapsed/780);
   parts.forEach(p=>{
-   // Layered, slightly asymmetric cycles avoid the metronomic feel of two
-   // evenly repeating oscillations while keeping the same angular envelope.
-   const a=t*10.5+p.vibrationPhase;
-   const b=t*15.8+p.vibrationPhase*1.31-.55;
-   const c=t*6.4+p.vibrationPhase*.67;
-   const load=Math.sin(a)*.034+Math.sin(b)*.016+Math.sin(c)*.010;
-   const angle=load*tensionFade;
-   const micro=new T.Quaternion().setFromAxisAngle(p.hingeAxis,angle);
-   p.group.quaternion.copy(p.finalQuat).multiply(micro);
+   p.group.quaternion.copy(p.finalQuat);
    p.group.position.copy(p.finalPos);
-   const compliance=(Math.sin(c)*.0048+Math.sin(a)*.0032)*tensionFade;
-   p.group.position.add(new T.Vector3(0,compliance,0).applyQuaternion(p.finalQuat));
+   applyCornerTension(p.cornerMeshes,t,p.vibrationPhase,tensionFade);
   });
  }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
