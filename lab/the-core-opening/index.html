@@ -46,12 +46,12 @@
 <script type="module">
 const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,timers=[],lastFrame=0;
+let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,seamMat,raf=0,phase="idle",phaseStart=0,ready=false,timers=[],lastFrame=0;
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
 const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"HANDOFF",complete:"OPEN"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"SYSTEM OPEN":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(120,()=>setPhase("complete"));return}later(520,()=>setPhase("opening"));later(2920,()=>setPhase("transitioning"));later(3970,()=>setPhase("complete"))}
-function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=1.1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=1.1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0);seamMat.opacity=.12}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -62,6 +62,12 @@ function makeFace(normal,index,materials){
  // A recessed glass plate sits inside a substantial machined perimeter frame.
  box(group,1.82,1.82,.095,materials.dark,0,0,0,.035);
  box(group,1.55,1.55,.026,materials.glass,0,0,.061,0);
+ // Thin recessed light channels sit just inside the existing perimeter rails.
+ // They reveal the nucleus through the joints without removing or weakening any frame.
+ box(group,1.52,.009,.006,materials.seam,0,.82,.083,0);
+ box(group,1.52,.009,.006,materials.seam,0,-.82,.083,0);
+ box(group,.009,1.52,.006,materials.seam,.82,0,.083,0);
+ box(group,.009,1.52,.006,materials.seam,-.82,0,.083,0);
  const rail=.105,depth=.15,edge=0.91;
  box(group,1.88,rail,depth,materials.graphite,0,edge,0,.025);
  box(group,1.88,rail,depth,materials.graphite,0,-edge,0,.025);
@@ -88,7 +94,8 @@ function build(){
  const fill=new T.DirectionalLight(0x718a7a,.38);fill.position.set(-5,-2,-3);scene.add(fill);
  coreLight=new T.PointLight(0xc7ef76,1.1,5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
  root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
- const materials={graphite:mat(0x252d29,.16,.68),dark:mat(0x111714,.12,.78),satin:mat(0x303a35,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x26342e,metalness:.04,roughness:.38,transparent:true,opacity:.42,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x71894d,.28,.5)};
+ seamMat=new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.12,depthWrite:false,toneMapped:false});
+ const materials={graphite:mat(0x252d29,.16,.68),dark:mat(0x111714,.12,.78),satin:mat(0x303a35,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x26342e,metalness:.04,roughness:.38,transparent:true,opacity:.42,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x71894d,.28,.5),seam:seamMat};
  // Six independent face assemblies; local +Z is rotated onto each cube normal.
  const normals=[new T.Vector3(1,0,0),new T.Vector3(-1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,-1,0),new T.Vector3(0,0,1),new T.Vector3(0,0,-1)];
  normals.forEach((n,i)=>makeFace(n,i,materials));
@@ -126,7 +133,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    homeY+(!reduced?Math.sin(t*.24)*.025*(1-assembly):0)-assembly*.12,
    (homeX*sn+homeZ*c)*distance);
  camera.lookAt(0,assembly*.015,0);
- if(phase==="idle"){coreGlow.material.opacity=.045+.025*(.5+.5*Math.sin(t*2));coreLight.intensity=1.05+.2*(.5+.5*Math.sin(t*2))}
+ if(phase==="idle"){const idleWave=.5+.5*Math.sin(t*2);coreGlow.material.opacity=.045+.025*idleWave;coreLight.intensity=1.05+.2*idleWave;seamMat.opacity=.105+.035*idleWave}
  if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
    // Closed at rest. Faces release first, then edge rails, then corner locks.
@@ -142,7 +149,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    p.group.quaternion.copy(p.finalQuat).slerp(opened,eased);
   });
   const power=phase==="activating"?1.5+elapsed/220:phase==="opening"?2.15:phase==="transitioning"?1.8:phase==="complete"?1.45:1;
-  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="opening"?.15:.1;coreLight.intensity=power*1.15;
+  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="opening"?.15:.1;coreLight.intensity=power*1.15;seamMat.opacity=phase==="activating"?.24:phase==="opening"?.34:phase==="transitioning"?.42:.28;
  }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during assembly, then stabilizes
