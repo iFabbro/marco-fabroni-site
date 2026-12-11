@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101416">
+<title>THE CORE — Mechanical Opening Study</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--text:#eef1eb;--muted:#99a59e;--line:#ffffff20;--lime:#c7ef76;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:"Avenir Next",Avenir,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 48%,#29372f70,transparent 48%),#101416}
+.shell{width:min(1500px,100%);margin:auto;padding:22px clamp(16px,4vw,56px) 32px}.top{height:42px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.15em;color:var(--muted)}.top strong{color:var(--text);font-family:inherit}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:26px 0 18px}.intro h1{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.065em;line-height:.95;margin:0}.intro h1 span{color:var(--lime)}.intro p{max-width:390px;margin:0;color:#aab4ad;font-size:13px;line-height:1.6}
+.scene-panel{height:min(68vh,720px);min-height:520px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 49%,#39483d45,transparent 52%),linear-gradient(145deg,#17201f,#101617)}
+.scene-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b100f55,transparent 28%,transparent 72%,#0b100f55)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene-meta{position:absolute;z-index:3;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.14em;color:#9eaaa2;pointer-events:none}
+.core-hit{position:absolute;z-index:5;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.core-hit:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.instruction{position:absolute;z-index:5;left:50%;top:calc(50% + 68px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.16em;color:var(--lime);white-space:nowrap;pointer-events:none}
+.status{position:absolute;z-index:3;left:20px;bottom:16px;font:9px var(--mono);letter-spacing:.13em;color:#9aa69e}.status strong{color:var(--lime);font-weight:500}
+.transition{position:absolute;z-index:7;inset:0;pointer-events:none;opacity:0;background:#101416}
+[data-state=transitioning] .transition{animation:handoff-fade .40s ease-in forwards}@keyframes handoff-fade{0%{opacity:0}100%{opacity:1}}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}.micro{font:9px var(--mono);letter-spacing:.12em;color:var(--muted)}.reset{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 14px;font:9px var(--mono);letter-spacing:.1em;cursor:pointer}.reset:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;color:#aab4ad;font:9px var(--mono);letter-spacing:.1em}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--lime);box-shadow:0 0 10px #c7ef7660}.legend span:nth-child(2) i{background:#84938b;box-shadow:none}.legend span:nth-child(3) i{background:#53635b;box-shadow:none}
+.fallback{display:none;position:absolute;inset:0;z-index:2;place-items:center}.fallback-cube{width:180px;height:180px;border:2px solid #84958b;transform:rotateX(-25deg) rotateY(35deg);box-shadow:inset 0 0 35px #c7ef7620,0 0 30px #c7ef7620;position:relative}.fallback-cube:before,.fallback-cube:after{content:"";position:absolute;inset:18px;border:1px solid #c7ef7680;transform:translate(24px,-24px)}.fallback-cube:after{inset:0;border-color:#53635b;transform:translate(48px,-48px)}
+@media(max-width:700px){.shell{padding:16px 12px 24px}.intro{display:block;padding:24px 0 16px}.intro p{margin-top:12px}.scene-panel{height:61vh;min-height:460px}.scene-meta{left:12px;right:12px;top:13px;font-size:8px}.status{left:12px;bottom:12px}.core-hit{width:136px;height:136px}.instruction{top:calc(50% + 76px)}.legend{gap:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><strong>MF / THE CORE</strong><span>INTERACTION STUDY · 007</span></header>
+<section class="intro"><h1>THE CORE<br><span>OPENS.</span></h1><p>The system is already complete. Activate its nucleus to release the structure and open the cube through a controlled mechanical sequence.</p></section>
+<section class="scene-panel" id="panel" data-state="idle" aria-label="Three.js study of a fully assembled cube opening mechanically">
+<div class="scene-meta"><span>ASSEMBLED / IDLE</span><span>GRAPHITE · SMOKED GLASS · SATIN METAL</span></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" id="fallback" aria-hidden="true"><div class="fallback-cube"></div></div>
+<button class="core-hit" id="activate" type="button" aria-label="Attiva il nucleo e apri il cubo" aria-describedby="instruction"></button>
+<div class="instruction" id="instruction">ATTIVA IL NUCLEO</div>
+<div class="status" aria-live="polite">SEQUENCE / <strong id="state">ASSEMBLED</strong></div>
+<div class="transition" aria-hidden="true"></div>
+</section>
+<div class="controls"><span class="micro" id="renderer-status">INITIALIZING THREE.JS…</span><button class="reset" id="reset" type="button">RESET STUDY</button></div>
+<div class="legend"><span><i></i>CORE / ENERGY</span><span><i></i>FACE / SMOKED GLASS</span><span><i></i>FRAME / GRAPHITE</span></div>
+</main>
+<script type="module">
+const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let T,renderer,scene,camera,root,parts=[],coreMat,coreLight,coreMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,fallbackMode=false,timers=[],lastFrame=0,assembly=0,handoffStart=null,handoffDirection=null,handoffEnd=null,handoffStartTime=0,handoffFov=36;
+const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
+const setPhase=p=>{phase=p;phaseStart=performance.now();if(p==="opening"&&camera&&!reduced){handoffStart=camera.position.clone();handoffDirection=handoffStart.clone().negate().normalize();handoffEnd=handoffDirection.clone().multiplyScalar(-0.16);handoffStartTime=phaseStart;handoffFov=camera.fov;}panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"ENTERING CORE",complete:"HOME"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"ENTERING HOMEPAGE":"RELEASING STRUCTURE";};
+const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+function activateCore(){if(fallbackMode){setPhase("activating");later(180,()=>setPhase("transitioning"));later(2100,()=>window.location.assign("/"));return}if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(520,()=>window.location.assign("/"));return}later(520,()=>setPhase("opening"));later(3300,()=>setPhase("transitioning"));later(3850,()=>window.location.assign("/"))}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;handoffStart=null;handoffDirection=null;handoffEnd=null;handoffStartTime=0;if(camera){camera.fov=36;camera.updateProjectionMatrix()}parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreLight.intensity=.8;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
+activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
+function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
+function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?.92:kind==="edge"?.40:.48;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
+function prepareCornerTension(group){
+ const meshes=[];
+ group.traverse(o=>{
+  if(!o.isMesh||!o.geometry?.attributes?.position)return;
+  o.geometry=o.geometry.clone();
+  const attr=o.geometry.attributes.position;
+  meshes.push({mesh:o,base:attr.array.slice(),position:o.position.clone(),attribute:attr});
+ });
+ return meshes;
+}
+function applyCornerTension(meshes,t,phase,fade){
+ const amp=fade;
+ for(const item of meshes){
+  const {mesh,base,attribute,position}=item;
+  const arr=attribute.array;
+  for(let j=0;j<4;j++){
+   const speed=11.8+j*1.35;
+   const p=t*speed+phase+j*1.71;
+   item["d"+j]=[
+    Math.sin(p)*.030+Math.sin(p*1.73+.4)*.009,
+    Math.cos(p*1.19+j)*.026,
+    Math.sin(p*1.41-.7)*.036
+   ];
+  }
+  for(let i=0;i<base.length;i+=3){
+   const x=position.x+base[i],y=position.y+base[i+1];
+   const u=clamp((x+.94)/1.88),v=clamp((y+.94)/1.88);
+   const w=[(1-u)*(1-v),u*(1-v),(1-u)*v,u*v];
+   let dx=0,dy=0,dz=0;
+   for(let j=0;j<4;j++){dx+=w[j]*item["d"+j][0];dy+=w[j]*item["d"+j][1];dz+=w[j]*item["d"+j][2]}
+   arr[i]=base[i]+dx*amp;arr[i+1]=base[i+1]+dy*amp;arr[i+2]=base[i+2]+dz*amp;
+  }
+  attribute.needsUpdate=true;
+ }
+}
+function makeFace(normal,index,materials){
+ const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
+ const pivot=new T.Group();root.add(pivot);
+ const group=new T.Group();pivot.add(group);
+ // The face is carried by a vertical edge hinge. Offset the visual assembly
+ // so its world-space closed pose remains identical to the previous study.
+ const hingeX=index%2===0?.91:-.91;
+ group.position.x=-hingeX;
+ // A recessed glass plate sits inside a substantial machined perimeter frame.
+ box(group,1.82,1.82,.095,materials.dark,0,0,0,.035);
+ box(group,1.55,1.55,.026,materials.glass,0,0,.061,0);
+ const rail=.105,depth=.15,edge=0.91;
+ box(group,1.88,rail,depth,materials.graphite,0,edge,0,.025);
+ box(group,1.88,rail,depth,materials.graphite,0,-edge,0,.025);
+ box(group,rail,1.72,depth,materials.graphite,edge,0,0,.025);
+ box(group,rail,1.72,depth,materials.graphite,-edge,0,0,.025);
+ // Machined inset rails and corner sockets make the mating edges legible.
+ const accent=materials.satin;
+ for(const x of [-.77,.77])for(const y of [-.77,.77]){
+  box(group,.16,.16,.19,accent,x,y,.025,.018);
+  const pin=new T.Mesh(new T.CylinderGeometry(.026,.026,.018,12),materials.limeMetal);pin.rotation.z=Math.PI/2;pin.position.set(x,y,.13);group.add(pin)
+ }
+ const hingeOffset=new T.Vector3(hingeX,0,0).applyQuaternion(q);
+ const pos=normal.clone().multiplyScalar(1.02).add(hingeOffset);
+ const offset=normal.clone().multiplyScalar(1.05).add(new T.Vector3((index%2?1:-1)*.34,(index%3?1:-1)*.22,(index%2?-.5:.5)*.24));
+ const rot=new T.Quaternion().setFromEuler(new T.Euler((index%2?1:-1)*.34,(index%3?1:-1)*.28,(index%2?-.5:.5)*.3));
+ addAnimated(pivot,pos,q,offset,rot,"face");
+ const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);
+}
+function build(){
+ scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
+ renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ scene.add(new T.HemisphereLight(0xc9d8d0,0x101715,.72));
+ const key=new T.DirectionalLight(0xe5eee8,1.45);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
+ const rim=new T.DirectionalLight(0x9aaca3,.42);rim.position.set(5,3,-5);scene.add(rim);
+ const fill=new T.DirectionalLight(0x718a7a,.16);fill.position.set(-5,-2,-3);scene.add(fill);
+ coreLight=new T.PointLight(0xc7ef76,.8,5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
+ root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
+ const materials={graphite:mat(0x252d29,.16,.68),dark:mat(0x111714,.12,.78),satin:mat(0x303a35,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x26342e,metalness:.04,roughness:.38,transparent:true,opacity:.42,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x71894d,.28,.5)};
+ // Six independent face assemblies; local +Z is rotated onto each cube normal.
+ const normals=[new T.Vector3(1,0,0),new T.Vector3(-1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,-1,0),new T.Vector3(0,0,1),new T.Vector3(0,0,-1)];
+ normals.forEach((n,i)=>makeFace(n,i,materials));
+ // The face assemblies retain their own complete perimeter frames.
+ // No independent rods or rails bridge the twelve cube edges.
+ const corners=[];for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])corners.push(new T.Vector3(x*.99,y*.99,z*.99));
+ // The cube is composed only of six independent face assemblies. Corner connectors are intentionally absent.
+ // Suspended nucleus: a single interlocked MF monogram, without an outer cage.
+ coreMat=new T.MeshStandardMaterial({color:0xa7d66a,metalness:.25,roughness:.2,emissive:0x526f22,emissiveIntensity:.22});
+ coreMesh=new T.Group();
+ const monogramDepth=.14,monogramBevel=.025;
+ const mShape=new T.Shape();
+ [[-.48,-.29],[-.48,.29],[-.37,.29],[-.20,-.02],[-.03,.29],[.08,.29],[.08,-.29],[-.05,-.29],[-.05,.05],[-.20,-.17],[-.36,.05],[-.36,-.29]].forEach(([x,y],i)=>i?mShape.lineTo(x,y):mShape.moveTo(x,y));
+ mShape.closePath();
+ const fShape=new T.Shape();
+ [[.12,-.29],[.12,.29],[.49,.29],[.49,.16],[.26,.16],[.26,.045],[.445,.045],[.445,-.085],[.26,-.085],[.26,-.29]].forEach(([x,y],i)=>i?fShape.lineTo(x,y):fShape.moveTo(x,y));
+ fShape.closePath();
+ const extrude={depth:monogramDepth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:monogramBevel,bevelThickness:monogramBevel,curveSegments:2};
+ const mLetter=new T.Mesh(new T.ExtrudeGeometry(mShape,extrude),coreMat);
+ mLetter.position.set(-.035,0,-monogramDepth/2);
+ const fLetter=new T.Mesh(new T.ExtrudeGeometry(fShape,extrude),coreMat);
+ fLetter.position.set(-.035,0,-monogramDepth/2+.018);
+ mLetter.castShadow=fLetter.castShadow=true;
+ coreMesh.add(mLetter,fLetter);
+ coreMesh.rotation.set(-.04,0,0);
+ // Face the monogram toward the approach side of the camera.
+ coreMesh.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(5.8,4.7,7.2).normalize());
+ root.add(coreMesh);
+ innerMesh=new T.Group();root.add(innerMesh);
+ 
+ const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
+ reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 0 EDGE RODS / 0 CONNECTORS";
+}
+function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
+ const delta=lastFrame?Math.min((now-lastFrame)*.001,.05):0;lastFrame=now;
+ const elapsed=now-phaseStart;
+ // One continuous camera rig: restrained idle parallax, then a measured push-in
+ // and a small orbit as the mechanical structure closes.
+ const assemblyTarget=phase==="assembling"?smooth(elapsed/2250):["locking","transitioning","complete"].includes(phase)?1:0;
+ assembly+=(assemblyTarget-assembly)*Math.min(1,delta*2.5);
+ const idleDrift=!reduced?Math.sin(t*.32)*.035*(phase==="idle"?1:phase==="activating"?1-smooth(elapsed/520):0):0;
+ const orbit=reduced?0:idleDrift+assembly*.075;
+ const distance=1-assembly*.045;
+ const homeX=5.8,homeY=4.7,homeZ=7.2;
+ const c=Math.cos(orbit),sn=Math.sin(orbit);
+ camera.position.set((homeX*c-homeZ*sn)*distance,
+   homeY+(!reduced?Math.sin(t*.24)*.025*(1-assembly):0)-assembly*.12,
+   (homeX*sn+homeZ*c)*distance);
+ camera.lookAt(0,assembly*.015,0);
+ if(!reduced&&(phase==="opening"||phase==="transitioning")&&handoffStart&&handoffDirection&&handoffEnd){const progress=smooth((now-handoffStartTime)/3450);camera.position.lerpVectors(handoffStart,handoffEnd,progress);camera.lookAt(camera.position.clone().addScaledVector(handoffDirection,4));camera.fov=handoffFov+22*progress;camera.updateProjectionMatrix();}
+ if(phase==="idle"){coreLight.intensity=.76+.12*(.5+.5*Math.sin(t*2))}
+ if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
+  parts.forEach((p,i)=>{
+   // Only the six face assemblies move. They release in a short, deliberate stagger.
+   const delay=i*42,duration=780;
+   const target=phase==="activating"?0:phase==="opening"?smooth((elapsed-delay)/duration):1;
+   p.progress=Math.max(p.progress,target);
+   const k=out(p.progress),eased=smooth(p.progress);
+   p.group.position.copy(p.finalPos).addScaledVector(p.openDelta,k);
+   const opened=p.finalQuat.clone().multiply(p.openRot);
+   p.group.quaternion.copy(p.finalQuat).slerp(opened,eased);
+  });
+  const power=phase==="activating"?1.15+elapsed/420:phase==="opening"?1.55:phase==="transitioning"?.9:phase==="complete"?.65:1;
+  coreMat.emissiveIntensity=power;coreLight.intensity=power*1.15;
+ }
+ // Study 06 — assembled idle motion. The complete cube slowly yaws and
+ // floats with a restrained pitch. On activation the idle offsets ease to
+ // the neutral handoff pose; the opening choreography below remains untouched.
+ const idleBlend=reduced?0:phase==="idle"?1:phase==="activating"?1-smooth(elapsed/780):0;
+ root.position.y=reduced?0:.045*Math.sin(t*.62)*idleBlend;
+ root.rotation.set(
+   -.08+Math.sin(t*.34)*.022*idleBlend,
+   .12+t*.24*idleBlend,
+   .02+Math.sin(t*.27)*.012*idleBlend
+ );
+ // Study 08 — four-corner structural tension.
+ // Each face remains attached to its hinge, while all four corners flex
+ // independently and out of phase. The panel no longer swings as one piece
+ // during idle: its perimeter visibly strains like a loaded structure.
+ if(!reduced&&(phase==="idle"||phase==="activating")){
+  const tensionFade=phase==="idle"?1:1-smooth(elapsed/780);
+  parts.forEach(p=>{
+   p.group.quaternion.copy(p.finalQuat);
+   p.group.position.copy(p.finalPos);
+   applyCornerTension(p.cornerMeshes,t,p.vibrationPhase,tensionFade);
+  });
+ }
+ // The nucleus is an active mechanism, not a static lamp: it winds up on
+ // activation, drives a measured rotation during opening, then stabilizes.
+ const active=reduced?0:phase==="activating"?out(elapsed/520):phase==="opening"?1:phase==="transitioning"?.28:0;
+ const pulse=reduced?1:phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="opening"?1+Math.sin(t*5.2)*.04:1;
+ if(phase==="idle"){
+  const idlePulse=reduced?1:1+.018*Math.sin(t*1.7);
+  coreMesh.scale.setScalar(idlePulse);if(!reduced){innerMesh.rotation.y=-t*.08;}
+ }else{
+  coreMesh.rotation.y+=.72*active*delta;coreMesh.rotation.x+=.24*active*delta;
+  
+  innerMesh.rotation.y-=1.32*active*delta;innerMesh.rotation.x+=.54*active*delta;
+  coreMesh.scale.setScalar(pulse);
+
+ }
+ renderer.render(scene,camera)}
+async function init(){try{T=await Promise.race([import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Three.js load timeout")),7000))]);build();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(animate)});raf=requestAnimationFrame(animate)}catch(e){console.error("Cube assembly WebGL init failed",e);fallbackMode=true;ready=true;canvas.hidden=true;fallback.style.display="grid";status.textContent="STATIC FALLBACK · WEBGL UNAVAILABLE"}}
+init();
+</script>
+<noscript><style>.fallback{display:grid}</style></noscript>
+</body></html>
