@@ -32,9 +32,6 @@ h1 span{color:var(--accent)}
 @media(max-width:600px){.overlay{padding:18px}.topline,.bottomline{font-size:8px;letter-spacing:.1em}.topline span:last-child,.bottomline span:first-child{display:none}.heading{top:13%}.heading p{font-size:12px}.hint{bottom:12%;font-size:8px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.status{transition:none}}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
 </head>
 <body>
 <div id="stage" aria-hidden="true"></div>
@@ -48,7 +45,20 @@ h1 span{color:var(--accent)}
 <div class="status" id="status" role="status" aria-live="polite">SISTEMA IN APERTURA</div>
 <div class="fallback" id="fallback"><div><h2>THE CORE</h2><p>Questo browser o dispositivo non supporta il rendering WebGL richiesto. Puoi proseguire direttamente al sito.</p><a href="../../" style="color:#c4dfc8">Entra nel sito ↗</a></div></div>
 <script type="module">
-import * as THREE from "three";
+let THREE;
+try {
+  THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+} catch (primaryError) {
+  try {
+    THREE = await import("https://unpkg.com/three@0.160.0/build/three.module.js");
+  } catch (fallbackError) {
+    console.error("THE CORE: impossibile caricare Three.js da entrambi i CDN.", primaryError, fallbackError);
+    document.querySelector("#fallback").classList.add("visible");
+    document.querySelector("#fallback p").textContent = "Non è stato possibile caricare il motore 3D. Verifica la connessione Internet o riprova più tardi. Puoi comunque proseguire direttamente al sito.";
+    document.querySelector("#activate").hidden = true;
+  }
+}
+if (THREE) {
 
 const host=document.querySelector("#stage");
 const button=document.querySelector("#activate");
@@ -134,6 +144,7 @@ function activate(){
 button.addEventListener("click",activate);
 button.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});
 init();
+}
 </script>
 </body>
 </html>
