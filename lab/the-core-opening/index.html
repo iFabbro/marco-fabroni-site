@@ -50,7 +50,7 @@ let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,ca
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
 const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"HANDOFF",complete:"OPEN"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"SYSTEM OPEN":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
-function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(120,()=>setPhase("complete"));return}later(520,()=>setPhase("opening"));later(2920,()=>setPhase("transitioning"));later(3970,()=>setPhase("complete"))}
+function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(120,()=>setPhase("complete"));return}later(520,()=>setPhase("opening"));later(3200,()=>setPhase("transitioning"));later(4250,()=>setPhase("complete"))}
 function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.22;coreGlow.material.opacity=.055;coreGlow.scale.setScalar(1);coreLight.intensity=1.1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
@@ -126,10 +126,10 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  if(phase==="idle"){coreGlow.material.opacity=.045+.025*(.5+.5*Math.sin(t*2));coreLight.intensity=1.05+.2*(.5+.5*Math.sin(t*2))}
  if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
-   // Closed at rest. Faces release first; corner locks follow after the face sequence.
+   // Closed at rest. Corner locks release first; face assemblies begin only after all locks have cleared.
    let delay=0,duration=1450;
-   if(p.kind==="face"){delay=i*72;duration=1320}
-   else{delay=1420+(i-6)*34;duration=720}
+   if(p.kind==="lock"){delay=(i-6)*34;duration=720}
+   else{delay=1000+i*58;duration=1320}
    const target=phase==="activating"?0:phase==="opening"?smooth((elapsed-delay)/duration):1;
    p.progress=Math.max(p.progress,target);
    const k=out(p.progress),eased=smooth(p.progress);
