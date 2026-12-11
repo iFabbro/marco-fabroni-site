@@ -114,6 +114,7 @@ function init(){
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  host.append(renderer.domElement);
+ renderer.domElement.addEventListener("webglcontextlost",function(event){event.preventDefault();console.error("THE CORE: WebGL context lost.");document.body.classList.remove("webgl-ready");document.querySelector("#fallback").classList.add("visible");document.querySelector("#fallback p").textContent="Il dispositivo ha interrotto il rendering 3D. È mostrata una versione grafica di riserva; puoi comunque proseguire direttamente al sito.";button.hidden=true;},{passive:false});
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(3.2,2.5,4.4);camera.lookAt(0,0,0);
  rig=new THREE.Group();scene.add(rig);
  const normals=[new THREE.Vector3(0,0,1),new THREE.Vector3(0,0,-1),new THREE.Vector3(1,0,0),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0)];
