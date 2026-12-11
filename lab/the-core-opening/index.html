@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#101416">
-<title>THE CORE — Study 09 / Camera Ingress</title>
+<title>THE CORE — Study 10 / Core Seam Leakage</title>
 <style>
 :root{color-scheme:dark;--bg:#101416;--text:#eef1eb;--muted:#99a59e;--line:#ffffff20;--lime:#c7ef76;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:"Avenir Next",Avenir,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 48%,#29372f70,transparent 48%),#101416}
@@ -29,8 +29,8 @@
 </head>
 <body>
 <main class="shell">
-<header class="top"><strong>MF / THE CORE</strong><span>CAMERA INGRESS STUDY · 009</span></header>
-<section class="intro"><h1>THE CORE<br><span>OPENS.</span></h1><p>The structure releases mechanically. Once the six faces are open, the camera advances toward the nucleus and crosses into the site.</p></section>
+<header class="top"><strong>MF / THE CORE</strong><span>CORE SEAM LEAKAGE STUDY · 010</span></header>
+<section class="intro"><h1>THE CORE<br><span>OPENS.</span></h1><p>Contained lime light escapes through the six face joints as the assembled structure strains. The mechanical opening and camera ingress remain unchanged.</p></section>
 <section class="scene-panel" id="panel" data-state="idle" aria-label="Three.js study: mechanical opening followed by camera ingress toward the nucleus">
 <div class="scene-meta"><span>ASSEMBLED / IDLE</span><span>GRAPHITE · SMOKED GLASS · SATIN METAL</span></div>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -68,6 +68,7 @@ function prepareCornerTension(group){
 }
 function applyCornerTension(meshes,t,phase,fade){
  const amp=fade;
+ let maxStrain=0;
  for(const item of meshes){
   const {mesh,base,attribute,position}=item;
   const arr=attribute.array;
@@ -79,6 +80,7 @@ function applyCornerTension(meshes,t,phase,fade){
     Math.cos(p*1.19+j)*.026,
     Math.sin(p*1.41-.7)*.036
    ];
+   maxStrain=Math.max(maxStrain,Math.hypot(...item["d"+j]));
   }
   for(let i=0;i<base.length;i+=3){
    const x=position.x+base[i],y=position.y+base[i+1];
@@ -90,6 +92,28 @@ function applyCornerTension(meshes,t,phase,fade){
   }
   attribute.needsUpdate=true;
  }
+ return clamp(maxStrain/.055);
+}
+function createSeamLeak(group){
+ const haloMat=new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
+ const coreMat=new T.MeshBasicMaterial({color:0xe1ffad,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
+ const halo=[],core=[];
+ const add=(w,h,x,y,material,target)=>{
+  const mesh=new T.Mesh(new T.BoxGeometry(w,h,.003),material);
+  mesh.position.set(x,y,.081);
+  mesh.renderOrder=5;
+  group.add(mesh);
+  target.push(mesh);
+ };
+ // Narrow emissive apertures follow the four face-to-face joints.
+ // The wider low-opacity layer creates a restrained light spill, not an LED trim.
+ for(const sign of [-1,1]){
+  add(1.58,.052,0,sign*.91,haloMat,halo);
+  add(.052,1.58,sign*.91,0,haloMat,halo);
+  add(1.52,.012,0,sign*.91,coreMat,core);
+  add(.012,1.52,sign*.91,0,coreMat,core);
+ }
+ return {haloMat,coreMat,halo,core};
 }
 function makeFace(normal,index,materials){
  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
@@ -118,7 +142,7 @@ function makeFace(normal,index,materials){
  const offset=normal.clone().multiplyScalar(1.05).add(new T.Vector3((index%2?1:-1)*.34,(index%3?1:-1)*.22,(index%2?-.5:.5)*.24));
  const rot=new T.Quaternion().setFromEuler(new T.Euler((index%2?1:-1)*.34,(index%3?1:-1)*.28,(index%2?-.5:.5)*.3));
  addAnimated(pivot,pos,q,offset,rot,"face");
- const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);
+ const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);part.seamLeak=createSeamLeak(group);
 }
 function build(){
  scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);cameraHome=new T.Vector3(5.8,4.7,7.2);cameraIngressTarget=cameraHome.clone().normalize().multiplyScalar(.68);homeCameraPosition=new T.Vector3();camera.position.copy(cameraHome);camera.lookAt(0,0,0);
@@ -200,8 +224,15 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   parts.forEach(p=>{
    p.group.quaternion.copy(p.finalQuat);
    p.group.position.copy(p.finalPos);
-   applyCornerTension(p.cornerMeshes,t,p.vibrationPhase,tensionFade);
+   const strain=applyCornerTension(p.cornerMeshes,t,p.vibrationPhase,tensionFade);
+   const pulse=.5+.5*Math.sin(t*3.4+p.vibrationPhase);
+   if(p.seamLeak){
+    p.seamLeak.haloMat.opacity=.035+.105*strain+.025*pulse;
+    p.seamLeak.coreMat.opacity=.075+.22*strain+.045*pulse;
+   }
   });
+ }else if(reduced&&phase==="idle"){
+  parts.forEach(p=>{if(p.seamLeak){p.seamLeak.haloMat.opacity=.055;p.seamLeak.coreMat.opacity=.10}});
  }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during opening, then stabilizes.
