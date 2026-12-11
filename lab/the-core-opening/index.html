@@ -78,7 +78,6 @@ function makeFace(normal,index,materials){
  const rot=new T.Quaternion().setFromEuler(new T.Euler((index%2?1:-1)*.34,(index%3?1:-1)*.28,(index%2?-.5:.5)*.3));
  addAnimated(group,pos,q,offset,rot,"face");
 }
-function makeRod(a,b,material,r=.035){const mid=a.clone().add(b).multiplyScalar(.5),dir=b.clone().sub(a);const m=new T.Mesh(new T.CylinderGeometry(r,r,dir.length(),10),material);m.position.copy(mid);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());root.add(m);const g=new T.Group();g.add(m);root.remove(m);root.add(g);const finalQ=g.quaternion.clone(),offset=new T.Vector3((a.x+b.x)*.05,.42,(a.z+b.z)*.05);addAnimated(g,mid,finalQ,offset,new T.Quaternion().setFromEuler(new T.Euler(.12,-.16,.08)));g.children[0].position.set(0,0,0);g.children[0].quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());}
 function build(){
  scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
  renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
