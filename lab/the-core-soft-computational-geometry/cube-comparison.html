@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101513">
+<title>THE CORE — Cube Surface Comparison</title>
+<style>
+:root{color-scheme:dark;--bg:#101513;--panel:#171f1b;--line:#ffffff1c;--text:#edf1eb;--muted:#9ba99f;--lime:#c7ef76;--mint:#a9d8c0;--blue:#8eb8c9;--lav:#b7a9d8;--peach:#e5bba0}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% 20%,#34463c55,transparent 46%),var(--bg);color:var(--text);font-family:Inter,"Avenir Next",system-ui,sans-serif}
+main{width:min(1440px,100%);margin:auto;padding:26px clamp(16px,4vw,56px) 48px}
+header{height:34px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.14em}
+h1{font-size:clamp(34px,5vw,62px);font-weight:430;letter-spacing:-.06em;line-height:1;margin:34px 0 12px}h1 span{color:var(--lime)}
+.intro{max-width:740px;color:#aab5ad;font-size:14px;line-height:1.7;margin:0}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin:22px 0 28px;color:#87968c;font:9px ui-monospace,monospace;letter-spacing:.1em}
+.legend span{display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{min-width:0;border:1px solid var(--line);background:linear-gradient(145deg,#1b2520,#131a17 78%);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#61765a20,transparent 58%);pointer-events:none}
+.card-head{position:relative;display:flex;justify-content:space-between;align-items:center;padding:16px 17px 0;color:#8f9e94;font:9px ui-monospace,monospace;letter-spacing:.12em}
+.card-head strong{color:var(--lime);font-weight:500}
+.cube-stage{height:270px;display:grid;place-items:center;position:relative;overflow:hidden}
+.cube-stage:after{content:"";position:absolute;width:190px;height:36px;border-radius:50%;background:#0008;filter:blur(20px);bottom:31px;left:50%;transform:translateX(-50%)}
+.perspective{width:210px;height:210px;perspective:850px;position:relative;z-index:1}
+.cube{position:absolute;width:156px;height:156px;left:27px;top:27px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(34deg);animation:idle 34s ease-in-out infinite}
+.face{position:absolute;width:156px;height:156px;overflow:hidden;border:1px solid #b8d5c255;background:linear-gradient(145deg,#293a32,#17231e 78%);box-shadow:inset 0 0 25px #9ac99c10}
+.face svg{width:100%;height:100%;display:block}
+.front{transform:translateZ(78px)}.back{transform:rotateY(180deg) translateZ(78px)}.right{transform:rotateY(90deg) translateZ(78px)}.left{transform:rotateY(-90deg) translateZ(78px)}.top{transform:rotateX(90deg) translateZ(78px)}.bottom{transform:rotateX(-90deg) translateZ(78px)}
+.core{position:absolute;left:50%;top:50%;width:21px;height:21px;transform:translate(-50%,-50%) rotate(45deg);background:radial-gradient(circle at 35% 35%,#f0ffd0,#c7ef76 48%,#6f9349 78%);box-shadow:0 0 18px #c7ef7660,0 0 42px #c7ef7620;z-index:4}
+.core:after{content:"";position:absolute;inset:-9px;border:1px solid #c7ef7670}
+.card-foot{position:relative;border-top:1px solid var(--line);padding:15px 17px 18px;min-height:130px}
+.card-foot h2{margin:0 0 8px;font-size:16px;font-weight:500;letter-spacing:-.02em}
+.card-foot p{margin:0;color:#aab5ad;font-size:12px;line-height:1.55;max-width:420px}
+.tag{display:inline-block;margin-top:12px;color:#829187;font:9px ui-monospace,monospace;letter-spacing:.1em}
+.card:nth-child(4){grid-column:1/2}.card:nth-child(5){grid-column:2/3}
+.baseline{margin-top:24px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.baseline b{display:block;color:var(--lime);font:9px ui-monospace,monospace;letter-spacing:.12em;margin-bottom:7px}.baseline p{margin:0;color:#9eaaa2;font-size:11px;line-height:1.5}
+.note{margin-top:22px;color:#718077;font:9px ui-monospace,monospace;letter-spacing:.1em;line-height:1.7}
+@keyframes idle{0%,100%{transform:rotateX(-24deg) rotateY(34deg)}50%{transform:rotateX(-21deg) rotateY(40deg)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(4),.card:nth-child(5){grid-column:auto}.baseline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){main{padding:16px 12px 30px}.grid{grid-template-columns:1fr;gap:12px}.cube-stage{height:250px}.card-foot{min-height:0}.baseline{grid-template-columns:1fr 1fr;gap:18px 12px}header{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.cube{animation:none}}
+</style>
+</head>
+<body><main>
+<header><span>MF / THE CORE</span><span>SOFT COMPUTATIONAL GEOMETRY · CUBE STUDY 02</span></header>
+<h1>One object.<br><span>Five surface languages.</span></h1>
+<p class="intro">Questa volta il confronto mostra cinque cubi completi, non cinque campioni astratti. Ogni superficie è già applicata a un oggetto tridimensionale chiuso: osserva la forma complessiva, poi avvicinati ai dettagli delle facciate.</p>
+<div class="legend"><span><i class="dot"></i> STESSA GEOMETRIA</span><span><i class="dot"></i> STESSA CAMERA</span><span><i class="dot"></i> STESSO NUCLEO</span><span><i class="dot"></i> CAMBIA SOLO LA SUPERFICIE</span></div>
+<section class="grid" id="grid" aria-label="Cinque cubi comparativi"></section>
+<section class="baseline">
+<div><b>VISTA D'INSIEME</b><p>Il cubo deve risultare equilibrato, riconoscibile e piacevole già a colpo d'occhio.</p></div>
+<div><b>DETTAGLIO</b><p>Le facciate devono premiare l'osservazione ravvicinata senza diventare rumore visivo.</p></div>
+<div><b>COERENZA</b><p>Ogni faccia ha una composizione propria, ma appartiene chiaramente allo stesso sistema.</p></div>
+<div><b>VINCOLO</b><p>Nessun materiale fisico, estetica HUD o decorazione casuale. Solo geometria digitale.</p></div>
+</section>
+<p class="note">ISOLATED VISUAL STUDY · CSS 3D + PROCEDURAL SVG · NO PRODUCTION CODE CHANGED · NO PR / MERGE / DEPLOY</p>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const variants=[
+{id:"contours",num:"01",name:"Parametric Contours",sub:"Curve continue · topografia parametrica",desc:"Famiglie di curve morbide e concentriche attraversano le facciate come superfici di livello. È la variante più fluida e contemplativa: il dettaglio nasce dalla densità e dalla curvatura.",tag:"CONTINUITÀ / ISO-CURVE"},
+{id:"flow",num:"02",name:"Vector Flow",sub:"Linee di campo · direzione e vortici",desc:"Tracce orientate seguono un campo vettoriale coerente. Le linee sembrano attraversare il volume e deviare attorno a centri di forza, con un senso di direzione più evidente.",tag:"DIREZIONE / CAMPO VETTORIALE"},
+{id:"symmetry",num:"03",name:"Symmetry Fields",sub:"Simmetrie · interferenze geometriche",desc:"Anelli, assi e interferenze costruiscono una struttura ordinata attorno al nucleo. È la variante più architettonica e iconica, con una gerarchia visiva molto leggibile.",tag:"ORDINE / SIMMETRIA"},
+{id:"voronoi",num:"04",name:"Soft Voronoi",sub:"Celle organiche · confini morbidi",desc:"La superficie è suddivisa in celle irregolari, con bordi sottili e campiture appena percepibili. È la variante più materica nel ritmo, pur restando interamente digitale.",tag:"PARTIZIONE / CELLE"},
+{id:"attractor",num:"05",name:"Attractor Traces",sub:"Traiettorie dinamiche · intrecci controllati",desc:"Curve derivate da sistemi dinamici si intrecciano in nastri continui. È la variante più complessa e intensa: deve mantenere leggibilità senza trasformarsi in caos.",tag:"DINAMICA / TRAIETTORIE"}
+];
+function el(tag,attrs={}){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n}
+function path(s,d,color="#a9d8c0",opacity=.48,width=1){s.append(el("path",{d,fill:"none",stroke:color,"stroke-opacity":opacity,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round"}))}
+function circle(s,x,y,r,stroke="#c7ef76",opacity=.35,fill="none"){s.append(el("circle",{cx:x,cy:y,r,fill,stroke,"stroke-opacity":opacity,"stroke-width":1}))}
+function polygon(s,points,fill="none",stroke="#a9d8c0",opacity=.4){s.append(el("polygon",{points,fill,stroke,"stroke-opacity":opacity,"stroke-width":1,"stroke-linejoin":"round"}))}
+function contours(s,seed){for(let k=0;k<8;k++){let d="";for(let i=0;i<=100;i++){let x=i*1.56,y=78+Math.sin(i*.065+k*.48+seed)*((k-3.5)*5+13)+Math.sin(i*.025+k*.7+seed)*10;d+=(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)}path(s,d,k%3===0?"#c7ef76":"#a9d8c0",k%3===0?.68:.34, k%3===0?1.2:.85)}for(let k=0;k<4;k++)circle(s,78,78,15+k*17,"#c7ef76",.22)}
+function flow(s,seed){for(let n=0;n<27;n++){let x=(n*31+seed*19)%156,y=(n*53+seed*11)%156,d="M"+x.toFixed(1)+" "+y.toFixed(1);for(let j=0;j<28;j++){let dx=x-78,dy=y-78,a=Math.atan2(dy,dx)+.68+Math.sin(x*.035+y*.027+seed)*.22;x+=Math.cos(a)*2.1;y+=Math.sin(a)*2.1;if(x<0||x>156||y<0||y>156)break;d+=" L"+x.toFixed(1)+" "+y.toFixed(1)}path(s,d,n%6===0?"#c7ef76":"#a9d8c0",n%6===0?.65:.3,.9)}}
+function symmetry(s,seed){for(let k=0;k<7;k++){let pts=[];for(let i=0;i<=180;i++){let a=i*Math.PI/90,r=12+k*10+Math.sin(a*(4+(seed%3))+seed)*3+Math.cos(a*8+seed)*1.5;pts.push((78+Math.cos(a)*r).toFixed(2)+","+(78+Math.sin(a)*r).toFixed(2))}polygon(s,pts.join(" "), "none",k%2?"#a9d8c0":"#c7ef76",.38)}for(let i=0;i<24;i++){let a=i*Math.PI/12;path(s,"M78 78 L"+(78+Math.cos(a)*74).toFixed(1)+" "+(78+Math.sin(a)*74).toFixed(1),"#a9d8c0",.3,.75)}circle(s,78,78,5,"#c7ef76",.7)}
+function voronoi(s,seed){let pts=[];for(let y=0;y<4;y++)for(let x=0;x<4;x++)pts.push({x:20+x*39+Math.sin(x*2.7+y+seed)*7,y:20+y*39+Math.cos(y*2+x+seed)*7});for(let i=0;i<pts.length;i++){let site=pts[i],poly=[[0,0],[156,0],[156,156],[0,156]];for(let j=0;j<pts.length&&poly.length;j++){if(i===j)continue;let o=pts[j],a=2*(o.x-site.x),b=2*(o.y-site.y),c=o.x*o.x+o.y*o.y-site.x*site.x-site.y*site.y,next=[];for(let k=0;k<poly.length;k++){let p=poly[k],q=poly[(k+1)%poly.length],fp=a*p[0]+b*p[1]-c,fq=a*q[0]+b*q[1]-c;if(fp<=0)next.push(p);if((fp<0&&fq>0)||(fp>0&&fq<0)){let t=fp/(fp-fq);next.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}poly=next}if(poly.length>2){let d="M"+poly.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L")+" Z";s.append(el("path",{d,fill:i%5===0?"#c7ef76":"#a9d8c0","fill-opacity":i%5===0?".12":".045",stroke:i%5===0?"#c7ef76":"#a9d8c0","stroke-opacity":".55","stroke-width":".9"}));circle(s,site.x,site.y,1.5,"#c7ef76",.45,"#dcebcf")}}}
+function attractor(s,seed){for(let n=0;n<5;n++){let x=78+(n-2)*2.7,y=78+(2-n)*3.2,d="M"+x.toFixed(2)+" "+y.toFixed(2);for(let i=0;i<700;i++){let dx=Math.sin(y*.052+seed*.18)*1.48,dy=Math.cos(x*.049-seed*.16)*1.42;x+=dx;y+=dy;if(x<2||x>154||y<2||y>154)break;d+=" L"+x.toFixed(2)+" "+y.toFixed(2)}path(s,d,n===2?"#c7ef76":"#a9d8c0",n===2?.62:.26,n===2?1.1:.72)}}
+const draw={contours,flow,symmetry,voronoi,attractor};
+function makeFace(style,seed){let s=el("svg",{viewBox:"0 0 156 156","aria-hidden":"true"});let defs=el("defs"),g=el("linearGradient",{id:"bg"+style+seed,x1:"0",y1:"0",x2:"1",y2:"1"});g.append(el("stop",{offset:"0","stop-color":"#2c3c34"}),el("stop",{offset:"1","stop-color":"#17231e"}));defs.append(g);s.append(defs,el("rect",{width:156,height:156,fill:"url(#bg"+style+seed+")"}));draw[style](s,seed);s.append(el("rect",{x:6,y:6,width:144,height:144,fill:"none",stroke:"#c7ef7640","stroke-width":".65"}));return s}
+function build(){const grid=document.querySelector("#grid");variants.forEach((v,index)=>{let card=document.createElement("article");card.className="card";card.innerHTML='<div class="card-head"><strong>'+v.num+' / SURFACE STUDY</strong><span>ASSEMBLED · IDLE</span></div><div class="cube-stage"><div class="perspective"><div class="cube"><div class="face front"></div><div class="face back"></div><div class="face right"></div><div class="face left"></div><div class="face top"></div><div class="face bottom"></div><div class="core"></div></div></div></div><div class="card-foot"><h2>'+v.name+'</h2><p>'+v.desc+'</p><span class="tag">'+v.tag+'</span></div>';card.querySelectorAll(".face").forEach((face,i)=>face.append(makeFace(v.id,index*7+i+1)));grid.append(card)})}
+build();
+</script></body></html>
