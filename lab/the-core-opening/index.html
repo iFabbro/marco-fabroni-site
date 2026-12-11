@@ -137,9 +137,18 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   const power=phase==="activating"?1.5+elapsed/220:phase==="opening"?2.15:phase==="transitioning"?1.8:phase==="complete"?1.45:1;
   coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="opening"?.15:.1;coreLight.intensity=power*1.15;
  }
+ // Study 06 — assembled idle motion. The complete cube slowly yaws and
+ // floats with a restrained pitch. On activation the idle offsets ease to
+ // the neutral handoff pose; the opening choreography below remains untouched.
+ const idleBlend=reduced?0:phase==="idle"?1:phase==="activating"?1-smooth(elapsed/780):0;
+ root.position.y=(!reduced?.045*Math.sin(t*.62):0)*idleBlend;
+ root.rotation.set(
+   -.08+Math.sin(t*.34)*.022*idleBlend,
+   .12+t*.16*idleBlend,
+   .02+Math.sin(t*.27)*.012*idleBlend
+ );
  // The nucleus is an active mechanism, not a static lamp: it winds up on
- // activation, drives a measured rotation during assembly, then stabilizes
- // as the last corner locks seat.
+ // activation, drives a measured rotation during opening, then stabilizes.
  const active=reduced?0:phase==="activating"?out(elapsed/520):phase==="opening"?1:phase==="transitioning"?.28:0;
  const pulse=reduced?1:phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="opening"?1+Math.sin(t*5.2)*.04:1;
  if(phase==="idle"){
