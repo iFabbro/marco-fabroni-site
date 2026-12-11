@@ -51,7 +51,7 @@ const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v
 const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",ingress:"CAMERA INGRESS",transitioning:"CORE CROSSING",complete:"HOMEPAGE"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"HANDOFF COMPLETE":p==="ingress"?"ENTERING THE CORE":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(staticFallback){later(100,()=>setPhase("opening"));later(220,()=>setPhase("ingress"));later(700,()=>setPhase("transitioning"));later(1800,()=>{setPhase("complete");window.location.assign("/")});return}if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("ingress"));later(120,()=>setPhase("transitioning"));later(1250,()=>{setPhase("complete");window.location.assign("/")});return}later(520,()=>setPhase("opening"));later(2300,()=>setPhase("ingress"));later(4200,()=>setPhase("transitioning"));later(5300,()=>{setPhase("complete");window.location.assign("/")})}
-function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.38;coreGlow.material.opacity=.09;coreGlow.scale.setScalar(1);coreLight.intensity=8.5;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.85;coreGlow.material.opacity=.16;coreGlow.scale.setScalar(1);coreLight.intensity=10;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -102,6 +102,9 @@ function makeFace(normal,index,materials){
  // so its world-space closed pose remains identical to the previous study.
  const hingeX=index%2===0?.91:-.91;
  group.position.x=-hingeX;
+ // Preserve a real optical clearance between adjacent face assemblies.
+ // No light geometry is added: the gap is empty space, widened by corner flex.
+ group.scale.setScalar(.94);
  // A recessed glass plate sits inside a substantial machined perimeter frame.
  box(group,1.82,1.82,.095,materials.dark,0,0,0,.035);
  box(group,1.55,1.55,.026,materials.glass,0,0,.061,0);
@@ -130,8 +133,8 @@ function build(){
  const key=new T.DirectionalLight(0xe5eee8,1.8);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
  const rim=new T.DirectionalLight(0x9aaca3,.72);rim.position.set(5,3,-5);scene.add(rim);
  const fill=new T.DirectionalLight(0x718a7a,.38);fill.position.set(-5,-2,-3);scene.add(fill);
- coreLight=new T.PointLight(0xc7ef76,8.5,5.5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
- root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
+ coreLight=new T.PointLight(0xc7ef76,10,5.5,2);coreLight.position.set(0,0,0);
+ root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);root.add(coreLight);
  const materials={graphite:mat(0x252d29,.16,.68),dark:mat(0x111714,.12,.78),satin:mat(0x303a35,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x26342e,metalness:.04,roughness:.38,transparent:true,opacity:.42,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x71894d,.28,.5)};
  // Six independent face assemblies; local +Z is rotated onto each cube normal.
  const normals=[new T.Vector3(1,0,0),new T.Vector3(-1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,-1,0),new T.Vector3(0,0,1),new T.Vector3(0,0,-1)];
@@ -142,10 +145,10 @@ function build(){
  // The cube is composed only of six independent face assemblies. Corner connectors are intentionally absent.
  // Visible suspended nucleus: nested metal cage and a restrained emissive polyhedron.
  cageMesh=new T.Mesh(new T.IcosahedronGeometry(.42,1),materials.satin);cageMesh.castShadow=true;root.add(cageMesh);
- coreMat=new T.MeshStandardMaterial({color:0xa7d66a,metalness:.25,roughness:.2,emissive:0x526f22,emissiveIntensity:.38});
+ coreMat=new T.MeshStandardMaterial({color:0xa7d66a,metalness:.25,roughness:.2,emissive:0x526f22,emissiveIntensity:.85});
  coreMesh=new T.Mesh(new T.IcosahedronGeometry(.25,1),coreMat);coreMesh.castShadow=true;root.add(coreMesh);
  innerMesh=new T.Mesh(new T.OctahedronGeometry(.13,0),new T.MeshBasicMaterial({color:0xe5ffb9}));root.add(innerMesh);
- coreGlow=new T.Mesh(new T.SphereGeometry(.52,24,16),new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.055,depthWrite:false}));root.add(coreGlow);
+ coreGlow=new T.Mesh(new T.SphereGeometry(.52,24,16),new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.16,depthWrite:false}));root.add(coreGlow);
  const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
  reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / CAMERA INGRESS ENABLED";
 }
@@ -169,7 +172,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   camera.position.copy(homeCameraPosition);
   camera.lookAt(0,0,0);
  }
- if(phase==="idle"){const idleLight=.5+.5*Math.sin(t*1.7);coreGlow.material.opacity=.085+.035*idleLight;coreLight.intensity=7.8+.7*idleLight;}
+ if(phase==="idle"){const idleLight=.5+.5*Math.sin(t*1.7);coreGlow.material.opacity=.16+.04*idleLight;coreLight.intensity=9.5+1.0*idleLight;}
  if(["activating","opening","ingress","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
    // Only the six face assemblies move. They release in a short, deliberate stagger.
