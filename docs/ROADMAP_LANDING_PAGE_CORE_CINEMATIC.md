@@ -389,3 +389,18 @@ Nuovo esperimento isolato sul branch `feature/the-core-study-07-mechanical-tensi
 - [ ] Verifica browser/runtime, console, mobile e prestazioni su iMac Intel.
 
 **Stato:** prototipo sperimentale non ancora approvato. La vibrazione è una micro-cinematica procedurale, non una simulazione fisica. Nessuna PR, merge, homepage, main o deploy.
+
+
+## 22. Animation Study 07 revision — Visible Hinge Tension — 11 December 2026
+
+La prima prova di tensione meccanica non risultava percepibile durante la revisione dell'utente: l'ampiezza massima era circa 0,42°. È stata quindi preparata una variante separata sul branch `feature/the-core-study-07-visible-hinge-tension`, derivata dalla Fase 07 non approvata.
+
+- [x] Conservati i sei pivot sui bordi delle facciate e la posa chiusa.
+- [x] Aumentata la componente angolare da 0,0052 + 0,0021 rad a 0,020 + 0,008 rad (massimo teorico combinato circa 1,60°).
+- [x] Aumentato il micro-spostamento verticale da 0,0018 a 0,004 unità scena.
+- [x] Conservati sfasamento indipendente per faccia, frequenze lente, attenuazione all'attivazione e guard reduced-motion.
+- [x] Nessuna modifica alla geometria, ai materiali, alla rotazione idle del cubo, alla sequenza di apertura o alla transizione.
+- [ ] Revisione visiva dell'utente: la tensione deve risultare chiaramente visibile ma vincolata, senza effetto di vibrazione libera.
+- [ ] Verifica browser/runtime, console, mobile e prestazioni su iMac Intel.
+
+**Stato:** variante sperimentale in attesa di controllo visivo. Nessuna PR, merge, homepage, main o deploy.
