@@ -161,15 +161,15 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   parts.forEach(p=>{
    // Layered, slightly asymmetric cycles avoid the metronomic feel of two
    // evenly repeating oscillations while keeping the same angular envelope.
-   const a=t*6.2+p.vibrationPhase;
-   const b=t*9.1+p.vibrationPhase*1.31-.55;
-   const c=t*3.0+p.vibrationPhase*.67;
-   const load=Math.sin(a)*.022+Math.sin(b)*.009+Math.sin(c)*.006;
+   const a=t*10.5+p.vibrationPhase;
+   const b=t*15.8+p.vibrationPhase*1.31-.55;
+   const c=t*6.4+p.vibrationPhase*.67;
+   const load=Math.sin(a)*.034+Math.sin(b)*.016+Math.sin(c)*.010;
    const angle=load*tensionFade;
    const micro=new T.Quaternion().setFromAxisAngle(p.hingeAxis,angle);
    p.group.quaternion.copy(p.finalQuat).multiply(micro);
    p.group.position.copy(p.finalPos);
-   const compliance=(Math.sin(c)*.0032+Math.sin(a)*.0021)*tensionFade;
+   const compliance=(Math.sin(c)*.0048+Math.sin(a)*.0032)*tensionFade;
    p.group.position.add(new T.Vector3(0,compliance,0).applyQuaternion(p.finalQuat));
   });
  }
