@@ -3,7 +3,7 @@
 **Repository:** iFabbro/marco-fabroni-site  
 **Work branch:** feature/landing-page-core-cinematic  
 **Base:** main — 24a3647a8d246578d7a5c382bc7e1ec23ba8e99a  
-**Status:** ASSEMBLED CORE → MECHANICAL OPENING CONCEPT APPROVED — OPENING STUDY NEXT  
+**Status:** FACES-ONLY OPENING APPROVED — STUDY 06 FLOATING IDLE IMPLEMENTED / USER REVIEW PENDING  
 **Production:** unchanged; no deployment authorized.
 
 ## 1. Obiettivo
@@ -351,3 +351,22 @@ Nuovo prototipo isolato: lab/the-core-opening/index.html. È derivato dallo stud
 **Limite noto della prima iterazione:** i gruppi vengono traslati e ruotati in modo coordinato, ma le facce non sono ancora vincolate a cerniere fisiche con fulcri dedicati. Questo è intenzionale come primo proof of motion; la credibilità meccanica va giudicata visivamente prima di raffinare gli assi.
 
 Lo studio di assemblaggio originale resta intatto in lab/the-cube-assembly/index.html. Nessuna integrazione in homepage, route pubblica, modifica a main, PR, merge o deploy.
+
+
+## 20. Animation Study 06 — Floating Idle — 11 dicembre 2026
+
+Nuovo studio isolato sul branch `feature/the-core-study-06-floating-idle`, derivato dal checkpoint approvato faces-only.
+
+- [x] Cubo completo già assemblato: nessuna modifica alle sei facciate o ai telai.
+- [x] Rotazione lenta e continua sull'asse verticale (0,16 rad/s).
+- [x] Fluttuazione verticale contenuta (ampiezza 0,045 unità scena).
+- [x] Minima variazione di pitch e roll, subordinata alla rotazione principale.
+- [x] Movimento deterministico basato sul tempo, non sul numero di frame.
+- [x] Al click sul nucleo, gli offset idle si attenuano verso la posa neutra in 780 ms, evitando uno stop brusco.
+- [x] `prefers-reduced-motion` disabilita il movimento idle.
+- [x] Sequenza di apertura, geometria, materiali, nucleo, luci e camera non modificati.
+- [x] Nota tecnica: `docs/THE_CORE_ANIMATION_STUDY_06_FLOATING_IDLE_2026-12-11.md`.
+- [ ] Revisione visiva dell'utente.
+- [ ] Test runtime e prestazioni su iMac Intel di riferimento e mobile.
+
+**Stato:** implementazione sorgente e documentazione completate; non è stato eseguito un test browser/runtime né un controllo visivo. Lo studio resta isolato. Nessuna PR, merge, modifica a main, homepage o deploy.
