@@ -31,6 +31,53 @@ jobs:
               ;;
           esac
 
+      - name: Validate THE CORE module syntax and fail-safe fallback
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          import tempfile
+
+          pages = sorted(Path("lab").glob("the-core-*/index.html"))
+          errors = []
+          checked = 0
+
+          for page in pages:
+              html = page.read_text(encoding="utf-8")
+              modules = re.findall(
+                  r'<script\b(?=[^>]*\btype=["\']module["\'])[^>]*>(.*?)</script\s*>',
+                  html,
+                  flags=re.IGNORECASE | re.DOTALL,
+              )
+              for index, source in enumerate(modules, 1):
+                  checked += 1
+                  with tempfile.NamedTemporaryFile(mode="w", suffix=".mjs", encoding="utf-8") as temp:
+                      temp.write(source)
+                      temp.flush()
+                      result = subprocess.run(
+                          ["node", "--check", temp.name],
+                          text=True,
+                          capture_output=True,
+                      )
+                  if result.returncode:
+                      errors.append(f"{page} module {index}:\n{result.stderr}")
+
+              if page.as_posix() == "lab/the-core-wave-tension/index.html":
+                  if not re.search(r"\.fallback\s*\{[^}]*display\s*:\s*grid", html):
+                      errors.append(f"{page}: static fallback must be visible before module execution")
+                  if 'fallback.style.display="none"' not in html:
+                      errors.append(f"{page}: fallback may only be hidden after successful WebGL initialization")
+
+          if not pages:
+              errors.append("No THE CORE lab pages were found")
+          if checked == 0:
+              errors.append("No inline JavaScript modules were checked")
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print(f"PASS: Node syntax check on {checked} THE CORE module(s); fail-safe fallback contract verified")
+          PY
+
       - name: Verify Plausible tracker installation
         run: |
           python - <<'PY'
