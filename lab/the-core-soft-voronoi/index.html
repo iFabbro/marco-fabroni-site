@@ -12,7 +12,12 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,"Avenir Next",system-ui,sans-serif}
 body{background:radial-gradient(ellipse at 50% 46%,#243c32 0%,#111d18 35%,#0b1110 72%)}
-#stage{position:fixed;inset:0}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#fallback-cube{position:absolute;width:min(54vmin,420px);height:min(54vmin,420px);left:50%;top:50%;transform:translate(-50%,-50%);opacity:.96;transition:opacity .6s ease;filter:drop-shadow(0 22px 50px rgba(0,0,0,.24))}
+#fallback-cube svg{display:block;width:100%;height:100%;overflow:visible}
+body.webgl-ready #fallback-cube{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){#fallback-cube svg{animation:fallbackFloat 9s ease-in-out infinite alternate}}
+@keyframes fallbackFloat{from{transform:translateY(-5px) rotate(-1deg)}to{transform:translateY(5px) rotate(1deg)}}
 canvas{display:block;width:100%;height:100%;outline:0}
 .overlay{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,54px)}
 .topline,.bottomline{display:flex;justify-content:space-between;gap:20px;color:#a6b4a9;font:10px/1.5 ui-monospace,SFMono-Regular,monospace;letter-spacing:.15em;text-transform:uppercase}
@@ -34,7 +39,7 @@ h1 span{color:var(--accent)}
 </style>
 </head>
 <body>
-<div id="stage" aria-hidden="true"></div>
+<div id="stage" aria-hidden="true"><div id="fallback-cube"><svg viewBox="0 0 500 500" role="presentation"><defs><linearGradient id="fc-top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9d8bd"/><stop offset="1" stop-color="#52745e"/></linearGradient><linearGradient id="fc-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29473a"/><stop offset="1" stop-color="#172b25"/></linearGradient><linearGradient id="fc-right" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#719487"/><stop offset="1" stop-color="#29464b"/></linearGradient></defs><g stroke="#c4dfc8" stroke-opacity=".62" stroke-width="1.5" stroke-linejoin="round"><path d="M250 64 414 158 250 253 86 158Z" fill="url(#fc-top)"/><path d="M86 158 250 253 250 443 86 348Z" fill="url(#fc-left)"/><path d="M414 158 250 253 250 443 414 348Z" fill="url(#fc-right)"/><path d="M250 64 414 158 414 348 250 443 86 348 86 158Z" fill="none" stroke-opacity=".8"/><path d="M250 64V253M86 158 250 348 414 158M250 253V443" fill="none" stroke-opacity=".28"/></g><g fill="none" stroke="#d7ead8" stroke-opacity=".55" stroke-width="1"><path d="M250 92 382 168 250 244 118 168Z"/><path d="M250 278 382 354M118 354 250 430"/><path d="M118 196 250 272 382 196M118 234 250 310 382 234M118 272 250 348 382 272"/></g><circle cx="250" cy="253" r="15" fill="#d5ebd2"/><circle cx="250" cy="253" r="34" fill="none" stroke="#d5ebd2" stroke-opacity=".45"/></svg></div></div>
 <div class="overlay" aria-hidden="true">
   <div class="topline"><span>MF / THE CORE</span><span>SOFT COMPUTATIONAL GEOMETRY</span></div>
   <div class="heading"><h1>A system, <span>in balance.</span></h1><p>Una struttura organica, costruita da regole precise.<br>Osserva il nucleo. Attivalo per entrare.</p></div>
@@ -123,6 +128,9 @@ function init(){
  rig.rotation.set(-.28,.45,.08);
  if(!reduced)animate();
  else render();
+ render();
+ document.body.classList.add("webgl-ready");
+ document.querySelector("#fallback").classList.remove("visible");
  addEventListener("resize",resize,{passive:true});
  }
  catch(e){document.querySelector("#fallback").classList.add("visible");button.hidden=true}
@@ -145,6 +153,18 @@ button.addEventListener("click",activate);
 button.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});
 init();
 }
+</script>
+<script>
+// Independent watchdog: this classic script still runs if the module script or CDN import stalls.
+window.setTimeout(function(){
+  if(!document.body.classList.contains("webgl-ready")){
+    var fallback=document.getElementById("fallback");
+    if(fallback){fallback.classList.add("visible");var p=fallback.querySelector("p");if(p)p.textContent="Il motore 3D non si è avviato. È mostrata una versione grafica di riserva; puoi comunque proseguire direttamente al sito.";}
+    var button=document.getElementById("activate");if(button)button.hidden=true;
+  }
+},8000);
+window.addEventListener("error",function(event){console.error("THE CORE runtime error:",event.error||event.message);});
+window.addEventListener("unhandledrejection",function(event){console.error("THE CORE unhandled rejection:",event.reason);});
 </script>
 </body>
 </html>
