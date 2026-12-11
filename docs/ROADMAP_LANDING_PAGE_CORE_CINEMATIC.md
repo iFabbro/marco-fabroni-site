@@ -3,7 +3,7 @@
 **Repository:** iFabbro/marco-fabroni-site  
 **Work branch:** feature/landing-page-core-cinematic  
 **Base:** main — 24a3647a8d246578d7a5c382bc7e1ec23ba8e99a  
-**Status:** FACES-ONLY OPENING APPROVED — STUDY 06 FLOATING IDLE IMPLEMENTED / USER REVIEW PENDING  
+**Status:** FACES-ONLY OPENING APPROVED — STUDY 06 FLOATING IDLE APPROVED (0.16 RAD/S); SPEED VARIANT 0.20 RAD/S UNDER REVIEW  
 **Production:** unchanged; no deployment authorized.
 
 ## 1. Obiettivo
@@ -358,7 +358,9 @@ Lo studio di assemblaggio originale resta intatto in lab/the-cube-assembly/index
 Nuovo studio isolato sul branch `feature/the-core-study-06-floating-idle`, derivato dal checkpoint approvato faces-only.
 
 - [x] Cubo completo già assemblato: nessuna modifica alle sei facciate o ai telai.
-- [x] Rotazione lenta e continua sull'asse verticale (0,16 rad/s).
+- [x] Rotazione lenta e continua sull'asse verticale (0,16 rad/s), verificata visivamente e approvata dall'utente.
+- [x] Checkpoint immutabile salvato: `checkpoint/the-core-study-06-floating-idle-approved-2026-12-11`.
+- [ ] Variante separata con rotazione aumentata a 0,20 rad/s (+25%), in attesa di revisione visiva.
 - [x] Fluttuazione verticale contenuta (ampiezza 0,045 unità scena).
 - [x] Minima variazione di pitch e roll, subordinata alla rotazione principale.
 - [x] Movimento deterministico basato sul tempo, non sul numero di frame.
@@ -366,7 +368,8 @@ Nuovo studio isolato sul branch `feature/the-core-study-06-floating-idle`, deriv
 - [x] `prefers-reduced-motion` disabilita il movimento idle.
 - [x] Sequenza di apertura, geometria, materiali, nucleo, luci e camera non modificati.
 - [x] Nota tecnica: `docs/THE_CORE_ANIMATION_STUDY_06_FLOATING_IDLE_2026-12-11.md`.
-- [ ] Revisione visiva dell'utente.
+- [x] Revisione visiva dell'utente sulla baseline 0,16 rad/s.
+- [ ] Revisione visiva della variante 0,20 rad/s.
 - [ ] Test runtime e prestazioni su iMac Intel di riferimento e mobile.
 
-**Stato:** implementazione sorgente e documentazione completate; non è stato eseguito un test browser/runtime né un controllo visivo. Lo studio resta isolato. Nessuna PR, merge, modifica a main, homepage o deploy.
+**Stato:** baseline 0,16 rad/s approvata e salvata; variante 0,20 rad/s isolata per confronto. Non è stato eseguito un test browser/runtime né un controllo FPS. Nessuna PR, merge, modifica a main, homepage o deploy.
