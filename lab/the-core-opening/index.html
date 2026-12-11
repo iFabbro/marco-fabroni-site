@@ -51,7 +51,7 @@ const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v
 const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",ingress:"CAMERA INGRESS",transitioning:"CORE CROSSING",complete:"HOMEPAGE"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"HANDOFF COMPLETE":p==="ingress"?"ENTERING THE CORE":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
 function activateCore(){if(!ready||phase!=="idle")return;setPhase("activating");if(staticFallback){later(100,()=>setPhase("opening"));later(220,()=>setPhase("ingress"));later(700,()=>setPhase("transitioning"));later(1800,()=>{setPhase("complete");window.location.assign("/")});return}if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("ingress"));later(120,()=>setPhase("transitioning"));later(1250,()=>{setPhase("complete");window.location.assign("/")});return}later(520,()=>setPhase("opening"));later(2300,()=>setPhase("ingress"));later(4200,()=>setPhase("transitioning"));later(5300,()=>{setPhase("complete");window.location.assign("/")})}
-function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.38;coreGlow.material.opacity=.09;coreGlow.scale.setScalar(1);coreLight.intensity=2.2;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;parts.forEach(p=>{p.progress=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;if(coreMat){coreMat.emissiveIntensity=.38;coreGlow.material.opacity=.09;coreGlow.scale.setScalar(1);coreLight.intensity=8.5;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);cageMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0)}}
 activate.addEventListener("click",activateCore);document.querySelector("#reset").addEventListener("click",reset);
 function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -94,35 +94,6 @@ function applyCornerTension(meshes,t,phase,fade){
  }
  return clamp(maxStrain/.055)*amp;
 }
-function createSeamLeak(group){
- const haloMat=new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
- const coreMat=new T.MeshBasicMaterial({color:0xe1ffad,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false,side:T.DoubleSide});
- const edges=[];
- const add=(length,width,axis,sign,material,layer)=>{
-  const mesh=new T.Mesh(new T.BoxGeometry(axis==="x"?length:width,axis==="y"?length:width,.004),material);
-  mesh.renderOrder=5;
-  group.add(mesh);
-  edges.push({mesh,axis,sign,layer});
- };
- // These are not face-surface accents: each slit sits just beyond the
- // machined perimeter, outside the panel footprint, and only emerges under strain.
- for(const sign of [-1,1]){
-  add(1.62,.038,"x",sign,haloMat,"halo");
-  add(1.62,.038,"y",sign,haloMat,"halo");
-  add(1.56,.008,"x",sign,coreMat,"core");
-  add(1.56,.008,"y",sign,coreMat,"core");
- }
- return {haloMat,coreMat,edges};
-}
-function updateSeamLeak(leak,strain,pulse){
- const opening=smooth((strain-.12)/.48);
- const spill=.012*opening;
- leak.edges.forEach(({mesh,axis,sign,layer})=>{
-  mesh.position.set(axis==="y"?sign*(.958+spill):0,axis==="x"?sign*(.958+spill):0,.105+spill*.55);
- });
- leak.haloMat.opacity=.16*opening*(.82+.18*pulse);
- leak.coreMat.opacity=.28*opening*(.78+.22*pulse);
-}
 function makeFace(normal,index,materials){
  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
  const pivot=new T.Group();root.add(pivot);
@@ -150,7 +121,7 @@ function makeFace(normal,index,materials){
  const offset=normal.clone().multiplyScalar(1.05).add(new T.Vector3((index%2?1:-1)*.34,(index%3?1:-1)*.22,(index%2?-.5:.5)*.24));
  const rot=new T.Quaternion().setFromEuler(new T.Euler((index%2?1:-1)*.34,(index%3?1:-1)*.28,(index%2?-.5:.5)*.3));
  addAnimated(pivot,pos,q,offset,rot,"face");
- const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);part.seamLeak=createSeamLeak(group);
+ const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);
 }
 function build(){
  scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);cameraHome=new T.Vector3(5.8,4.7,7.2);cameraIngressTarget=cameraHome.clone().normalize().multiplyScalar(.68);homeCameraPosition=new T.Vector3();camera.position.copy(cameraHome);camera.lookAt(0,0,0);
@@ -159,7 +130,7 @@ function build(){
  const key=new T.DirectionalLight(0xe5eee8,1.8);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
  const rim=new T.DirectionalLight(0x9aaca3,.72);rim.position.set(5,3,-5);scene.add(rim);
  const fill=new T.DirectionalLight(0x718a7a,.38);fill.position.set(-5,-2,-3);scene.add(fill);
- coreLight=new T.PointLight(0xc7ef76,2.2,6.5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
+ coreLight=new T.PointLight(0xc7ef76,8.5,5.5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
  root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
  const materials={graphite:mat(0x252d29,.16,.68),dark:mat(0x111714,.12,.78),satin:mat(0x303a35,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x26342e,metalness:.04,roughness:.38,transparent:true,opacity:.42,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x71894d,.28,.5)};
  // Six independent face assemblies; local +Z is rotated onto each cube normal.
@@ -198,7 +169,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   camera.position.copy(homeCameraPosition);
   camera.lookAt(0,0,0);
  }
- if(phase==="idle"){const idleLight=.5+.5*Math.sin(t*1.7);coreGlow.material.opacity=.085+.035*idleLight;coreLight.intensity=2.05+.35*idleLight;}
+ if(phase==="idle"){const idleLight=.5+.5*Math.sin(t*1.7);coreGlow.material.opacity=.085+.035*idleLight;coreLight.intensity=7.8+.7*idleLight;}
  if(["activating","opening","ingress","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
    // Only the six face assemblies move. They release in a short, deliberate stagger.
@@ -211,7 +182,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
    p.group.quaternion.copy(p.finalQuat).slerp(opened,eased);
   });
   const power=phase==="activating"?1.5+elapsed/220:phase==="opening"?2.15:phase==="ingress"?2.35:phase==="transitioning"?2.8:phase==="complete"?1.45:1;
-  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="opening"?.15:.1;coreLight.intensity=power*1.15;
+  coreMat.emissiveIntensity=power;coreGlow.material.opacity=phase==="activating"?.12:phase==="opening"?.15:.1;coreLight.intensity=power*4.0;
  }
  // Study 06 — assembled idle motion. The complete cube slowly yaws and
  // floats with a restrained pitch. On activation the idle offsets ease to
@@ -232,12 +203,8 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
   parts.forEach(p=>{
    p.group.quaternion.copy(p.finalQuat);
    p.group.position.copy(p.finalPos);
-   const strain=applyCornerTension(p.cornerMeshes,t,p.vibrationPhase,tensionFade);
-   const pulse=.5+.5*Math.sin(t*3.4+p.vibrationPhase);
-   if(p.seamLeak)updateSeamLeak(p.seamLeak,strain,pulse);
+   applyCornerTension(p.cornerMeshes,t,p.vibrationPhase,tensionFade);
   });
- }else if(reduced&&phase==="idle"){
-  parts.forEach(p=>{if(p.seamLeak){p.seamLeak.edges.forEach(({mesh,axis,sign})=>mesh.position.set(axis==="y"?sign*.958:0,axis==="x"?sign*.958:0,.105));p.seamLeak.haloMat.opacity=0;p.seamLeak.coreMat.opacity=0}});
  }
  // The nucleus is an active mechanism, not a static lamp: it winds up on
  // activation, drives a measured rotation during opening, then stabilizes.
