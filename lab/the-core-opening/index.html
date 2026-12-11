@@ -46,7 +46,7 @@
 <script type="module">
 const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let T,renderer,scene,camera,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,timers=[],lastFrame=0;
+let T,renderer,scene,camera,cameraHome,cameraIngressTarget,homeCameraPosition,root,parts=[],coreMat,coreGlow,coreLight,coreMesh,cageMesh,innerMesh,raf=0,phase="idle",phaseStart=0,ready=false,timers=[],lastFrame=0;
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3);
 const setPhase=p=>{phase=p;phaseStart=performance.now();panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",ingress:"CAMERA INGRESS",transitioning:"CORE CROSSING",complete:"HOMEPAGE"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"HANDOFF COMPLETE":p==="ingress"?"ENTERING THE CORE":"RELEASING STRUCTURE";};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
@@ -121,7 +121,7 @@ function makeFace(normal,index,materials){
  const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);
 }
 function build(){
- scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
+ scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);cameraHome=new T.Vector3(5.8,4.7,7.2);cameraIngressTarget=cameraHome.clone().normalize().multiplyScalar(.68);homeCameraPosition=new T.Vector3();camera.position.copy(cameraHome);camera.lookAt(0,0,0);
  renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  scene.add(new T.HemisphereLight(0xc9d8d0,0x101715,.92));
  const key=new T.DirectionalLight(0xe5eee8,1.8);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
@@ -153,20 +153,17 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  // The camera remains at its established viewing position through the
  // mechanical opening. Only after all six faces have released does it move
  // toward the nucleus. The cube itself is not translated or scaled.
- const home=new T.Vector3(5.8,4.7,7.2);
  const idleDrift=!reduced&&phase==="idle"?Math.sin(t*.32)*.035:0;
  const idleAngle=idleDrift;
- const homeCamera=new T.Vector3(home.x*Math.cos(idleAngle)-home.z*Math.sin(idleAngle),home.y,home.x*Math.sin(idleAngle)+home.z*Math.cos(idleAngle));
+ homeCameraPosition.set(cameraHome.x*Math.cos(idleAngle)-cameraHome.z*Math.sin(idleAngle),cameraHome.y,cameraHome.x*Math.sin(idleAngle)+cameraHome.z*Math.cos(idleAngle));
  let ingress=0;
  if(phase==="ingress")ingress=smooth(elapsed/1850);
  else if(phase==="transitioning"||phase==="complete")ingress=1;
  if(ingress>0){
-  const direction=home.clone().normalize();
-  const target=direction.multiplyScalar(.68);
-  camera.position.copy(home).lerp(target,out(ingress));
+  camera.position.copy(cameraHome).lerp(cameraIngressTarget,out(ingress));
   camera.lookAt(0,0,0);
  }else{
-  camera.position.copy(homeCamera);
+  camera.position.copy(homeCameraPosition);
   camera.lookAt(0,0,0);
  }
  if(phase==="idle"){coreGlow.material.opacity=.045+.025*(.5+.5*Math.sin(t*2));coreLight.intensity=1.05+.2*(.5+.5*Math.sin(t*2))}
