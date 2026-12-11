@@ -404,3 +404,17 @@ La prima prova di tensione meccanica non risultava percepibile durante la revisi
 - [ ] Verifica browser/runtime, console, mobile e prestazioni su iMac Intel.
 
 **Stato:** variante sperimentale in attesa di controllo visivo. Nessuna PR, merge, homepage, main o deploy.
+
+
+## 23. Animation Study 07 revision — Natural Hinge Response — 11 December 2026
+
+Following the user's confirmation that the face motion is now legible, the next isolated revision tunes its naturalness without changing geometry.
+
+- [x] Replace the metronomic two-wave pattern with three slower, phase-shifted components and a slight secondary phase offset.
+- [x] Preserve the maximum angular envelope (0.028 rad, approximately 1.60°); no further amplitude increase.
+- [x] Keep vertical compliance within the existing 0.004 scene-unit envelope and couple it to the hinge motion.
+- [x] Preserve all six pivots, face offsets, idle cube rotation, materials, lighting, activation fade, reduced-motion guard and opening choreography.
+- [ ] User visual review for naturalness from multiple angles and after reset.
+- [ ] Browser/runtime, console, mobile and Intel iMac performance validation.
+
+**Status:** isolated motion-only revision. No geometry changes, checkpoint, PR, merge, homepage integration, main-branch change or deployment has been made.
