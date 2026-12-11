@@ -1,7 +1,7 @@
 # THE CORE — Animation Study 06: Floating Idle
 
 **Date:** 11 December 2026  
-**Branch:** `feature/the-core-study-06-floating-idle`  
+**Branch:** `feature/the-core-study-06-rotation-speed`  
 **Baseline:** `checkpoint/the-core-opening-faces-only-approved-2026-12-11`  
 **Scope:** isolated motion study; no homepage or production integration.
 
@@ -11,7 +11,7 @@ Give the already assembled six-face cube a restrained sense of suspended presenc
 
 ## Implemented
 
-- Slow continuous rotation around the vertical axis (0.16 rad/s).
+- Slightly faster continuous rotation around the vertical axis (0.20 rad/s), increased by 25% from the visually approved Study 06 baseline (0.16 rad/s).
 - Very small vertical float (0.045 scene units, sinusoidal).
 - Minimal pitch and roll drift, deliberately lower in amplitude than the yaw.
 - Motion is deterministic and frame-time based; it does not depend on frame count.
@@ -31,7 +31,8 @@ Give the already assembled six-face cube a restrained sense of suspended presenc
 
 - [x] Change isolated on a branch based on the approved faces-only checkpoint.
 - [x] Source-level anchor and replacement checked.
-- [ ] Browser runtime and visual review by the user.
+- [x] User visual review of the 0.16 rad/s baseline: approved and saved as an immutable checkpoint.
+- [ ] Visual review of the faster 0.20 rad/s variant.
 - [ ] Performance check on the reference Intel iMac and a mobile device.
 
-This is a prototype for visual review, not a production-ready release. No PR, merge, main-branch change or deployment has been performed.
+This branch is a speed-only variation based on the approved Study 06 checkpoint. The approved 0.16 rad/s version remains preserved separately. This is a prototype for visual review, not a production-ready release. No PR, merge, main-branch change or deployment has been performed.
