@@ -144,7 +144,7 @@ function animate(now){raf=requestAnimationFrame(animate);const t=now*.001;
  root.position.y=reduced?0:.045*Math.sin(t*.62)*idleBlend;
  root.rotation.set(
    -.08+Math.sin(t*.34)*.022*idleBlend,
-   .12+t*.16*idleBlend,
+   .12+t*.20*idleBlend,
    .02+Math.sin(t*.27)*.012*idleBlend
  );
  // The nucleus is an active mechanism, not a static lamp: it winds up on
