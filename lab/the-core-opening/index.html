@@ -84,7 +84,7 @@ function applyCornerTension(meshes,t,phase,fade){
   }
   for(let i=0;i<base.length;i+=3){
    const x=position.x+base[i],y=position.y+base[i+1];
-   const u=clamp((x+.94)/1.88),v=clamp((y+.94)/1.88);
+   const u=clamp((x+1)/2),v=clamp((y+1)/2);
    const w=[(1-u)*(1-v),u*(1-v),(1-u)*v,u*v];
    let dx=0,dy=0,dz=0;
    for(let j=0;j<4;j++){dx+=w[j]*item["d"+j][0];dy+=w[j]*item["d"+j][1];dz+=w[j]*item["d"+j][2]}
@@ -110,11 +110,13 @@ function makeFace(normal,index,materials){
  // The narrow internal channel admits core light without opening the cube silhouette.
  box(group,1.58,1.58,.095,materials.dark,0,0,0,.035);
  box(group,1.40,1.40,.026,materials.glass,0,0,.061,0);
- const rail=.105,depth=.15,edge=0.80;
- box(group,1.68,rail,depth,materials.graphite,0,edge,0,.025);
- box(group,1.68,rail,depth,materials.graphite,0,-edge,0,.025);
- box(group,rail,1.52,depth,materials.graphite,edge,0,0,.025);
- box(group,rail,1.52,depth,materials.graphite,-edge,0,0,.025);
+ const rail=.105,depth=.15,edge=.9475;
+ // Perimeter rails reach the cube's 2.0-unit outer boundary. Adjacent faces
+ // now meet with only a narrow 0.02-unit optical seam instead of a broad gap.
+ box(group,2.0,rail,depth,materials.graphite,0,edge,0,.025);
+ box(group,2.0,rail,depth,materials.graphite,0,-edge,0,.025);
+ box(group,rail,2.0,depth,materials.graphite,edge,0,0,.025);
+ box(group,rail,2.0,depth,materials.graphite,-edge,0,0,.025);
  // Machined inset rails and corner sockets make the mating edges legible.
  const accent=materials.satin;
  for(const x of [-.66,.66])for(const y of [-.66,.66]){
