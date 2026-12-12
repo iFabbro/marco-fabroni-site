@@ -61,9 +61,12 @@
   #the-core-landing-frame {
     position: fixed; inset: 0; z-index: 99999; width: 100%; height: 100%;
     border: 0; display: block; background: #0d120e; opacity: 1;
-    transition: opacity .65s ease;
+    transform: translateY(0);
+    transition: transform 900ms ease;
+    will-change: transform;
   }
-  #the-core-landing-frame.is-dismissed { opacity: 0; pointer-events: none; }
+  #the-core-landing-frame.is-exiting { transform: translateY(-100%); }
+  #the-core-landing-frame.is-dismissed { display: none; }
   #the-core-replay {
     position: fixed; right: 18px; bottom: 18px; z-index: 100000;
     display: none; width: 42px; height: 42px; padding: 0;
@@ -86,25 +89,62 @@
 (() => {
   const frame = document.getElementById("the-core-landing-frame");
   const replay = document.getElementById("the-core-replay");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let completed = false;
+  let exitTimer = 0;
   document.documentElement.classList.add("the-core-lock");
-  function finishIntro() {
-    if (completed) return;
-    completed = true;
+
+  function revealHomepage() {
+    frame.classList.remove("is-exiting");
     frame.classList.add("is-dismissed");
     document.documentElement.classList.remove("the-core-lock");
     replay.classList.add("is-visible");
     window.scrollTo({ top: 0, behavior: "auto" });
   }
+
+  function finishIntro(reason) {
+    if (completed) return;
+    completed = true;
+
+    // Skip and reduced-motion preferences retain the immediate handoff.
+    if (reason === "skip" || reducedMotion.matches) {
+      revealHomepage();
+      return;
+    }
+
+    const finishExit = event => {
+      if (event && (event.target !== frame || event.propertyName !== "transform")) return;
+      frame.removeEventListener("transitionend", finishExit);
+      window.clearTimeout(exitTimer);
+      revealHomepage();
+    };
+
+    frame.addEventListener("transitionend", finishExit);
+    frame.classList.add("is-exiting");
+    // Fallback for browsers that do not dispatch transitionend.
+    exitTimer = window.setTimeout(() => finishExit(), 1050);
+  }
+
   window.addEventListener("message", event => {
     if (event.source !== frame.contentWindow) return;
-    if (event.data?.type === "the-core-v44:complete") finishIntro();
+    if (event.data?.type === "the-core-v44:complete") {
+      finishIntro(event.data.reason);
+    }
   });
+
   replay.addEventListener("click", () => {
     completed = false;
     replay.classList.remove("is-visible");
     document.documentElement.classList.add("the-core-lock");
-    frame.classList.remove("is-dismissed");
+
+    // Reset the outgoing transform before reloading the intro.
+    window.clearTimeout(exitTimer);
+    frame.style.transition = "none";
+    frame.style.transform = "translateY(0)";
+    frame.classList.remove("is-exiting", "is-dismissed");
+    void frame.offsetHeight;
+    frame.style.transition = "";
+    frame.style.transform = "";
     frame.src = frame.src;
   });
 })();
