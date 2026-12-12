@@ -66,18 +66,22 @@
   #the-core-landing-frame.is-dismissed { opacity: 0; pointer-events: none; }
   #the-core-replay {
     position: fixed; right: 18px; bottom: 18px; z-index: 100000;
-    display: none; border: 1px solid #ffffff35; background: #101416;
-    color: #c7ef76; padding: 10px 14px; font: 10px ui-monospace, monospace;
-    letter-spacing: .12em; cursor: pointer;
+    display: none; width: 42px; height: 42px; padding: 0;
+    align-items: center; justify-content: center;
+    border: 1px solid #c7ef7655; border-radius: 50%;
+    background: #101416cc; color: #c7ef76;
+    font: 24px/1 ui-monospace, monospace; cursor: pointer;
+    opacity: .8; transition: opacity .25s ease, transform .25s ease;
   }
-  #the-core-replay.is-visible { display: block; }
+  #the-core-replay:hover { opacity: 1; transform: rotate(-35deg); }
+  #the-core-replay.is-visible { display: flex; }
   @media (prefers-reduced-motion: reduce) {
     #the-core-landing-frame { transition: none; }
   }
 </style>
 <iframe id="the-core-landing-frame" src="/lab/the-core-landing-intro/index.html"
   title="THE CORE — introduzione interattiva" loading="eager"></iframe>
-<button id="the-core-replay" type="button">RIVEDI INTRO</button>
+<button id="the-core-replay" type="button" aria-label="Rivedi intro" title="Rivedi intro">↻</button>
 <script>
 (() => {
   const frame = document.getElementById("the-core-landing-frame");
@@ -92,20 +96,9 @@
     replay.classList.add("is-visible");
     window.scrollTo({ top: 0, behavior: "auto" });
   }
-  frame.addEventListener("load", () => {
-    try {
-      const doc = frame.contentDocument;
-      const hint = doc.getElementById("scroll-hint");
-      frame.contentWindow.addEventListener("scroll", () => {
-        if (frame.contentWindow.scrollY > 20 && hint?.classList.contains("show")) finishIntro();
-      }, { passive: true });
-      new MutationObserver(() => {
-        const intro = doc.getElementById("intro");
-        if (intro && getComputedStyle(intro).display === "none") finishIntro();
-      }).observe(doc.getElementById("intro"), { attributes: true, attributeFilter: ["style"] });
-    } catch (error) {
-      console.error("THE CORE parent bridge unavailable", error);
-    }
+  window.addEventListener("message", event => {
+    if (event.source !== frame.contentWindow) return;
+    if (event.data?.type === "the-core-v44:complete") finishIntro();
   });
   replay.addEventListener("click", () => {
     completed = false;
@@ -114,11 +107,8 @@
     frame.classList.remove("is-dismissed");
     frame.src = frame.src;
   });
-  window.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !completed) finishIntro();
-  });
 })();
-</script>
+</script>>
   <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
