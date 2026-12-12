@@ -465,7 +465,6 @@ function finishClose(){
   }
 }
 function skipToHomepage(){
-  if(closed&&autoScrollTimer===null&&autoAdvanceCancelled)return;
   cancelAutoAdvance();
   cancelAnimationFrame(raf);raf=0;
   window.parent.postMessage({type:"the-core-v44:complete",reason:"skip"},"*");
