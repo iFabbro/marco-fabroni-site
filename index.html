@@ -94,9 +94,15 @@
   }
   frame.addEventListener("load", () => {
     try {
+      const doc = frame.contentDocument;
+      const hint = doc.getElementById("scroll-hint");
       frame.contentWindow.addEventListener("scroll", () => {
-        if (frame.contentWindow.scrollY > 20) finishIntro();
+        if (frame.contentWindow.scrollY > 20 && hint?.classList.contains("show")) finishIntro();
       }, { passive: true });
+      new MutationObserver(() => {
+        const intro = doc.getElementById("intro");
+        if (intro && getComputedStyle(intro).display === "none") finishIntro();
+      }).observe(doc.getElementById("intro"), { attributes: true, attributeFilter: ["style"] });
     } catch (error) {
       console.error("THE CORE parent bridge unavailable", error);
     }
