@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#222A26">
+<title>THE CORE — Demo: apri e chiudi v41, sciame elastico, MF visibile piu a lungo</title>
+<style>
+:root{color-scheme:dark;--bg:#222A26;--text:#eef1eb;--muted:#a9b5ad;--line:#ffffff20;--lime:#c7ef76;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:"Avenir Next",Avenir,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 48%,#46584a55,transparent 48%),#222A26}
+.shell{width:min(1500px,100%);margin:auto;padding:22px clamp(16px,4vw,56px) 32px}.top{height:42px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.15em;color:var(--muted)}.top strong{color:var(--text);font-family:inherit}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:26px 0 18px}.intro h1{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.065em;line-height:.95;margin:0}.intro h1 span{color:var(--lime)}.intro p{max-width:390px;margin:0;color:#aab4ad;font-size:13px;line-height:1.6}
+.scene-panel{height:min(68vh,720px);min-height:520px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 49%,#46584a40,transparent 52%),linear-gradient(145deg,#1e2622,#1a201d)}
+.scene-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070a08aa,transparent 26%,transparent 74%,#070a08aa),linear-gradient(180deg,#070a0866,transparent 18%,transparent 82%,#070a08aa)}
+.scene-panel:before{content:"";position:absolute;left:0;right:0;top:-18%;height:16%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(199,239,118,.05),transparent);animation:scan 7s linear infinite}
+@keyframes scan{0%{top:-18%}100%{top:104%}}
+@media (prefers-reduced-motion:reduce){.scene-panel:before{animation:none;display:none}}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene-meta{position:absolute;z-index:3;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.14em;color:#9eaaa2;pointer-events:none}
+.core-hit{position:absolute;z-index:5;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.core-hit:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.instruction{position:absolute;z-index:5;left:50%;top:calc(50% + 68px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.16em;color:var(--lime);white-space:nowrap;pointer-events:none}
+.status{position:absolute;z-index:3;left:20px;bottom:16px;font:9px var(--mono);letter-spacing:.13em;color:#9aa69e}.status strong{color:var(--lime);font-weight:500}
+.transition{position:absolute;z-index:7;inset:0;pointer-events:none;opacity:0;background:#222A26}
+[data-state=transitioning] .transition{animation:handoff-fade .40s ease-in forwards}@keyframes handoff-fade{0%{opacity:0}100%{opacity:1}}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px}.micro{font:9px var(--mono);letter-spacing:.12em;color:var(--muted)}.reset{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 14px;font:9px var(--mono);letter-spacing:.1em;cursor:pointer}.reset:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;color:#aab4ad;font:9px var(--mono);letter-spacing:.1em}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--lime);box-shadow:0 0 10px #c7ef7660}.legend span:nth-child(2) i{background:#84938b;box-shadow:none}.legend span:nth-child(3) i{background:#53635b;box-shadow:none}
+.fallback{display:none;position:absolute;inset:0;z-index:2;place-items:center}.fallback-cube{width:180px;height:180px;border:2px solid #84958b;transform:rotateX(-25deg) rotateY(35deg);box-shadow:inset 0 0 35px #c7ef7620,0 0 30px #c7ef7620;position:relative}.fallback-cube:before,.fallback-cube:after{content:"";position:absolute;inset:18px;border:1px solid #c7ef7680;transform:translate(24px,-24px)}.fallback-cube:after{inset:0;border-color:#53635b;transform:translate(48px,-48px)}
+@media(max-width:700px){.shell{padding:16px 12px 24px}.intro{display:block;padding:24px 0 16px}.intro p{margin-top:12px}.scene-panel{height:61vh;min-height:460px}.scene-meta{left:12px;right:12px;top:13px;font-size:8px}.status{left:12px;bottom:12px}.core-hit{width:136px;height:136px}.instruction{top:calc(50% + 76px)}.legend{gap:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---- DEMO: gradazione morbida dal centro ---- */
+/* niente velo scuro durante il tuffo: le lettere restano visibili fino alla gradazione */
+#intro .transition{display:none!important}
+#intro{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#0d120e}
+html{scroll-behavior:smooth}
+#scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;color:#c7ef76;font:600 11px/1 "Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:.28em;opacity:0;pointer-events:none;transition:opacity .8s ease}
+#scroll-hint.show{opacity:1}
+#scroll-hint i{width:14px;height:14px;border-right:2px solid #c7ef76;border-bottom:2px solid #c7ef76;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+#scene{opacity:0;transition:opacity .8s ease}
+#intro .scene-panel{position:absolute;inset:0;height:100%;height:100dvh;min-height:0;border:0;background:radial-gradient(ellipse 62% 52% at 50% 48%,rgba(199,239,118,.10),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23c7ef76' stroke-opacity='0.10' stroke-width='1.5'%3E%3Cpath d='M30 50 H120 V100 H190'/%3E%3Cpath d='M230 40 V130 H150 V200'/%3E%3Cpath d='M40 235 H110 V185 H180'/%3E%3Cpath d='M215 235 V205 H245'/%3E%3C/g%3E%3Cg fill='%23c7ef76' fill-opacity='0.16'%3E%3Ccircle cx='30' cy='50' r='3'/%3E%3Ccircle cx='190' cy='100' r='3'/%3E%3Ccircle cx='230' cy='40' r='3'/%3E%3Ccircle cx='150' cy='200' r='3'/%3E%3Ccircle cx='40' cy='235' r='3'/%3E%3Ccircle cx='180' cy='185' r='3'/%3E%3Ccircle cx='215' cy='235' r='3'/%3E%3Ccircle cx='245' cy='205' r='3'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(199,239,118,.05) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(199,239,118,.05) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(199,239,118,.022) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(199,239,118,.022) 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 49%,#1c2820,#10160f 78%);background-size:auto,260px 260px,auto,auto,auto,auto,auto}
+#state,#instruction,#renderer-status{display:none}
+#homepage{min-height:100vh;min-height:100dvh;background:#141a16;color:#eef1eb;font-family:"Avenir Next",Avenir,system-ui,sans-serif;display:flex;flex-direction:column;padding:0 clamp(20px,6vw,80px) 24px}
+#homepage header{display:flex;justify-content:flex-start;padding:22px 0 0}
+#homepage .logo{font:600 26px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#c7ef76;opacity:0;transition:opacity .6s ease .4s}
+#homepage.arriving .logo{opacity:1}
+#homepage .hero{flex:1;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .9s ease .15s}
+#homepage.arriving .hero{opacity:1}
+#homepage .tag{font:10px ui-monospace,Consolas,monospace;letter-spacing:.18em;color:#c7ef76}
+#homepage h1{font-size:clamp(40px,7vw,84px);font-weight:500;letter-spacing:-.04em;line-height:.95;margin:18px 0}
+#homepage h1 span{color:#c7ef76}
+#homepage p{max-width:560px;color:#a9b5ad;font-size:15px;line-height:1.65;margin:0 0 26px}
+#homepage nav{display:flex;gap:26px;flex-wrap:wrap;font-size:13px}
+#homepage nav a{color:#eef1eb;text-decoration:none;border-bottom:1px solid #ffffff30;padding-bottom:3px}
+#replay{position:fixed;right:16px;bottom:16px;z-index:10;background:transparent;border:1px solid #ffffff30;color:#a9b5ad;padding:9px 13px;font:10px ui-monospace,Consolas,monospace;letter-spacing:.1em;cursor:pointer}
+</style>
+</head>
+<body>
+<!-- INTRO: il prototipo V3 con il tuffo intatto, a tutto schermo -->
+<div id="intro">
+<section class="scene-panel" id="panel" data-state="idle" aria-label="THE CORE">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="fallback" id="fallback" aria-hidden="true"><div class="fallback-cube"></div></div>
+<button class="core-hit" id="activate" type="button" aria-label="Attiva il nucleo e apri il cubo"></button>
+<div class="instruction" id="instruction">ATTIVA IL NUCLEO</div>
+<div class="status" id="renderer-status">INITIALIZING THREE.JS&hellip; <strong id="state">ASSEMBLED</strong></div>
+<div class="transition" aria-hidden="true"></div>
+</section>
+<div id="scroll-hint"><span>SCROLL DOWN</span><i></i></div>
+</div>
+
+<!-- HOMEPAGE DI ESEMPIO (segnaposto, sotto l'intro) -->
+<div id="homepage">
+  <header><div class="logo">MF</div></header>
+  <div class="hero">
+    <div class="tag">HOMEPAGE DI ESEMPIO &middot; SEGNAPOSTO PER LA DEMO</div>
+    <h1>Marco Fabroni<br><span>Applied AI, Software<br>&amp; Automation.</span></h1>
+    <p>La camera &egrave; arrivata dentro le lettere MF, poi una gradazione morbida dal centro ha dissolto il cubo e fatto apparire la homepage.</p>
+    <nav><a href="#">Progetti</a><a href="#">Case study</a><a href="#">Chi sono</a><a href="#">Contatti</a></nav>
+  </div>
+</div>
+<button id="replay" type="button">RIVEDI INTRO &middot; SOLO DEMO</button>
+
+<script type="module">
+const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let T,renderer,scene,camera,root,parts=[],coreMat,coreLight,coreMesh,innerMesh,coreFaceQuat,coreRestQuat,coreTmpQ,coreTmpQ2,coreYAxis,mLetterMesh,fLetterMesh,fMat,welcomeMats,welcomeLetters,pixelMesh,trailMesh1,trailMesh2,auraMesh,pixelMat,pixelData,pixelColTmp,pixelDummy,pixelEndScale=1,haloSprite,closeStart=0,raf=0,phase="idle",phaseStart=0,ready=false,fallbackMode=false,timers=[],lastFrame=0,assembly=0,handoffStart=null,handoffDirection=null,handoffEnd=null,handoffStartTime=0,handoffFov=36,idleStartT=0,idleBlendAmt=0,yawAngle=0,coreScale=1;
+const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3),easeInOut=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},easeOutBack=v=>{v=clamp(v);const c=1.70158;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)};
+const setPhase=p=>{phase=p;phaseStart=performance.now();if(p==="idle")idleStartT=performance.now()*.001;if(p==="opening"&&camera&&!reduced){handoffStart=camera.position.clone();handoffDirection=handoffStart.clone().negate().normalize();handoffEnd=handoffDirection.clone().multiplyScalar(0.8);handoffStartTime=phaseStart;handoffFov=camera.fov;}panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"ENTERING CORE",complete:"HOME"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"ENTERING HOMEPAGE":"RELEASING STRUCTURE";};
+const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
+function activateCore(){if(fallbackMode){setPhase("activating");later(180,()=>setPhase("transitioning"));later(2100,()=>skipToHomepage());return}if(!ready||phase!=="idle")return;closed=false;closing=false;clearTimeout(autoScrollTimer);autoScrollTimer=null;document.querySelector("#scroll-hint").classList.remove("show");document.body.style.overflow="hidden";window.scrollTo(0,0);setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(520,()=>skipToHomepage());return}later(520,()=>setPhase("opening"));later(3600,()=>startClose())}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;handoffStart=null;handoffDirection=null;handoffEnd=null;handoffStartTime=0;if(camera){camera.fov=36;camera.updateProjectionMatrix()}parts.forEach(p=>{p.progress=0;p.openedAt=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;yawAngle=0;coreScale=1;if(coreMat){coreMat.emissiveIntensity=.5;coreLight.intensity=1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0);if(mLetterMesh){mLetterMesh.position.set(-.200,0,-.01);mLetterMesh.rotation.set(0,0,0);mLetterMesh.scale.setScalar(1);mLetterMesh.visible=false;fLetterMesh.position.set(.267,0,.01);fLetterMesh.rotation.set(0,0,0);fLetterMesh.scale.setScalar(1);fLetterMesh.visible=false;coreMat.opacity=1;if(fMat)fMat.opacity=1;if(welcomeLetters)welcomeLetters.forEach(mesh=>{mesh.scale.setScalar(.001);mesh.rotation.y=0;mesh.position.set(mesh.userData.slotX,0,0);});setPixelFormation();}}}
+activate.addEventListener("click",activateCore);function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
+function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?1.6:kind==="edge"?.7:.85;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
+function prepareCornerTension(group){
+ const meshes=[];
+ group.traverse(o=>{
+  if(o.userData.noTension)return;
+  if(!o.isMesh||!o.geometry?.attributes?.position)return;
+  o.geometry=o.geometry.clone();
+  const attr=o.geometry.attributes.position;
+  meshes.push({mesh:o,base:attr.array.slice(),position:o.position.clone(),attribute:attr});
+ });
+ return meshes;
+}
+function applyCornerTension(meshes,t,phase,fade){
+ const amp=fade;
+ for(const item of meshes){
+  const {mesh,base,attribute,position}=item;
+  const arr=attribute.array;
+  for(let j=0;j<4;j++){
+   const speed=11.8+j*1.35;
+   const p=t*speed+phase+j*1.71;
+   item["d"+j]=[
+    Math.sin(p)*.030+Math.sin(p*1.73+.4)*.009,
+    Math.cos(p*1.19+j)*.026,
+    Math.sin(p*1.41-.7)*.036
+   ];
+  }
+  for(let i=0;i<base.length;i+=3){
+   const x=position.x+base[i],y=position.y+base[i+1];
+   const u=clamp((x+.94)/1.88),v=clamp((y+.94)/1.88);
+   const w=[(1-u)*(1-v),u*(1-v),(1-u)*v,u*v];
+   let dx=0,dy=0,dz=0;
+   for(let j=0;j<4;j++){dx+=w[j]*item["d"+j][0];dy+=w[j]*item["d"+j][1];dz+=w[j]*item["d"+j][2]}
+   arr[i]=base[i]+dx*amp;arr[i+1]=base[i+1]+dy*amp;arr[i+2]=base[i+2]+dz*amp;
+  }
+  attribute.needsUpdate=true;
+ }
+}
+function makeFace(normal,index,materials){
+ const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
+ const pivot=new T.Group();root.add(pivot);
+ const group=new T.Group();pivot.add(group);
+ // The face is carried by a vertical edge hinge. Offset the visual assembly
+ // so its world-space closed pose remains identical to the previous study.
+ const hingeX=index%2===0?.91:-.91;
+ group.position.x=-hingeX;
+ // A recessed glass plate sits inside a substantial machined perimeter frame.
+ box(group,1.82,1.82,.095,materials.dark,0,0,0,.035);
+ box(group,1.55,1.55,.026,materials.glass,0,0,.061,0);
+ const rail=.105,depth=.15,edge=0.91;
+ box(group,1.88,rail,depth,materials.graphite,0,edge,0,.025);
+ box(group,1.88,rail,depth,materials.graphite,0,-edge,0,.025);
+ box(group,rail,1.72,depth,materials.graphite,edge,0,0,.025);
+ box(group,rail,1.72,depth,materials.graphite,-edge,0,0,.025);
+ // Machined inset rails and corner sockets make the mating edges legible.
+ const accent=materials.satin;
+ for(const x of [-.77,.77])for(const y of [-.77,.77]){
+  box(group,.16,.16,.19,accent,x,y,.025,.018);
+  const pin=new T.Mesh(new T.CylinderGeometry(.026,.026,.018,12),materials.limeMetal);pin.rotation.z=Math.PI/2;pin.position.set(x,y,.13);pin.userData.noTension=true;group.add(pin)
+ }
+ const hingeOffset=new T.Vector3(hingeX,0,0).applyQuaternion(q);
+ const pos=normal.clone().multiplyScalar(1.02).add(hingeOffset);
+ const offset=normal.clone().multiplyScalar(1.05).add(new T.Vector3((index%2?1:-1)*.34,(index%3?1:-1)*.22,(index%2?-.5:.5)*.24));
+ const rot=new T.Quaternion().setFromEuler(new T.Euler((index%2?1:-1)*.34,(index%3?1:-1)*.28,(index%2?-.5:.5)*.3));
+ addAnimated(pivot,pos,q,offset,rot,"face");
+ const part=parts[parts.length-1];part.vibrationPhase=index*1.137;part.cornerMeshes=prepareCornerTension(group);
+}
+function build(){
+ scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
+ renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ scene.add(new T.HemisphereLight(0xc9d8d0,0x1e2622,.72));
+ const key=new T.DirectionalLight(0xe5eee8,1.45);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
+ const rim=new T.DirectionalLight(0x9aaca3,.42);rim.position.set(5,3,-5);scene.add(rim);
+ const fill=new T.DirectionalLight(0x718a7a,.22);fill.position.set(-5,-2,-3);scene.add(fill);
+ coreLight=new T.PointLight(0xc7ef76,.8,5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
+ root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
+ const materials={graphite:mat(0x313b35,.16,.68),dark:mat(0x161c19,.12,.78),satin:mat(0x3a453e,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x33413a,metalness:.04,roughness:.38,transparent:true,opacity:.38,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x7e9a55,.28,.5)};
+ // Six independent face assemblies; local +Z is rotated onto each cube normal.
+ const normals=[new T.Vector3(1,0,0),new T.Vector3(-1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,-1,0),new T.Vector3(0,0,1),new T.Vector3(0,0,-1)];
+ normals.forEach((n,i)=>makeFace(n,i,materials));
+ // The face assemblies retain their own complete perimeter frames.
+ // No independent rods or rails bridge the twelve cube edges.
+ const corners=[];for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])corners.push(new T.Vector3(x*.99,y*.99,z*.99));
+ // The cube is composed only of six independent face assemblies. Corner connectors are intentionally absent.
+ // Suspended nucleus: a single interlocked MF monogram, without an outer cage.
+ coreMat=new T.MeshStandardMaterial({color:0xe2ffa0,metalness:.25,roughness:.2,emissive:0x86b832,emissiveIntensity:.5,transparent:true});
+ coreMesh=new T.Group();
+ // Un unico font geometrico per MF e WELCOME: stessa altezza, stesso tratto,
+ // stesso smusso e stessa profondita proporzionali.
+ const FONT={
+  W:{w:.92,pts:[[0,1],[.22,0],[.42,0],[.46,.50],[.50,0],[.70,0],[.92,1],[.66,1],[.58,.28],[.46,.78],[.34,.28],[.26,1]]},
+  E:{w:.62,pts:[[0,0],[.62,0],[.62,.30],[.30,.30],[.30,.35],[.52,.35],[.52,.65],[.30,.65],[.30,.70],[.62,.70],[.62,1],[0,1]]},
+  L:{w:.58,pts:[[0,0],[.58,0],[.58,.30],[.30,.30],[.30,1],[0,1]]},
+  C:{w:.68,arc:"C"},
+  O:{w:.72,arc:"O"},
+  M:{w:.85,pts:[[0,0],[0,1],[.30,1],[.425,.40],[.55,1],[.85,1],[.85,0],[.55,0],[.55,.50],[.425,.16],[.30,.50],[.30,0]]},
+  F:{w:.62,pts:[[0,0],[0,1],[.62,1],[.62,.70],[.30,.70],[.30,.65],[.52,.65],[.52,.35],[.30,.35],[.30,0]]}
+ };
+ const letterGeometry=def=>{
+  const shape=new T.Shape();
+  if(def.arc){
+   const cx=def.w/2,cy=.5,rx=def.w/2,ry=.5,irx=rx-.30,iry=.20;
+   if(def.arc==="O"){
+    for(let i=0;i<=20;i++){const a=i/20*Math.PI*2,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;i?shape.lineTo(x,y):shape.moveTo(x,y);}
+    const hole=new T.Path();
+    for(let i=0;i<=20;i++){const a=-i/20*Math.PI*2,x=cx+Math.cos(a)*irx,y=cy+Math.sin(a)*iry;i?hole.lineTo(x,y):hole.moveTo(x,y);}
+    shape.holes.push(hole);
+   }else{
+    const a0=Math.PI*.3,a1=Math.PI*1.7;
+    for(let i=0;i<=18;i++){const a=a0+(a1-a0)*i/18,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;i?shape.lineTo(x,y):shape.moveTo(x,y);}
+    for(let i=18;i>=0;i--){const a=a0+(a1-a0)*i/18;shape.lineTo(cx+Math.cos(a)*irx,cy+Math.sin(a)*iry);}
+    shape.closePath();
+   }
+  }else{
+   def.pts.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));
+   shape.closePath();
+  }
+  const geo=new T.ExtrudeGeometry(shape,{depth:.26,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.045,bevelThickness:.045,curveSegments:2});
+  geo.translate(-def.w/2,-.5,-.13);
+  return geo;
+ };
+ const mGeo=letterGeometry(FONT.M);mGeo.scale(.58,.58,.58);
+ const mLetter=new T.Mesh(mGeo,coreMat);
+ mLetter.position.set(-.200,0,-.01);
+ const fGeo=letterGeometry(FONT.F);fGeo.scale(.58,.58,.58);
+ const fLetter=new T.Mesh(fGeo,coreMat);
+ fLetter.position.set(.267,0,.01);
+ mLetter.castShadow=fLetter.castShadow=true;
+ coreMesh.add(mLetter,fLetter);mLetterMesh=mLetter;fLetterMesh=fLetter;fMat=coreMat.clone();fLetter.material=fMat;
+ const auraMat=new T.MeshBasicMaterial({color:0xc7ef76,transparent:true,opacity:.17,blending:T.AdditiveBlending,depthWrite:false,side:T.BackSide});
+ const addAura=mesh=>{const shell=new T.Mesh(mesh.geometry,auraMat);shell.scale.setScalar(1.09);mesh.add(shell);};
+ addAura(mLetter);addAura(fLetter);mLetter.visible=fLetter.visible=false;
+ const haloCanvas=document.createElement("canvas");haloCanvas.width=haloCanvas.height=256;
+ const haloCtx=haloCanvas.getContext("2d");
+ const haloGrad=haloCtx.createRadialGradient(128,128,0,128,128,128);
+ haloGrad.addColorStop(0,"rgba(255,255,255,.85)");haloGrad.addColorStop(.4,"rgba(255,255,255,.35)");haloGrad.addColorStop(1,"rgba(255,255,255,0)");
+ haloCtx.fillStyle=haloGrad;haloCtx.fillRect(0,0,256,256);
+ haloSprite=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(haloCanvas),color:0xa8e063,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false}));
+ haloSprite.position.set(0,0,-.25);haloSprite.scale.set(1.7,1.15,1);
+ coreMesh.rotation.set(-.04,0,0);
+ // Face the monogram toward the approach side of the camera.
+ coreMesh.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(5.8,4.7,7.2).normalize());
+ coreFaceQuat=coreMesh.quaternion.clone();coreRestQuat=new T.Quaternion();coreTmpQ=new T.Quaternion();coreTmpQ2=new T.Quaternion();coreYAxis=new T.Vector3(0,1,0);
+ root.add(coreMesh);
+ innerMesh=new T.Group();root.add(innerMesh);
+ // WELCOME: lettere geometriche dentro il cubo, stesso bagliore delle MF.
+ welcomeMats=[];
+ const letterDefs=[FONT.W,FONT.E,FONT.L,FONT.C,FONT.O,FONT.M,FONT.E];
+ const LS=.354,LGAP=.03,totalW=letterDefs.reduce((a,d)=>a+d.w,0)+LGAP*6;
+ let cursorX=-totalW*LS/2;welcomeLetters=[];
+ for(const def of letterDefs){
+  const geo=letterGeometry(def);geo.scale(LS,LS,LS);
+  const lm=coreMat.clone();lm.transparent=false;lm.opacity=1;welcomeMats.push(lm);const mesh=new T.Mesh(geo,lm);
+  mesh.position.set(cursorX+def.w*LS/2,0,0);mesh.userData.slotX=mesh.position.x;
+  mesh.scale.setScalar(.001);mesh.castShadow=true;mesh.visible=false;
+  addAura(mesh);coreMesh.add(mesh);welcomeLetters.push(mesh);
+  cursorX+=(def.w+LGAP)*LS;
+ }
+ // Pezzi Lego: le MF si smontano in mattoncini e si ricompongono in WELCOME.
+ const mfPolys=[
+  FONT.M.pts.map(([x,y])=>[-.200+(x-.425)*.58,(y-.5)*.58]),
+  FONT.F.pts.map(([x,y])=>[.267+(x-.31)*.58,(y-.5)*.58])
+ ];
+ const inPoly=(x,y,poly)=>{let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;}return inside;};
+ const BITMAP={
+  M:["XX....XX","XXX..XXX","XXX..XXX","XX.XX.XX","XX.XX.XX","XX....XX","XX....XX","XX....XX","XX....XX","XX....XX"],
+  F:["XXXXXX","XXXXXX","XX....","XX....","XXXXX.","XXXXX.","XX....","XX....","XX....","XX...."],
+  W:["XX....XX","XX....XX","XX....XX","XX....XX","XX....XX","XX.XX.XX","XX.XX.XX","XXX..XXX","XXX..XXX",".XX..XX."],
+  E:["XXXXXX","XXXXXX","XX....","XX....","XXXXX.","XXXXX.","XX....","XX....","XXXXXX","XXXXXX"],
+  L:["XX....","XX....","XX....","XX....","XX....","XX....","XX....","XX....","XXXXXX","XXXXXX"],
+  C:[".XXXXX","XXXXXX","XX....","XX....","XX....","XX....","XX....","XX....","XXXXXX",".XXXXX"],
+  O:[".XXXX.","XXXXXX","XX..XX","XX..XX","XX..XX","XX..XX","XX..XX","XX..XX","XXXXXX",".XXXX."]
+ };
+ function bitmapPoints(letters,cell,sub){
+   const pts=[];const totalCells=letters.reduce((a,b)=>a+b[0].length,0)+(letters.length-1);
+   let cx=-totalCells*cell/2;
+   for(const bmp of letters){const w=bmp[0].length;
+     for(let r=0;r<bmp.length;r++)for(let c=0;c<w;c++){if(bmp[r][c]!=="X")continue;
+       const cellX=cx+c*cell,cellY=(bmp.length/2-1-r)*cell;
+       for(let i=0;i<sub;i++)for(let j=0;j<sub;j++)
+         pts.push([cellX+(i+.5)*cell/sub,cellY+(j+.5)*cell/sub]);}
+     cx+=(w+1)*cell;}
+   return pts;}
+ 
+ const sample=(step,x0,x1,y0,y1,test)=>{const pts=[];for(let x=x0+step/2;x<x1;x+=step)for(let y=y0+step/2;y<y1;y+=step)if(test(x,y))pts.push([x,y]);return pts;};
+ const mfFlat=bitmapPoints([BITMAP.M,BITMAP.F],.066,2);
+ const welFlat=bitmapPoints([BITMAP.W,BITMAP.E,BITMAP.L,BITMAP.C,BITMAP.O,BITMAP.M,BITMAP.E],1.83/52,1);
+ const mfPixels=[];mfFlat.forEach(p=>{for(let l=0;l<7;l++)mfPixels.push([p[0],p[1],(l-3)*.033]);});
+ const welcomePixels=[];welFlat.forEach(p=>{for(let l=0;l<8;l++)welcomePixels.push([p[0],p[1],(l-3.5)*(1.83/52)]);});
+ pixelEndScale=1.06;
+ const byXY=(a,b)=>a[0]-b[0]||a[1]-b[1];
+ mfPixels.sort(byXY);welcomePixels.sort(byXY);
+ const totalPixels=Math.max(mfPixels.length,welcomePixels.length);
+ pixelData=[];
+ for(let i=0;i<totalPixels;i++){
+   const s=mfPixels[Math.min(i,mfPixels.length-1)],e=welcomePixels[Math.min(i,welcomePixels.length-1)];
+   const grow=i>=mfPixels.length;
+   const sx=grow?e[0]:s[0],sy=grow?e[1]:s[1],sz=grow?e[2]:s[2];
+   const r1=Math.abs(Math.sin(i*12.9898)*43758.5453)%1;
+   const r2=Math.abs(Math.sin(i*78.233)*12543.123)%1;
+   const r3=Math.abs(Math.sin(i*37.719)*9876.543)%1;
+   const eth=r2*Math.PI*2,eph=Math.acos(2*r3-1);
+   const sdist=Math.hypot(sx,sy);
+   const bdir=sdist>.05?[sx/sdist,sy/sdist]:[Math.cos(eth),Math.sin(eth)];
+   pixelData.push({sx,sy,sz,ex:e[0],ey:e[1],ez:e[2],
+     delay:1250+Math.min(1,Math.max(0,(sx+.5)))*350+r1*40,
+     ivx:(r2-.5)*.2,ivy:.3+r3*.2,ivz:.22+r1*.15,
+     px:sx,py:sy,pz:sz,vx:0,vy:0,vz:0,released:false,
+     sizeMul:.97+r2*.06,
+     shrink:i>=welcomePixels.length,grow});
+ }
+ pixelMat=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.18,metalness:0,clearcoat:.65,clearcoatRoughness:.3,emissive:0xaaff00,emissiveIntensity:.85});
+ const sq=new T.Shape();const hs=.0135;
+ sq.moveTo(-hs,-hs);sq.lineTo(hs,-hs);sq.lineTo(hs,hs);sq.lineTo(-hs,hs);sq.closePath();
+ const pixelGeo=new T.ExtrudeGeometry(sq,{depth:.023,bevelEnabled:true,bevelThickness:.0045,bevelSize:.0045,bevelSegments:2,steps:1});
+ pixelGeo.center();
+ pixelMesh=new T.InstancedMesh(pixelGeo,pixelMat,totalPixels);
+ pixelMesh.castShadow=true;pixelMesh.frustumCulled=false;pixelMesh.visible=false;
+ pixelDummy=new T.Object3D();
+ coreMesh.add(pixelMesh);setPixelFormation();
+ trailMesh1=new T.InstancedMesh(pixelGeo,new T.MeshBasicMaterial({color:0xaaff00,transparent:true,opacity:.16,blending:T.AdditiveBlending,depthWrite:false}),totalPixels);
+ trailMesh1.frustumCulled=false;trailMesh1.visible=false;coreMesh.add(trailMesh1);
+ trailMesh2=new T.InstancedMesh(pixelGeo,new T.MeshBasicMaterial({color:0xaaff00,transparent:true,opacity:.07,blending:T.AdditiveBlending,depthWrite:false}),totalPixels);
+ trailMesh2.frustumCulled=false;trailMesh2.visible=false;coreMesh.add(trailMesh2);
+ const fluo=[0xaaff00,0x76ff03,0xccff00,0x64ff17,0xb2ff59,0xc6ff00];
+ pixelColTmp=new T.Color();
+ pixelData.forEach((b,i)=>{const r=Math.abs(Math.sin(i*91.17)*24634.63)%1;pixelColTmp.setHex(r>.94?0x00e5ff:fluo[Math.floor(r*fluo.length)]);pixelColTmp.multiplyScalar(.65+.35*Math.min(1,Math.max(0,b.sz/.2+.5)));b.cr=pixelColTmp.r;b.cg=pixelColTmp.g;b.cb=pixelColTmp.b;pixelMesh.setColorAt(i,pixelColTmp);});
+ if(pixelMesh.instanceColor)pixelMesh.instanceColor.needsUpdate=true;
+ const rimLight=new T.DirectionalLight(0xc7ef76,.8);rimLight.position.set(-5,4,-3);scene.add(rimLight);
+ 
+ const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
+ reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 0 EDGE RODS / 0 CONNECTORS";canvas.style.opacity="1";
+}
+function setPixelFormation(){if(!pixelMesh)return;pixelMesh.visible=true;if(trailMesh1)trailMesh1.visible=false;if(trailMesh2)trailMesh2.visible=false;pixelData.forEach((b,i)=>{b.px=b.sx;b.py=b.sy;b.pz=b.sz;b.vx=0;b.vy=0;b.vz=0;b.released=false;pixelDummy.position.set(b.sx,b.sy,b.sz);pixelDummy.rotation.set(0,0,0);pixelDummy.scale.setScalar(b.sizeMul);pixelDummy.updateMatrix();pixelMesh.setMatrixAt(i,pixelDummy.matrix);if(auraMesh){pixelDummy.scale.setScalar(b.sizeMul*1.45);pixelDummy.updateMatrix();auraMesh.setMatrixAt(i,pixelDummy.matrix);}});pixelMesh.instanceMatrix.needsUpdate=true;if(auraMesh)auraMesh.instanceMatrix.needsUpdate=true;}
+function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function animate(now){if(revealed)return;raf=requestAnimationFrame(animate);const t=now*.001;
+ const delta=lastFrame?Math.min((now-lastFrame)*.001,.05):0;lastFrame=now;
+ const elapsed=now-phaseStart;
+ // Camera ferma: nessun movimento, si muove solo il cubo.
+ if(phase==="idle"){const idleLight=.95+.15*(.5+.5*Math.sin(t*2));coreLight.intensity+=(idleLight-coreLight.intensity)*Math.min(1,delta*2.5);if(coreMat)coreMat.emissiveIntensity+=(.5-coreMat.emissiveIntensity)*Math.min(1,delta*2.5);}
+ if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
+  parts.forEach((p,i)=>{
+   // Only the six face assemblies move. They release in a short, deliberate stagger.
+   const delay=i*42,duration=780;
+   if(closing){const ct=clamp((now-closeStart-i*42)/780);p.progress=1-smooth(ct);}
+   else{const target=closed?0:phase==="activating"?0:phase==="opening"?smooth((elapsed-delay)/duration):1;p.progress=Math.max(p.progress,target);}
+   const k=out(p.progress),eased=smooth(p.progress);
+   p.group.position.copy(p.finalPos).addScaledVector(p.openDelta,k);
+   const opened=p.finalQuat.clone().multiply(p.openRot);
+   p.group.quaternion.copy(p.finalQuat).slerp(opened,eased);
+   // Dopo l'esplosione le facce fluttuano a gravita zero mentre la camera scende.
+   if(p.progress>=1&&!p.openedAt)p.openedAt=now;
+   if(p.progress<=0)p.openedAt=0;
+   if(!reduced&&p.openedAt){
+    const fa=smooth(clamp((now-p.openedAt)/700))*smooth(p.progress);
+    if(fa>0){
+     const fp=t*1.1+p.vibrationPhase;
+     p.group.position.x+=Math.sin(fp*.9)*.09*fa;
+     p.group.position.y+=Math.sin(fp)*.12*fa;
+     p.group.position.z+=Math.cos(fp*.7)*.08*fa;
+     p.group.rotateX(Math.sin(fp*.6)*.03*fa);
+     p.group.rotateY(Math.cos(fp*.5)*.03*fa);
+    }
+   }
+  });
+  if(closing&&parts.every(p=>p.progress<=0)){finishClose();}
+  const power=phase==="activating"?1.6+elapsed/380:phase==="opening"?2.05:phase==="transitioning"?.9:phase==="complete"?.65:1;
+  coreMat.emissiveIntensity+=(power-coreMat.emissiveIntensity)*Math.min(1,delta*6);coreLight.intensity=coreMat.emissiveIntensity*1.15;
+ }
+ // Study 06 — assembled idle motion. The complete cube slowly yaws and
+ // floats with a restrained pitch. On activation the idle offsets ease to
+ // the neutral handoff pose; the opening choreography below remains untouched.
+ const idleBlendTarget=reduced?0:phase==="idle"?1:phase==="activating"?1-smooth(elapsed/780):0;
+ idleBlendAmt+=(idleBlendTarget-idleBlendAmt)*Math.min(1,delta*2.5);
+ const idleBlend=idleBlendAmt;
+ if(!reduced){
+   if(phase==="idle"){yawAngle+=delta*.24*idleBlend;}
+   else{const yawTarget=Math.round(yawAngle/(Math.PI*2))*Math.PI*2;yawAngle+=(yawTarget-yawAngle)*Math.min(1,delta*2.5);}
+ }
+ root.position.y=reduced?0:.045*Math.sin(t*.62)*idleBlend;
+ root.rotation.set(
+   -.08+Math.sin(t*.34)*.022*idleBlend,
+   .12+yawAngle,
+   .02+Math.sin(t*.27)*.012*idleBlend
+ );
+ // Study 08 — four-corner structural tension.
+ // Each face remains attached to its hinge, while all four corners flex
+ // independently and out of phase. The panel no longer swings as one piece
+ // during idle: its perimeter visibly strains like a loaded structure.
+ if(!reduced&&(phase==="idle"||phase==="activating")){
+  const tensionFade=phase==="idle"?smooth(Math.min(1,elapsed/600)):1-smooth(elapsed/520);
+  parts.forEach(p=>{
+   p.group.quaternion.copy(p.finalQuat);
+   p.group.position.copy(p.finalPos);
+   applyCornerTension(p.cornerMeshes,t,p.vibrationPhase,tensionFade);
+  });
+ }
+ // Mentre il cubo e aperto le MF guardano la camera e oscillano piano
+ // a destra e sinistra, sempre leggibili; a cubo chiuso tornano a riposo.
+ const pulse=reduced?1:phase==="activating"?1+Math.sin(elapsed*.018)*.13:phase==="opening"?1+Math.sin(t*5.2)*.04*(1-smooth(clamp((elapsed-2400)/400))):1;
+ if(phase==="idle"){
+  const idlePulse=reduced?1:1+.018*Math.sin(t*1.7);
+  coreScale+=(idlePulse-coreScale)*Math.min(1,delta*10);coreMesh.scale.setScalar(coreScale);coreMesh.quaternion.slerp(coreRestQuat,Math.min(1,delta*2));
+ }else{
+  const swayAmp=reduced?0:(phase==="opening"?0:.5*(1-smooth(clamp(elapsed/400))));
+  coreTmpQ.setFromAxisAngle(coreYAxis,Math.sin(t*1.8)*swayAmp);
+  coreTmpQ2.copy(coreFaceQuat).multiply(coreTmpQ);
+  coreMesh.quaternion.slerp(coreTmpQ2,Math.min(1,delta*3));
+  if(reduced||phase!=="opening"){
+   mLetterMesh.position.set(-.200,0,-.01);mLetterMesh.rotation.set(0,0,0);mLetterMesh.scale.setScalar(1);mLetterMesh.visible=false;
+   fLetterMesh.position.set(.267,0,.01);fLetterMesh.rotation.set(0,0,0);fLetterMesh.scale.setScalar(1);fLetterMesh.visible=false;
+   coreMat.opacity=1;if(fMat)fMat.opacity=1;
+   if(welcomeLetters)welcomeLetters.forEach(mesh=>{mesh.scale.setScalar(.001);mesh.rotation.y=0;mesh.position.set(mesh.userData.slotX,0,0);});
+   setPixelFormation();
+   if(haloSprite)haloSprite.scale.set(1.7,1.15,1);
+   coreScale+=(pulse-coreScale)*Math.min(1,delta*10);coreMesh.scale.setScalar(coreScale);
+  }else{
+   const seg=(a,b)=>clamp((elapsed-a)/(b-a));
+   mLetterMesh.visible=fLetterMesh.visible=false;
+   if(pixelMesh){
+     pixelMesh.visible=true;
+     if(trailMesh1)trailMesh1.visible=true;
+     if(trailMesh2)trailMesh2.visible=true;
+     const sdt=Math.min(delta,.033)/2;
+     pixelData.forEach((b,i)=>{
+       if(elapsed>=b.delay){
+         if(!b.released){b.released=true;b.vx=b.ivx;b.vy=b.ivy;b.vz=b.ivz;}
+         for(let s=0;s<2;s++){
+           b.vx+=(110*(b.ex-b.px)-11*b.vx)*sdt;
+           b.vy+=(110*(b.ey-b.py)-11*b.vy)*sdt;
+           b.vz+=(110*(b.ez-b.pz)-11*b.vz)*sdt;
+           b.px+=b.vx*sdt;b.py+=b.vy*sdt;b.pz+=b.vz*sdt;
+         }
+       }
+       const lt=clamp((elapsed-b.delay)/1100);
+       const env=Math.sin(Math.PI*lt);
+       pixelDummy.position.set(b.px,b.py,b.pz);
+       pixelDummy.rotation.set(0,0,0);
+       if(elapsed<2950&&lt>0){const heat=Math.exp(-Math.pow((lt-.9)/.05,2))*.35;pixelColTmp.setRGB(b.cr+(1-b.cr)*heat,b.cg+(1.02-b.cg)*heat,b.cb+(.75-b.cb)*heat);pixelMesh.setColorAt(i,pixelColTmp);}
+       let ds=b.sizeMul*(1+(pixelEndScale-1)*lt)*(1+.12*env);
+       if(b.shrink)ds*=Math.max(0,1-(elapsed-b.delay)/600);
+       if(b.grow)ds*=Math.min(1,Math.max(0,(elapsed-b.delay)/300));
+       pixelDummy.scale.setScalar(Math.max(.001,ds));
+       pixelDummy.updateMatrix();
+       pixelMesh.setMatrixAt(i,pixelDummy.matrix);
+       const spd=Math.hypot(b.vx,b.vy,b.vz);
+       const gs=Math.max(.001,ds*Math.min(1,spd*1.2));
+       if(trailMesh1){pixelDummy.position.set(b.px-b.vx*.045,b.py-b.vy*.045,b.pz-b.vz*.045);pixelDummy.scale.setScalar(gs*.9);pixelDummy.updateMatrix();trailMesh1.setMatrixAt(i,pixelDummy.matrix);}
+       if(trailMesh2){pixelDummy.position.set(b.px-b.vx*.09,b.py-b.vy*.09,b.pz-b.vz*.09);pixelDummy.scale.setScalar(gs*.8);pixelDummy.updateMatrix();trailMesh2.setMatrixAt(i,pixelDummy.matrix);}
+     });
+     pixelMesh.instanceMatrix.needsUpdate=true;
+     if(elapsed<2950&&pixelMesh.instanceColor)pixelMesh.instanceColor.needsUpdate=true;
+     if(trailMesh1)trailMesh1.instanceMatrix.needsUpdate=true;
+     if(trailMesh2)trailMesh2.instanceMatrix.needsUpdate=true;
+   }
+   if(welcomeLetters)welcomeLetters.forEach(mesh=>{mesh.visible=false;});
+   if(haloSprite){const hb=smooth(seg(1100,1700))*(1-smooth(seg(2500,3100))),he=smooth(seg(2400,3200));haloSprite.scale.set(1.7+.7*hb+1.3*he,1.15+.4*hb+.1*he,1);haloSprite.material.opacity=.5+.25*hb;}
+   const pop=1+.05*Math.exp(-Math.pow((elapsed-2750)/220,2));
+   coreScale+=(pulse*pop-coreScale)*Math.min(1,delta*10);coreMesh.scale.setScalar(coreScale);
+  }
+ }
+ if(fMat)fMat.emissiveIntensity=coreMat.emissiveIntensity;if(welcomeMats)welcomeMats.forEach(m=>{m.emissiveIntensity=coreMat.emissiveIntensity;});if(pixelMat)pixelMat.emissiveIntensity=coreMat.emissiveIntensity*2.2+.6;renderer.render(scene,camera)}
+async function init(){try{T=await Promise.race([import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Three.js load timeout")),7000))]);build();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(animate)});raf=requestAnimationFrame(animate)}catch(e){console.error("Cube assembly WebGL init failed",e);fallbackMode=true;ready=true;canvas.hidden=true;fallback.style.display="grid";status.textContent="STATIC FALLBACK · WEBGL UNAVAILABLE"}}
+init();
+
+/* ---- DEMO: apri e chiudi, camera ferma -> MF che ruotano -> scroll verso la homepage (fuori dalla repo) ---- */
+const intro=document.querySelector("#intro"),homepage=document.querySelector("#homepage");
+let revealed=false,closing=false,closed=false,autoScrollTimer=null;
+new IntersectionObserver((es)=>{es.forEach(en=>{if(en.isIntersecting)homepage.classList.add("arriving")})},{threshold:.05}).observe(homepage);
+document.body.style.overflow="hidden";
+// Il cubo si apre, le MF ruotano, il cubo si richiude, poi appare
+// SCROLL DOWN e la homepage si raggiunge scorrendo verso il basso.
+// La camera non si muove mai: si muove solo il cubo.
+function startClose(){
+  if(closing||closed||revealed)return;
+  closing=true;closeStart=performance.now();
+}
+function finishClose(){
+  closing=false;closed=true;setPhase("idle");
+  document.querySelector("#scroll-hint").classList.add("show");
+  document.body.style.overflow="";
+  clearTimeout(autoScrollTimer);
+  autoScrollTimer=setTimeout(()=>{autoScrollTimer=null;window.scrollTo({top:homepage.offsetTop,behavior:"smooth"})},900);
+}
+function skipToHomepage(){
+  if(revealed)return;revealed=true;closing=false;closed=true;clearTimeout(autoScrollTimer);autoScrollTimer=null;
+  cancelAnimationFrame(raf);raf=0;
+  intro.style.display="none";document.body.style.overflow="";homepage.classList.add("arriving");
+  if(renderer)renderer.dispose();
+}
+addEventListener("keydown",e=>{if(e.key==="Escape")skipToHomepage()});
+addEventListener("wheel",()=>{if(autoScrollTimer){clearTimeout(autoScrollTimer);autoScrollTimer=null}},{passive:true});
+addEventListener("touchstart",()=>{if(autoScrollTimer){clearTimeout(autoScrollTimer);autoScrollTimer=null}},{passive:true});
+document.querySelector("#replay").addEventListener("click",()=>{
+  revealed=false;closing=false;closed=false;clearTimeout(autoScrollTimer);autoScrollTimer=null;intro.style.display="block";intro.style.opacity="1";
+  document.querySelector("#scroll-hint").classList.remove("show");
+  window.scrollTo(0,0);
+  document.body.style.overflow="hidden";homepage.classList.remove("arriving");
+  reset();raf=requestAnimationFrame(animate);
+});
+</script>
+<noscript><style>#intro{display:none}</style></noscript>
+</body></html>
