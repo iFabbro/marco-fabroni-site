@@ -10,7 +10,7 @@
 .shell{width:min(1500px,100%);margin:auto;padding:22px clamp(16px,4vw,56px) 32px}.top{height:42px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font:10px var(--mono);letter-spacing:.15em;color:var(--muted)}.top strong{color:var(--text);font-family:inherit}
 .intro{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:26px 0 18px}.intro h1{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.065em;line-height:.95;margin:0}.intro h1 span{color:var(--lime)}.intro p{max-width:390px;margin:0;color:#aab4ad;font-size:13px;line-height:1.6}
 .scene-panel{height:min(68vh,720px);min-height:520px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 49%,#46584a40,transparent 52%),linear-gradient(145deg,#1e2622,#1a201d)}
-.scene-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070a08aa,transparent 26%,transparent 74%,#070a08aa),linear-gradient(180deg,#070a0866,transparent 18%,transparent 82%,#070a08aa)}
+.scene-panel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070a0855,transparent 26%,transparent 74%,#070a0855),linear-gradient(180deg,#070a0833,transparent 18%,transparent 82%,#070a0855)}
 .scene-panel:before{content:"";position:absolute;left:0;right:0;top:-18%;height:16%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(199,239,118,.05),transparent);animation:scan 7s linear infinite}
 @keyframes scan{0%{top:-18%}100%{top:104%}}
 @media (prefers-reduced-motion:reduce){.scene-panel:before{animation:none;display:none}}
@@ -33,11 +33,11 @@ button{-webkit-tap-highlight-color:transparent}
 /* ---- DEMO: gradazione morbida dal centro ---- */
 /* niente velo scuro durante il tuffo: le lettere restano visibili fino alla gradazione */
 #intro .transition{display:none!important}
-#intro{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#0d120e}
+#intro{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#141d16}
 html{scroll-behavior:smooth}
 @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
 #scene{opacity:0;transition:opacity .8s ease}
-#intro .scene-panel{position:absolute;inset:0;height:100%;height:100dvh;min-height:0;border:0;background:radial-gradient(ellipse 62% 52% at 50% 48%,rgba(199,239,118,.10),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23c7ef76' stroke-opacity='0.10' stroke-width='1.5'%3E%3Cpath d='M30 50 H120 V100 H190'/%3E%3Cpath d='M230 40 V130 H150 V200'/%3E%3Cpath d='M40 235 H110 V185 H180'/%3E%3Cpath d='M215 235 V205 H245'/%3E%3C/g%3E%3Cg fill='%23c7ef76' fill-opacity='0.16'%3E%3Ccircle cx='30' cy='50' r='3'/%3E%3Ccircle cx='190' cy='100' r='3'/%3E%3Ccircle cx='230' cy='40' r='3'/%3E%3Ccircle cx='150' cy='200' r='3'/%3E%3Ccircle cx='40' cy='235' r='3'/%3E%3Ccircle cx='180' cy='185' r='3'/%3E%3Ccircle cx='215' cy='235' r='3'/%3E%3Ccircle cx='245' cy='205' r='3'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(199,239,118,.05) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(199,239,118,.05) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(199,239,118,.022) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(199,239,118,.022) 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 49%,#1c2820,#10160f 78%);background-size:auto,260px 260px,auto,auto,auto,auto,auto}
+#intro .scene-panel{position:absolute;inset:0;height:100%;height:100dvh;min-height:0;border:0;background:radial-gradient(ellipse 72% 58% at 50% 47%,rgba(199,239,118,.40),rgba(199,239,118,.14) 52%,transparent 80%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23c7ef76' stroke-opacity='0.15' stroke-width='1.5'%3E%3Cpath d='M30 50 H120 V100 H190'/%3E%3Cpath d='M230 40 V130 H150 V200'/%3E%3Cpath d='M40 235 H110 V185 H180'/%3E%3Cpath d='M215 235 V205 H245'/%3E%3C/g%3E%3Cg fill='%23c7ef76' fill-opacity='0.24'%3E%3Ccircle cx='30' cy='50' r='3'/%3E%3Ccircle cx='190' cy='100' r='3'/%3E%3Ccircle cx='230' cy='40' r='3'/%3E%3Ccircle cx='150' cy='200' r='3'/%3E%3Ccircle cx='40' cy='235' r='3'/%3E%3Ccircle cx='180' cy='185' r='3'/%3E%3Ccircle cx='215' cy='235' r='3'/%3E%3Ccircle cx='245' cy='205' r='3'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(199,239,118,.075) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(199,239,118,.075) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(199,239,118,.032) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(199,239,118,.032) 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 49%,#36493a,#1a281e 82%);background-size:auto,260px 260px,auto,auto,auto,auto,auto}
 #state,#instruction,#renderer-status{display:none}
 #intro-caption{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none;transition:opacity .6s ease;animation:caption-in 1.2s ease .4s backwards}
 #intro-caption.hide{opacity:0}
@@ -146,9 +146,9 @@ function build(){
  scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.1,60);camera.position.set(5.8,4.7,7.2);camera.lookAt(0,0,0);
  renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  scene.add(new T.HemisphereLight(0xc9d8d0,0x1e2622,.72));
- const key=new T.DirectionalLight(0xe5eee8,1.45);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
- const rim=new T.DirectionalLight(0x9aaca3,.42);rim.position.set(5,3,-5);scene.add(rim);
- const fill=new T.DirectionalLight(0x718a7a,.22);fill.position.set(-5,-2,-3);scene.add(fill);
+ const key=new T.DirectionalLight(0xe5eee8,2.05);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-4;key.shadow.camera.right=4;key.shadow.camera.top=4;key.shadow.camera.bottom=-4;key.shadow.bias=-.00035;scene.add(key);
+ const rim=new T.DirectionalLight(0x9aaca3,.8);rim.position.set(5,3,-5);scene.add(rim);
+ const fill=new T.DirectionalLight(0x718a7a,.38);fill.position.set(-5,-2,-3);scene.add(fill);scene.add(new T.AmbientLight(0xdfeee2,.52));
  coreLight=new T.PointLight(0xc7ef76,.8,5,2);coreLight.position.set(0,0,0);scene.add(coreLight);
  root=new T.Group();root.rotation.set(-.08,.12,.02);scene.add(root);
  const materials={graphite:mat(0x313b35,.16,.68),dark:mat(0x161c19,.12,.78),satin:mat(0x3a453e,.38,.52),glass:new T.MeshPhysicalMaterial({color:0x33413a,metalness:.04,roughness:.38,transparent:true,opacity:.38,transmission:.08,thickness:.12,clearcoat:.24,clearcoatRoughness:.42,depthWrite:false}),limeMetal:mat(0x7e9a55,.28,.5)};
@@ -303,7 +303,7 @@ function build(){
  pixelColTmp=new T.Color();
  pixelData.forEach((b,i)=>{const r=Math.abs(Math.sin(i*91.17)*24634.63)%1;pixelColTmp.setHex(r>.94?0x00e5ff:fluo[Math.floor(r*fluo.length)]);pixelColTmp.multiplyScalar(.65+.35*Math.min(1,Math.max(0,b.sz/.2+.5)));b.cr=pixelColTmp.r;b.cg=pixelColTmp.g;b.cb=pixelColTmp.b;pixelMesh.setColorAt(i,pixelColTmp);});
  if(pixelMesh.instanceColor)pixelMesh.instanceColor.needsUpdate=true;
- const rimLight=new T.DirectionalLight(0xc7ef76,.8);rimLight.position.set(-5,4,-3);scene.add(rimLight);
+ const rimLight=new T.DirectionalLight(0xc7ef76,1.25);rimLight.position.set(-5,4,-3);scene.add(rimLight);
  
  const shadow=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.2}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.82;shadow.receiveShadow=true;scene.add(shadow);
  reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 0 EDGE RODS / 0 CONNECTORS";canvas.style.opacity="1";
@@ -314,7 +314,7 @@ function animate(now){if(revealed)return;raf=requestAnimationFrame(animate);cons
  const delta=lastFrame?Math.min((now-lastFrame)*.001,.05):0;lastFrame=now;
  const elapsed=now-phaseStart;
  // Camera ferma: nessun movimento, si muove solo il cubo.
- if(phase==="idle"){const idleLight=.95+.15*(.5+.5*Math.sin(t*2));coreLight.intensity+=(idleLight-coreLight.intensity)*Math.min(1,delta*2.5);if(coreMat)coreMat.emissiveIntensity+=(.5-coreMat.emissiveIntensity)*Math.min(1,delta*2.5);}
+ if(phase==="idle"){const idleLight=1.25+.2*(.5+.5*Math.sin(t*2));coreLight.intensity+=(idleLight-coreLight.intensity)*Math.min(1,delta*2.5);if(coreMat)coreMat.emissiveIntensity+=(.5-coreMat.emissiveIntensity)*Math.min(1,delta*2.5);}
  if(["activating","opening","assembling","locking","transitioning","complete"].includes(phase)){
   parts.forEach((p,i)=>{
    // Only the six face assemblies move. They release in a short, deliberate stagger.
