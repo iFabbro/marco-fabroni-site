@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#222A26">
-<title>THE CORE — Demo: apri e chiudi v41, sciame elastico, MF visibile piu a lungo</title>
+<title>THE CORE — Demo: apri e chiudi v44, replay a icona circolare</title>
 <style>
 :root{color-scheme:dark;--bg:#222A26;--text:#eef1eb;--muted:#a9b5ad;--line:#ffffff20;--lime:#c7ef76;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{font-family:"Avenir Next",Avenir,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 48%,#46584a55,transparent 48%),#222A26}
@@ -16,7 +16,9 @@
 @media (prefers-reduced-motion:reduce){.scene-panel:before{animation:none;display:none}}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene-meta{position:absolute;z-index:3;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.14em;color:#9eaaa2;pointer-events:none}
-.core-hit{position:absolute;z-index:5;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.core-hit{position:absolute;z-index:5;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none;user-select:none;-webkit-user-select:none}
+.core-hit:focus:not(:focus-visible){outline:none}
+button{-webkit-tap-highlight-color:transparent}
 .core-hit:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .instruction{position:absolute;z-index:5;left:50%;top:calc(50% + 68px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.16em;color:var(--lime);white-space:nowrap;pointer-events:none}
 .status{position:absolute;z-index:3;left:20px;bottom:16px;font:9px var(--mono);letter-spacing:.13em;color:#9aa69e}.status strong{color:var(--lime);font-weight:500}
@@ -33,26 +35,19 @@
 #intro .transition{display:none!important}
 #intro{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#0d120e}
 html{scroll-behavior:smooth}
-#scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;color:#c7ef76;font:600 11px/1 "Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:.28em;opacity:0;pointer-events:none;transition:opacity .8s ease}
-#scroll-hint.show{opacity:1}
-#scroll-hint i{width:14px;height:14px;border-right:2px solid #c7ef76;border-bottom:2px solid #c7ef76;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
 #scene{opacity:0;transition:opacity .8s ease}
 #intro .scene-panel{position:absolute;inset:0;height:100%;height:100dvh;min-height:0;border:0;background:radial-gradient(ellipse 62% 52% at 50% 48%,rgba(199,239,118,.10),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23c7ef76' stroke-opacity='0.10' stroke-width='1.5'%3E%3Cpath d='M30 50 H120 V100 H190'/%3E%3Cpath d='M230 40 V130 H150 V200'/%3E%3Cpath d='M40 235 H110 V185 H180'/%3E%3Cpath d='M215 235 V205 H245'/%3E%3C/g%3E%3Cg fill='%23c7ef76' fill-opacity='0.16'%3E%3Ccircle cx='30' cy='50' r='3'/%3E%3Ccircle cx='190' cy='100' r='3'/%3E%3Ccircle cx='230' cy='40' r='3'/%3E%3Ccircle cx='150' cy='200' r='3'/%3E%3Ccircle cx='40' cy='235' r='3'/%3E%3Ccircle cx='180' cy='185' r='3'/%3E%3Ccircle cx='215' cy='235' r='3'/%3E%3Ccircle cx='245' cy='205' r='3'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(199,239,118,.05) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(199,239,118,.05) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(199,239,118,.022) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(199,239,118,.022) 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 49%,#1c2820,#10160f 78%);background-size:auto,260px 260px,auto,auto,auto,auto,auto}
 #state,#instruction,#renderer-status{display:none}
-#homepage{min-height:100vh;min-height:100dvh;background:#141a16;color:#eef1eb;font-family:"Avenir Next",Avenir,system-ui,sans-serif;display:flex;flex-direction:column;padding:0 clamp(20px,6vw,80px) 24px}
-#homepage header{display:flex;justify-content:flex-start;padding:22px 0 0}
-#homepage .logo{font:600 26px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#c7ef76;opacity:0;transition:opacity .6s ease .4s}
-#homepage.arriving .logo{opacity:1}
-#homepage .hero{flex:1;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .9s ease .15s}
-#homepage.arriving .hero{opacity:1}
-#homepage .tag{font:10px ui-monospace,Consolas,monospace;letter-spacing:.18em;color:#c7ef76}
-#homepage h1{font-size:clamp(40px,7vw,84px);font-weight:500;letter-spacing:-.04em;line-height:.95;margin:18px 0}
-#homepage h1 span{color:#c7ef76}
-#homepage p{max-width:560px;color:#a9b5ad;font-size:15px;line-height:1.65;margin:0 0 26px}
-#homepage nav{display:flex;gap:26px;flex-wrap:wrap;font-size:13px}
-#homepage nav a{color:#eef1eb;text-decoration:none;border-bottom:1px solid #ffffff30;padding-bottom:3px}
-#replay{position:fixed;right:16px;bottom:16px;z-index:10;background:transparent;border:1px solid #ffffff30;color:#a9b5ad;padding:9px 13px;font:10px ui-monospace,Consolas,monospace;letter-spacing:.1em;cursor:pointer}
+#intro-caption{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none;transition:opacity .6s ease;animation:caption-in 1.2s ease .4s both}
+#intro-caption.hide{opacity:0}
+@keyframes caption-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+#intro-caption .name{color:#e8f3e4;font:700 15px/1.2 "Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:.34em;text-indent:.34em}
+#intro-caption .role{margin-top:7px;color:#9fb3a4;font:600 10px/1.2 "Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase}
+#intro-caption .touch{margin-top:16px;color:#c7ef76;font:600 10px/1.2 "Avenir Next",Avenir,system-ui,sans-serif;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;animation:touch-pulse 2.2s ease-in-out infinite}
+@keyframes touch-pulse{0%,100%{opacity:.45}50%{opacity:1}}
+#skip-intro{position:absolute;top:16px;right:16px;z-index:6;background:transparent;border:1px solid #ffffff30;color:#a9b5ad;padding:9px 13px;font:10px ui-monospace,Consolas,monospace;letter-spacing:.1em;cursor:pointer;transition:opacity .6s ease}
+#skip-intro.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -66,30 +61,19 @@ html{scroll-behavior:smooth}
 <div class="status" id="renderer-status">INITIALIZING THREE.JS&hellip; <strong id="state">ASSEMBLED</strong></div>
 <div class="transition" aria-hidden="true"></div>
 </section>
-<div id="scroll-hint"><span>SCROLL DOWN</span><i></i></div>
+<div id="intro-caption"><div class="name">MARCO FABRONI</div><div class="role">Applied AI &middot; Software &middot; Automation</div><div class="touch">Tocca il cubo per entrare</div></div>
+<button id="skip-intro" type="button">SALTA INTRO &rarr;</button>
 </div>
-
-<!-- HOMEPAGE DI ESEMPIO (segnaposto, sotto l'intro) -->
-<div id="homepage">
-  <header><div class="logo">MF</div></header>
-  <div class="hero">
-    <div class="tag">HOMEPAGE DI ESEMPIO &middot; SEGNAPOSTO PER LA DEMO</div>
-    <h1>Marco Fabroni<br><span>Applied AI, Software<br>&amp; Automation.</span></h1>
-    <p>La camera &egrave; arrivata dentro le lettere MF, poi una gradazione morbida dal centro ha dissolto il cubo e fatto apparire la homepage.</p>
-    <nav><a href="#">Progetti</a><a href="#">Case study</a><a href="#">Chi sono</a><a href="#">Contatti</a></nav>
-  </div>
-</div>
-<button id="replay" type="button">RIVEDI INTRO &middot; SOLO DEMO</button>
 
 <script type="module">
 const panel=document.querySelector("#panel"),canvas=document.querySelector("#scene"),activate=document.querySelector("#activate"),stateText=document.querySelector("#state"),fallback=document.querySelector("#fallback"),status=document.querySelector("#renderer-status"),instruction=document.querySelector("#instruction");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let T,renderer,scene,camera,root,parts=[],coreMat,coreLight,coreMesh,innerMesh,coreFaceQuat,coreRestQuat,coreTmpQ,coreTmpQ2,coreYAxis,mLetterMesh,fLetterMesh,fMat,welcomeMats,welcomeLetters,pixelMesh,trailMesh1,trailMesh2,auraMesh,pixelMat,pixelData,pixelColTmp,pixelDummy,pixelEndScale=1,haloSprite,closeStart=0,raf=0,phase="idle",phaseStart=0,ready=false,fallbackMode=false,timers=[],lastFrame=0,assembly=0,handoffStart=null,handoffDirection=null,handoffEnd=null,handoffStartTime=0,handoffFov=36,idleStartT=0,idleBlendAmt=0,yawAngle=0,coreScale=1;
 const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},out=v=>1-Math.pow(1-clamp(v),3),easeInOut=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},easeOutBack=v=>{v=clamp(v);const c=1.70158;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)};
-const setPhase=p=>{phase=p;phaseStart=performance.now();if(p==="idle")idleStartT=performance.now()*.001;if(p==="opening"&&camera&&!reduced){handoffStart=camera.position.clone();handoffDirection=handoffStart.clone().negate().normalize();handoffEnd=handoffDirection.clone().multiplyScalar(0.8);handoffStartTime=phaseStart;handoffFov=camera.fov;}panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"ENTERING CORE",complete:"HOME"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"ENTERING HOMEPAGE":"RELEASING STRUCTURE";};
+const setPhase=p=>{phase=p;phaseStart=performance.now();if(p==="idle")idleStartT=performance.now()*.001;if(p==="opening"&&camera&&!reduced){handoffStart=camera.position.clone();handoffDirection=handoffStart.clone().negate().normalize();handoffEnd=handoffDirection.clone().multiplyScalar(0.8);handoffStartTime=phaseStart;handoffFov=camera.fov;}panel.dataset.state=p;stateText.textContent=({idle:"ASSEMBLED",activating:"UNLOCK",opening:"OPENING",transitioning:"ENTERING CORE",complete:"HOME"})[p]||p.toUpperCase();activate.disabled=p!=="idle";instruction.textContent=p==="idle"?"ATTIVA IL NUCLEO":p==="complete"?"ENTERING HOMEPAGE":"RELEASING STRUCTURE";const cap=document.querySelector("#intro-caption"),sk=document.querySelector("#skip-intro");if(cap)cap.classList.toggle("hide",p!=="idle");};
 const later=(ms,fn)=>timers.push(setTimeout(fn,ms));
-function activateCore(){if(fallbackMode){setPhase("activating");later(180,()=>setPhase("transitioning"));later(2100,()=>skipToHomepage());return}if(!ready||phase!=="idle")return;closed=false;closing=false;clearTimeout(autoScrollTimer);autoScrollTimer=null;document.querySelector("#scroll-hint").classList.remove("show");document.body.style.overflow="hidden";window.scrollTo(0,0);setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(520,()=>skipToHomepage());return}later(520,()=>setPhase("opening"));later(3600,()=>startClose())}
-function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;handoffStart=null;handoffDirection=null;handoffEnd=null;handoffStartTime=0;if(camera){camera.fov=36;camera.updateProjectionMatrix()}parts.forEach(p=>{p.progress=0;p.openedAt=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;yawAngle=0;coreScale=1;if(coreMat){coreMat.emissiveIntensity=.5;coreLight.intensity=1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0);if(mLetterMesh){mLetterMesh.position.set(-.200,0,-.01);mLetterMesh.rotation.set(0,0,0);mLetterMesh.scale.setScalar(1);mLetterMesh.visible=false;fLetterMesh.position.set(.267,0,.01);fLetterMesh.rotation.set(0,0,0);fLetterMesh.scale.setScalar(1);fLetterMesh.visible=false;coreMat.opacity=1;if(fMat)fMat.opacity=1;if(welcomeLetters)welcomeLetters.forEach(mesh=>{mesh.scale.setScalar(.001);mesh.rotation.y=0;mesh.position.set(mesh.userData.slotX,0,0);});setPixelFormation();}}}
+function activateCore(){autoAdvanceCancelled=false;if(fallbackMode){setPhase("activating");later(180,()=>setPhase("transitioning"));later(2100,()=>skipToHomepage());return}if(!ready||phase!=="idle")return;closed=false;closing=false;clearTimeout(autoScrollTimer);autoScrollTimer=null;document.body.style.overflow="hidden";window.scrollTo(0,0);setPhase("activating");if(reduced){setPhase("opening");parts.forEach(p=>p.progress=1);later(80,()=>setPhase("transitioning"));later(520,()=>skipToHomepage());return}later(520,()=>setPhase("opening"));later(3750,()=>startClose())}
+function reset(){timers.forEach(clearTimeout);timers=[];lastFrame=0;handoffStart=null;handoffDirection=null;handoffEnd=null;handoffStartTime=0;if(camera)resize();parts.forEach(p=>{p.progress=0;p.openedAt=0;p.group.position.copy(p.finalPos);p.group.quaternion.copy(p.finalQuat)});setPhase("idle");activate.disabled=false;yawAngle=0;coreScale=1;if(coreMat){coreMat.emissiveIntensity=.5;coreLight.intensity=1;coreMesh.scale.setScalar(1);coreMesh.rotation.set(0,0,0);innerMesh.rotation.set(0,0,0);if(mLetterMesh){mLetterMesh.position.set(-.200,0,-.01);mLetterMesh.rotation.set(0,0,0);mLetterMesh.scale.setScalar(1);mLetterMesh.visible=false;fLetterMesh.position.set(.267,0,.01);fLetterMesh.rotation.set(0,0,0);fLetterMesh.scale.setScalar(1);fLetterMesh.visible=false;coreMat.opacity=1;if(fMat)fMat.opacity=1;if(welcomeLetters)welcomeLetters.forEach(mesh=>{mesh.scale.setScalar(.001);mesh.rotation.y=0;mesh.position.set(mesh.userData.slotX,0,0);});setPixelFormation();}}}
 activate.addEventListener("click",activateCore);function mat(color,metalness,roughness,extra={}){return new T.MeshStandardMaterial({color,metalness,roughness,...extra})}
 function box(parent,w,h,d,material,x=0,y=0,z=0,bevel=.025){const s=new T.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w/2,-h/2);s.lineTo(w/2,h/2);s.lineTo(-w/2,h/2);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:bevel>0,bevelSegments:2,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:1});g.translate(0,0,-d/2);g.computeVertexNormals();const m=new T.Mesh(g,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function addAnimated(group,finalPos,finalQuat,offset,rot,kind){group.position.copy(finalPos);group.quaternion.copy(finalQuat);const distance=kind==="face"?1.6:kind==="edge"?.7:.85;const openDelta=offset.clone().normalize().multiplyScalar(distance);parts.push({group,finalPos:finalPos.clone(),finalQuat:finalQuat.clone(),openDelta,openRot:rot.clone(),kind,progress:0})}
@@ -325,7 +309,7 @@ function build(){
  reset();ready=true;status.textContent="THREE.JS READY · 6 FACES / 0 EDGE RODS / 0 CONNECTORS";canvas.style.opacity="1";
 }
 function setPixelFormation(){if(!pixelMesh)return;pixelMesh.visible=true;if(trailMesh1)trailMesh1.visible=false;if(trailMesh2)trailMesh2.visible=false;pixelData.forEach((b,i)=>{b.px=b.sx;b.py=b.sy;b.pz=b.sz;b.vx=0;b.vy=0;b.vz=0;b.released=false;pixelDummy.position.set(b.sx,b.sy,b.sz);pixelDummy.rotation.set(0,0,0);pixelDummy.scale.setScalar(b.sizeMul);pixelDummy.updateMatrix();pixelMesh.setMatrixAt(i,pixelDummy.matrix);if(auraMesh){pixelDummy.scale.setScalar(b.sizeMul*1.45);pixelDummy.updateMatrix();auraMesh.setMatrixAt(i,pixelDummy.matrix);}});pixelMesh.instanceMatrix.needsUpdate=true;if(auraMesh)auraMesh.instanceMatrix.needsUpdate=true;}
-function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const aspect=w/h;camera.aspect=aspect;camera.fov=aspect<1?Math.min(62,36/Math.pow(aspect,.55)):36;camera.updateProjectionMatrix()}
 function animate(now){if(revealed)return;raf=requestAnimationFrame(animate);const t=now*.001;
  const delta=lastFrame?Math.min((now-lastFrame)*.001,.05):0;lastFrame=now;
  const elapsed=now-phaseStart;
@@ -456,41 +440,45 @@ function animate(now){if(revealed)return;raf=requestAnimationFrame(animate);cons
 async function init(){try{T=await Promise.race([import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Three.js load timeout")),7000))]);build();resize();new ResizeObserver(resize).observe(canvas);document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(animate)});raf=requestAnimationFrame(animate)}catch(e){console.error("Cube assembly WebGL init failed",e);fallbackMode=true;ready=true;canvas.hidden=true;fallback.style.display="grid";status.textContent="STATIC FALLBACK · WEBGL UNAVAILABLE"}}
 init();
 
-/* ---- DEMO: apri e chiudi, camera ferma -> MF che ruotano -> scroll verso la homepage (fuori dalla repo) ---- */
-const intro=document.querySelector("#intro"),homepage=document.querySelector("#homepage");
-let revealed=false,closing=false,closed=false,autoScrollTimer=null;
-new IntersectionObserver((es)=>{es.forEach(en=>{if(en.isIntersecting)homepage.classList.add("arriving")})},{threshold:.05}).observe(homepage);
+/* ---- THE CORE v44: intro fullscreen in iframe, handoff alla homepage reale ---- */
+let closing=false,closed=false,autoScrollTimer=null,autoAdvanceCancelled=false;
 document.body.style.overflow="hidden";
-// Il cubo si apre, le MF ruotano, il cubo si richiude, poi appare
-// SCROLL DOWN e la homepage si raggiunge scorrendo verso il basso.
-// La camera non si muove mai: si muove solo il cubo.
+function cancelAutoAdvance(){
+  autoAdvanceCancelled=true;
+  if(autoScrollTimer){clearTimeout(autoScrollTimer);autoScrollTimer=null;}
+}
 function startClose(){
-  if(closing||closed||revealed)return;
+  if(closing||closed)return;
   closing=true;closeStart=performance.now();
 }
 function finishClose(){
   closing=false;closed=true;setPhase("idle");
-  document.querySelector("#scroll-hint").classList.add("show");
-  document.body.style.overflow="";
-  clearTimeout(autoScrollTimer);
-  autoScrollTimer=setTimeout(()=>{autoScrollTimer=null;window.scrollTo({top:homepage.offsetTop,behavior:"smooth"})},900);
+  const cap=document.querySelector("#intro-caption");
+  if(cap)cap.classList.add("hide");
+  document.body.style.overflow="hidden";
+  if(!autoAdvanceCancelled){
+    clearTimeout(autoScrollTimer);
+    autoScrollTimer=setTimeout(()=>{
+      autoScrollTimer=null;
+      window.parent.postMessage({type:"the-core-v44:complete"},"*");
+    },1300);
+  }
 }
 function skipToHomepage(){
-  if(revealed)return;revealed=true;closing=false;closed=true;clearTimeout(autoScrollTimer);autoScrollTimer=null;
+  if(closed&&autoScrollTimer===null&&autoAdvanceCancelled)return;
+  cancelAutoAdvance();
   cancelAnimationFrame(raf);raf=0;
-  intro.style.display="none";document.body.style.overflow="";homepage.classList.add("arriving");
+  window.parent.postMessage({type:"the-core-v44:complete",reason:"skip"},"*");
   if(renderer)renderer.dispose();
 }
-addEventListener("keydown",e=>{if(e.key==="Escape")skipToHomepage()});
-addEventListener("wheel",()=>{if(autoScrollTimer){clearTimeout(autoScrollTimer);autoScrollTimer=null}},{passive:true});
-addEventListener("touchstart",()=>{if(autoScrollTimer){clearTimeout(autoScrollTimer);autoScrollTimer=null}},{passive:true});
-document.querySelector("#replay").addEventListener("click",()=>{
-  revealed=false;closing=false;closed=false;clearTimeout(autoScrollTimer);autoScrollTimer=null;intro.style.display="block";intro.style.opacity="1";
-  document.querySelector("#scroll-hint").classList.remove("show");
-  window.scrollTo(0,0);
-  document.body.style.overflow="hidden";homepage.classList.remove("arriving");
-  reset();raf=requestAnimationFrame(animate);
-});
+addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();cancelAutoAdvance();}});
+addEventListener("wheel",cancelAutoAdvance,{passive:true});
+addEventListener("touchstart",cancelAutoAdvance,{passive:true});
+addEventListener("scroll",cancelAutoAdvance,{passive:true});
+activate.addEventListener("click",e=>{
+  if(closed||phase!=="idle"){cancelAutoAdvance();e.stopImmediatePropagation();}
+},true);
+document.querySelector("#skip-intro").addEventListener("click",skipToHomepage);
 </script>
 <noscript><style>#intro{display:none}</style></noscript>
 </body></html>
