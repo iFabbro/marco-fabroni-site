@@ -441,7 +441,7 @@ async function init(){try{T=await Promise.race([import("https://cdn.jsdelivr.net
 init();
 
 /* ---- THE CORE v44: intro fullscreen in iframe, handoff alla homepage reale ---- */
-let closing=false,closed=false,autoScrollTimer=null,autoAdvanceCancelled=false;
+let revealed=false,closing=false,closed=false,autoScrollTimer=null,autoAdvanceCancelled=false;
 document.body.style.overflow="hidden";
 function cancelAutoAdvance(){
   autoAdvanceCancelled=true;
@@ -465,6 +465,7 @@ function finishClose(){
   }
 }
 function skipToHomepage(){
+  revealed=true;
   cancelAutoAdvance();
   cancelAnimationFrame(raf);raf=0;
   window.parent.postMessage({type:"the-core-v44:complete",reason:"skip"},"*");
